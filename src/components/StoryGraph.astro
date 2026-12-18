@@ -17,27 +17,27 @@ const text = (slot: Slot) => first[slot];
 /** Path segments on the wide graph: left, top, width, height, selected. */
 type Segment = [number, number, number, number, boolean];
 const SEGMENTS: Segment[] = [
-  // Doormat › Open it → The letter
+  // Day 212 › Count again → Recount
   [270, 147, 165, 2, true],
   [434, 147, 2, 58, true],
-  // Doormat › Burn it → Ash
+  // Day 212 › Vent the airlock → Vacuum
   [270, 171, 18, 2, false],
   [286, 171, 2, 210, false],
   [124, 379, 164, 2, false],
   [124, 379, 2, 16, false],
-  // The letter › Read on → Page two
+  // Recount › Ask the ship → The ship
   [560, 331, 28, 2, true],
   [586, 331, 2, 119, true],
   [444, 448, 144, 2, true],
   [444, 448, 2, 16, true],
-  // The letter › Look behind you, off the canvas
+  // Recount › Check the launch footage, off the canvas
   [560, 355, 14, 2, true],
   [572, 355, 2, 52, true],
   [572, 409, 2, 8, true],
   [572, 419, 2, 5, true],
   [572, 427, 2, 3, true],
   [572, 433, 2, 2, true],
-  // Page two › always, off the canvas
+  // The ship › always, off the canvas
   [560, 577, 14, 2, false],
   [572, 577, 2, 37, false],
   [572, 616, 2, 7, false],
