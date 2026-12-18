@@ -1,0 +1,261 @@
+---
+import { toLocale, useTranslations } from "../i18n";
+
+/**
+ * Four stories in four story-page themes. The windows around them follow
+ * the site's colours; what's inside keeps each theme's own.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<div class="kinds" role="img" aria-label={t("engine.label")}>
+  <div class="window">
+    <div class="title">{t("engine.choice.title")}</div>
+    <div class="choice">
+      <span>{t("engine.choice.text")}</span>
+      <span class="options">
+        <span>{t("engine.choice.option1")}</span>
+        <span>{t("engine.choice.option2")}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="title">{t("engine.adventure.title")}</div>
+    <div class="adventure">
+      <span class="command">&gt; {t("engine.adventure.command1")}</span>
+      <span>{t("engine.adventure.reply")}</span>
+      <span class="command">&gt; {t("engine.adventure.command2")}</span>
+      <span>&gt; <span class="cursor"></span></span>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="title">{t("engine.chat.title")}</div>
+    <div class="chat">
+      <span class="them">{t("engine.chat.message1")}</span>
+      <span class="them">{t("engine.chat.message2")}</span>
+      <span class="you">{t("engine.chat.reply")}</span>
+      <span class="them typing">•••</span>
+    </div>
+  </div>
+
+  <div class="window novel-window">
+    <div class="title">{t("engine.novel.title")}</div>
+    <div class="novel">
+      <span class="moon"></span>
+      <span class="moon-shadow"></span>
+      <span class="ground"></span>
+      <span class="house"></span>
+      <span class="tower"></span>
+      <div class="textbox">
+        <span class="speaker">{t("engine.novel.speaker")}</span>
+        {t("engine.novel.line")}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .kinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .window {
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+  }
+
+  .title {
+    height: 26px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: var(--node-strip);
+    color: var(--sq-text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Inkwell */
+  .choice {
+    flex: 1;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fafaf7;
+    color: #1b1b1b;
+    font-family: var(--sq-font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+  }
+
+  .options span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Phosphor-style terminal */
+  .adventure {
+    flex: 1;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #0b0f0b;
+    color: #5fd068;
+    font-family: var(--sq-font-mono);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .command {
+    color: #3f8f46;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 14px;
+    vertical-align: -2px;
+    background: #5fd068;
+  }
+
+  /* Bubble */
+  .chat {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f2f2f6;
+    font-family: var(--sq-font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .chat span {
+    max-width: 78%;
+    padding: 7px 11px;
+  }
+
+  .them {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #1b1b1b;
+    border: 1px solid #d8d8de;
+  }
+
+  .you {
+    align-self: flex-end;
+    background: #2f4bc4;
+    color: #ffffff;
+  }
+
+  .them.typing {
+    color: #62625c;
+    letter-spacing: 0.2em;
+  }
+
+  /* Spotlight */
+  .novel {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #1f2f8f;
+  }
+
+  .novel > span {
+    position: absolute;
+  }
+
+  .moon {
+    right: 36px;
+    top: 18px;
+    width: 28px;
+    height: 28px;
+    background: #fff4bf;
+  }
+
+  .moon-shadow {
+    right: 30px;
+    top: 14px;
+    width: 18px;
+    height: 18px;
+    background: #1f2f8f;
+  }
+
+  .ground {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 70px;
+    background: #111a55;
+  }
+
+  .house {
+    left: 40px;
+    bottom: 70px;
+    width: 44px;
+    height: 38px;
+    background: #111a55;
+  }
+
+  .tower {
+    left: 100px;
+    bottom: 70px;
+    width: 24px;
+    height: 58px;
+    background: #111a55;
+  }
+
+  .textbox {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+    background: #141414;
+    border: 2px solid #e4e4e0;
+    color: #e4e4e0;
+    font-family: var(--sq-font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .speaker {
+    display: block;
+    font-family: var(--sq-font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: #f5d547;
+  }
+
+  @media (max-width: 999px) {
+    .kinds {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .window {
+      height: auto;
+    }
+
+    .novel-window {
+      height: 168px;
+    }
+  }
+</style>

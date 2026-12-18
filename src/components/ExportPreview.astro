@@ -1,0 +1,138 @@
+---
+import { toLocale, useTranslations } from "../i18n";
+
+/**
+ * An exported story in a browser window. The window follows the site's
+ * colours; the story inside keeps the Pioneer theme's.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<div class="browser" role="img" aria-label={t("publish.label")}>
+  <div class="bar">
+    <span class="dots"><span></span><span></span><span></span></span>
+    <span class="address">{t("publish.address")}</span>
+  </div>
+  <div class="page">
+    <div class="story">
+      <span class="title">{t("publish.title")}</span>
+      <span>{t("publish.text")}</span>
+      <span class="choices">
+        <span class="picked">{t("publish.choice1")}</span>
+        <span>{t("publish.choice2")}</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .browser {
+    height: 420px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+    background: var(--node-bg);
+  }
+
+  .bar {
+    height: 40px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    background: var(--node-strip);
+    border-bottom: 2px solid var(--sq-border);
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dots span {
+    width: 10px;
+    height: 10px;
+    background: var(--node-border);
+  }
+
+  .address {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--preview-pane);
+    color: var(--sq-text-muted);
+    font-size: 12px;
+  }
+
+  .page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    background: #0d0a05;
+  }
+
+  .story {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px;
+    border: 4px double #f59e4a;
+    color: #f59e4a;
+    font-family: var(--sq-font-mono);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .title {
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .choices span {
+    padding: 0 6px;
+  }
+
+  .picked {
+    align-self: flex-start;
+    background: #f59e4a;
+    color: #0d0a05;
+  }
+
+  @media (max-width: 999px) {
+    .browser {
+      height: 320px;
+    }
+
+    .bar {
+      gap: 10px;
+      padding: 0 10px;
+    }
+
+    .page {
+      padding: 16px;
+    }
+
+    .story {
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+  }
+</style>

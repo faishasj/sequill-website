@@ -64,7 +64,7 @@ const ARROWS: [number, number, boolean][] = [
     {
       SEGMENTS.map(([left, top, width, height, selected]) => (
         <span
-          class:list={["segment", { selected }]}
+          class:list={["sq-path", { selected }]}
           style={`left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`}
         />
       ))
@@ -72,7 +72,7 @@ const ARROWS: [number, number, boolean][] = [
     {
       ARROWS.map(([left, top, selected]) => (
         <svg
-          class:list={["arrow", { selected }]}
+          class:list={["sq-arrow", { selected }]}
           style={`left: ${left}px; top: ${top}px`}
           width="12"
           height="10"
@@ -83,55 +83,55 @@ const ARROWS: [number, number, boolean][] = [
       ))
     }
 
-    <div class="node start" style="left: 0; top: 20px; width: 270px">
-      <div class="strip"><span data-slot="aT">{text("aT")}</span><span class="tag">{t("graph.start")}</span></div>
-      <div class="body" style="height: 84px"><span data-slot="aB">{text("aB")}</span></div>
-      <div class="divider"></div>
-      <div class="row"><span data-slot="a1">{text("a1")}</span><span class="port selected"></span></div>
-      <div class="row"><span data-slot="a2">{text("a2")}</span><span class="port"></span></div>
+    <div class="sq-node start" style="left: 0; top: 20px; width: 270px">
+      <div class="sq-node-strip"><span data-slot="aT">{text("aT")}</span><span class="sq-node-tag">{t("graph.start")}</span></div>
+      <div class="sq-node-body" style="height: 84px"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="a1">{text("a1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="a2">{text("a2")}</span><span class="sq-port"></span></div>
     </div>
 
-    <div class="node choice" style="left: 310px; top: 210px; width: 250px">
-      <div class="strip"><span data-slot="bT">{text("bT")}</span><span class="tag">{t("graph.choice")}</span></div>
-      <div class="body" style="height: 76px"><span data-slot="bB">{text("bB")}</span></div>
-      <div class="divider"></div>
-      <div class="row"><span data-slot="b1">{text("b1")}</span><span class="port selected"></span></div>
-      <div class="row"><span data-slot="b2">{text("b2")}</span><span class="port selected"></span></div>
+    <div class="sq-node choice" style="left: 310px; top: 210px; width: 250px">
+      <div class="sq-node-strip"><span data-slot="bT">{text("bT")}</span><span class="sq-node-tag">{t("graph.choice")}</span></div>
+      <div class="sq-node-body" style="height: 76px"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="b1">{text("b1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="b2">{text("b2")}</span><span class="sq-port selected"></span></div>
     </div>
 
-    <div class="node end" style="left: 0; top: 400px; width: 250px">
-      <div class="strip"><span data-slot="cT">{text("cT")}</span><span class="tag">{t("graph.end")}</span></div>
-      <div class="body" style="height: 64px"><span data-slot="cB">{text("cB")}</span></div>
+    <div class="sq-node end" style="left: 0; top: 400px; width: 250px">
+      <div class="sq-node-strip"><span data-slot="cT">{text("cT")}</span><span class="sq-node-tag">{t("graph.end")}</span></div>
+      <div class="sq-node-body" style="height: 64px"><span data-slot="cB">{text("cB")}</span></div>
     </div>
 
-    <div class="node text" style="left: 330px; top: 470px; width: 230px">
-      <div class="strip"><span data-slot="dT">{text("dT")}</span><span class="tag">{t("graph.text")}</span></div>
-      <div class="body" style="height: 64px"><span data-slot="dB">{text("dB")}</span></div>
-      <div class="divider"></div>
-      <div class="row muted">{t("graph.always")}<span class="port"></span></div>
+    <div class="sq-node text" style="left: 330px; top: 470px; width: 230px">
+      <div class="sq-node-strip"><span data-slot="dT">{text("dT")}</span><span class="sq-node-tag">{t("graph.text")}</span></div>
+      <div class="sq-node-body" style="height: 64px"><span data-slot="dB">{text("dB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row muted">{t("graph.always")}<span class="sq-port"></span></div>
     </div>
   </div>
 
   <div class="column">
-    <div class="node start">
-      <div class="strip"><span data-slot="aT">{text("aT")}</span><span class="tag">{t("graph.start")}</span></div>
-      <div class="body"><span data-slot="aB">{text("aB")}</span></div>
-      <div class="divider"></div>
-      <div class="row"><span data-slot="a1">{text("a1")}</span><span class="port selected"></span></div>
-      <div class="row"><span data-slot="a2">{text("a2")}</span><span class="port"></span></div>
+    <div class="sq-node start">
+      <div class="sq-node-strip"><span data-slot="aT">{text("aT")}</span><span class="sq-node-tag">{t("graph.start")}</span></div>
+      <div class="sq-node-body"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="a1">{text("a1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="a2">{text("a2")}</span><span class="sq-port"></span></div>
     </div>
     <div class="link"></div>
-    <div class="node choice">
-      <div class="strip"><span data-slot="bT">{text("bT")}</span><span class="tag">{t("graph.choice")}</span></div>
-      <div class="body"><span data-slot="bB">{text("bB")}</span></div>
-      <div class="divider"></div>
-      <div class="row"><span data-slot="b1">{text("b1")}</span><span class="port selected"></span></div>
-      <div class="row"><span data-slot="b2">{text("b2")}</span><span class="port hollow"></span></div>
+    <div class="sq-node choice">
+      <div class="sq-node-strip"><span data-slot="bT">{text("bT")}</span><span class="sq-node-tag">{t("graph.choice")}</span></div>
+      <div class="sq-node-body"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="b1">{text("b1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="b2">{text("b2")}</span><span class="sq-port hollow"></span></div>
     </div>
     <div class="link"></div>
-    <div class="node text">
-      <div class="strip"><span data-slot="dT">{text("dT")}</span><span class="tag">{t("graph.text")}</span></div>
-      <div class="body"><span data-slot="dB">{text("dB")}</span></div>
+    <div class="sq-node text">
+      <div class="sq-node-strip"><span data-slot="dT">{text("dT")}</span><span class="sq-node-tag">{t("graph.text")}</span></div>
+      <div class="sq-node-body"><span data-slot="dB">{text("dB")}</span></div>
     </div>
   </div>
 </div>
@@ -144,11 +144,6 @@ const ARROWS: [number, number, boolean][] = [
 </script>
 
 <style>
-  .story-graph {
-    color: var(--sq-text);
-    text-align: left;
-  }
-
   /* Wide: the graph across the canvas. */
   .wide {
     position: relative;
@@ -157,35 +152,17 @@ const ARROWS: [number, number, boolean][] = [
     overflow: hidden;
   }
 
-  .segment {
-    position: absolute;
-    background: var(--edge);
-  }
-
-  .arrow {
-    position: absolute;
-    fill: var(--edge);
-  }
-
-  .segment.selected {
-    background: var(--edge-selected);
-  }
-
-  .arrow.selected {
-    fill: var(--edge-selected);
-  }
-
-  .wide .node {
+  .wide .sq-node {
     position: absolute;
   }
 
-  .wide .port {
+  .wide .sq-port {
     position: absolute;
     right: -6px;
     top: 7px;
   }
 
-  .wide .choice .port {
+  .wide .choice .sq-port {
     right: -8px;
   }
 
@@ -196,11 +173,11 @@ const ARROWS: [number, number, boolean][] = [
     align-items: stretch;
   }
 
-  .column .body {
+  .column .sq-node-body {
     height: 62px;
   }
 
-  .column .row {
+  .column .sq-node-row {
     height: 26px;
     justify-content: space-between;
   }
@@ -232,103 +209,6 @@ const ARROWS: [number, number, boolean][] = [
     .column {
       display: flex;
     }
-  }
-
-  /* Nodes, as on the editor's canvas. */
-  .node {
-    background: var(--node-bg);
-    border: 2px solid var(--node-border);
-  }
-
-  .strip {
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 0 10px;
-    background: var(--node-strip);
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-
-  .tag {
-    letter-spacing: 0.08em;
-  }
-
-  .text .tag {
-    color: var(--sq-text-muted);
-  }
-
-  .start {
-    border-color: var(--node-start);
-  }
-
-  .start .strip {
-    background: var(--node-start);
-    color: var(--node-on-role);
-  }
-
-  .end {
-    border-color: var(--node-end);
-  }
-
-  .end .strip {
-    background: var(--node-end);
-    color: var(--node-on-role);
-  }
-
-  .choice {
-    border: 4px double var(--node-selected);
-  }
-
-  .choice .strip {
-    background: var(--node-selected-strip);
-    color: var(--node-on-selected);
-  }
-
-  .body {
-    padding: 10px;
-    font-family: var(--sq-font-sans);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .divider {
-    height: 2px;
-    background: var(--node-divider);
-  }
-
-  .row {
-    position: relative;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-
-  .muted {
-    color: var(--sq-text-muted);
-  }
-
-  .port {
-    width: 10px;
-    height: 10px;
-    flex: none;
-    background: var(--edge);
-  }
-
-  .port.selected {
-    background: var(--edge-selected);
-  }
-
-  .port.hollow {
-    width: 6px;
-    height: 6px;
-    background: none;
-    border: 2px solid var(--edge);
   }
 
   [data-slot] {

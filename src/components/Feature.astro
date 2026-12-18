@@ -1,0 +1,115 @@
+---
+/**
+ * One of the landing page's feature sections: a heading, a paragraph and a
+ * link to the docs beside a picture, which `reverse` puts on the left. On
+ * narrow screens the text always comes first.
+ */
+interface Props {
+  id: string;
+  heading: string;
+  body: string;
+  link: { href: string; label: string };
+  reverse?: boolean;
+}
+
+const { id, heading, body, link, reverse = false } = Astro.props;
+---
+
+<section class:list={["feature", { reverse }]} aria-labelledby={id}>
+  <div class="inner">
+    <div class="text">
+      <h2 id={id}>{heading}</h2>
+      <p>{body}</p>
+      <a href={link.href}>{link.label}</a>
+    </div>
+    <div class="picture">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature {
+    border-top: 2px solid var(--sq-border);
+  }
+
+  .inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 112px 32px;
+    display: flex;
+    align-items: center;
+    gap: 72px;
+  }
+
+  .reverse .inner {
+    flex-direction: row-reverse;
+  }
+
+  .text {
+    flex: 1 1 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--sq-text);
+  }
+
+  p {
+    margin: 0;
+    font-family: var(--sq-font-sans);
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--sq-text-body);
+  }
+
+  a {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .picture {
+    flex: 999 1 560px;
+    max-width: 680px;
+    min-width: 0;
+  }
+
+  @media (max-width: 999px) {
+    .inner,
+    .reverse .inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+      max-width: 680px;
+      padding: 56px 16px;
+    }
+
+    .text {
+      flex: none;
+      gap: 14px;
+    }
+
+    h2 {
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .picture {
+      flex: none;
+      max-width: none;
+    }
+  }
+</style>

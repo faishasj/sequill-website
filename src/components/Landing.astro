@@ -2,15 +2,50 @@
 import Base from "../layouts/Base.astro";
 import SiteNav from "./SiteNav.astro";
 import Hero from "./Hero.astro";
+import Feature from "./Feature.astro";
+import StoryKinds from "./StoryKinds.astro";
+import EditorPreview from "./EditorPreview.astro";
+import ExportPreview from "./ExportPreview.astro";
+import SiteFooter from "./SiteFooter.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { DOCS_PAGES } from "../data/links";
 import { toLocale, useTranslations } from "../i18n";
 
 /** The landing page, in the locale of the route that renders it. */
-const t = useTranslations(toLocale(Astro.currentLocale));
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const docs = (page: keyof typeof DOCS_PAGES) => getRelativeLocaleUrl(locale, DOCS_PAGES[page]);
 ---
 
 <Base title={t("site.title")} description={t("site.description")}>
   <SiteNav />
   <main>
     <Hero />
+    <Feature
+      id="engine"
+      heading={t("engine.heading")}
+      body={t("engine.body")}
+      link={{ href: docs("stories"), label: t("engine.link") }}
+    >
+      <StoryKinds />
+    </Feature>
+    <Feature
+      id="play"
+      heading={t("play.heading")}
+      body={t("play.body")}
+      link={{ href: docs("editor"), label: t("play.link") }}
+      reverse
+    >
+      <EditorPreview />
+    </Feature>
+    <Feature
+      id="publish"
+      heading={t("publish.heading")}
+      body={t("publish.body")}
+      link={{ href: docs("export"), label: t("publish.link") }}
+    >
+      <ExportPreview />
+    </Feature>
   </main>
+  <SiteFooter />
 </Base>

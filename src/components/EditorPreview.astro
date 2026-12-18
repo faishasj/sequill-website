@@ -1,0 +1,289 @@
+---
+import { toLocale, useTranslations } from "../i18n";
+
+/**
+ * The editor, drawn small: the story graph, the story running beside it with
+ * its variables, and the Problems tab flagging a dead end. On narrow screens
+ * the run sits under the graph.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+
+/** Path from Doormat › Open it to The letter: left, top, width, height. */
+const PATH = [
+  [182, 107, 30, 2],
+  [210, 107, 2, 40],
+  [160, 145, 52, 2],
+  [160, 145, 2, 14],
+];
+---
+
+<div class="editor" role="img" aria-label={t("play.label")}>
+  <div class="window-title">{t("play.window")}</div>
+  <div class="main">
+    <div class="canvas sq-grid">
+      <div class="sq-node small start doormat">
+        <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span>{t("graph.start")}</span></div>
+        <div class="sq-node-body">{t("play.node1.text")}</div>
+        <div class="sq-node-divider"></div>
+        <div class="sq-node-row">{t("play.node1.choice1")}</div>
+        <div class="sq-node-row">{t("play.node1.choice2")}</div>
+      </div>
+      {
+        PATH.map(([left, top, width, height]) => (
+          <span
+            class="sq-path selected"
+            style={`left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`}
+          />
+        ))
+      }
+      <div class="sq-node small choice letter">
+        <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.choice")}</span></div>
+        <div class="sq-node-body">{t("play.node2.text")}</div>
+        <div class="sq-node-divider"></div>
+        <div class="sq-node-row">{t("play.node2.choice1")}</div>
+        <div class="sq-node-row">{t("play.node2.choice2")}</div>
+      </div>
+      <div class="sq-node small text page-two">
+        <div class="sq-node-strip">
+          <span>{t("play.node3.title")}</span><span class="sq-node-tag">{t("graph.text")}</span>
+        </div>
+        <div class="sq-node-body">{t("play.node3.text")}</div>
+      </div>
+    </div>
+
+    <div class="run">
+      <div class="tabs">
+        <span class="tab">{t("play.run")}</span><span class="muted">{t("play.stepBack")}</span>
+      </div>
+      <div class="output">
+        <span>{t("play.run1")}</span>
+        <span class="reply">{t("play.node1.choice1")}</span>
+        <span>{t("play.node2.text")}</span>
+        <span class="choices">
+          <span>{t("play.node2.choice1")}</span>
+          <span>{t("play.node2.choice2")}</span>
+        </span>
+      </div>
+      <div class="variables">
+        <span class="muted heading">{t("play.variables")}</span>
+        <span class="variable"><span class="name">trust</span><span class="changed">2 → 1</span></span>
+        <span class="variable"><span class="name">hasLetter</span><span>true</span></span>
+        <span class="variable"><span class="name">visits[Doormat]</span><span>1</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="problems">
+    <div class="problems-tabs">
+      <span class="heading">{t("play.problems")}</span><span class="error">● 0</span><span
+        class="warning">◆ 1</span
+      >
+    </div>
+    <div class="problem">
+      <span class="warning">◆</span><span>{t("play.node3.title")}</span><span class="muted"
+        >{t("play.deadEnd")}</span
+      >
+    </div>
+  </div>
+</div>
+
+<style>
+  .editor {
+    height: 440px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+    background: var(--node-bg);
+    color: var(--sq-text);
+  }
+
+  .window-title {
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sq-chrome);
+    border-bottom: 2px solid var(--sq-border);
+    font-size: 12px;
+    color: var(--sq-text-muted);
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+  }
+
+  .canvas {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .canvas .sq-node {
+    position: absolute;
+  }
+
+  .doormat {
+    left: 20px;
+    top: 22px;
+    width: 160px;
+  }
+
+  .letter {
+    left: 90px;
+    top: 160px;
+    width: 170px;
+  }
+
+  .page-two {
+    left: 40px;
+    top: 290px;
+    width: 150px;
+  }
+
+  .run {
+    width: 250px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    border-left: 2px solid var(--sq-border);
+    background: var(--preview-pane);
+  }
+
+  .tabs {
+    height: 26px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 10px;
+    background: var(--preview-pane-header);
+    border-bottom: 2px solid var(--sq-border);
+    font-size: 11px;
+  }
+
+  .tab {
+    font-weight: 600;
+    border-top: 2px solid var(--preview-tab-accent);
+    padding-top: 2px;
+  }
+
+  .muted {
+    color: var(--sq-text-muted);
+  }
+
+  .output {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--sq-font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .reply {
+    align-self: flex-end;
+    color: var(--sq-text-muted);
+  }
+
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .choices span {
+    padding: 2px 8px;
+    border: 2px solid var(--node-border);
+  }
+
+  .variables {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
+    border-top: 2px solid var(--sq-border);
+    font-size: 11px;
+  }
+
+  .heading {
+    font-weight: 600;
+  }
+
+  .variable {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .name {
+    color: var(--var-name);
+  }
+
+  .changed {
+    padding: 0 4px;
+    background: var(--node-selected-strip);
+    color: var(--node-on-selected);
+  }
+
+  .problems {
+    flex: none;
+    border-top: 2px solid var(--sq-border);
+    background: var(--sq-chrome);
+    font-size: 11px;
+  }
+
+  .problems-tabs,
+  .problem {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+  }
+
+  .problems-tabs {
+    gap: 14px;
+  }
+
+  .problem {
+    gap: 10px;
+    background: var(--node-strip);
+  }
+
+  .error {
+    color: var(--node-end);
+  }
+
+  .warning {
+    color: var(--warning);
+  }
+
+  @media (max-width: 999px) {
+    .editor {
+      height: auto;
+    }
+
+    .main {
+      flex-direction: column;
+    }
+
+    .canvas {
+      flex: none;
+      height: 360px;
+    }
+
+    .doormat {
+      left: 16px;
+    }
+
+    .run {
+      width: auto;
+      border-left: 0;
+      border-top: 2px solid var(--sq-border);
+    }
+  }
+</style>

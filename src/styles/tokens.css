@@ -33,6 +33,13 @@
   --edge: #7a7a74;
   --edge-selected: #f5d547;
 
+  /* Previews of the editor and a browser */
+  --preview-pane: #141414;
+  --preview-pane-header: #1c1c1c;
+  --preview-tab-accent: #f5d547;
+  --var-name: #4fd1d9;
+  --warning: #f59e4a;
+
   /* Buttons */
   --button-primary: #f5d547;
   --button-primary-border: #f5d547;
@@ -87,6 +94,12 @@
   --node-on-selected: #1b1b1b;
   --edge: #86827a;
   --edge-selected: #8a5a00;
+
+  --preview-pane: #ffffff;
+  --preview-pane-header: #faf9f6;
+  --preview-tab-accent: #2f4bc4;
+  --var-name: #0a727a;
+  --warning: #a14a00;
 
   --button-primary: #ffe066;
   --button-primary-border: #1b1b1b;
