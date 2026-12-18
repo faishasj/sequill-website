@@ -1,6 +1,6 @@
 ---
 title: Export
-description: Exporting turns your story into a web page that plays in any browser. Readers need nothing installed, and you can put the page anywhere you can put a file.
+description: Export your story as a single HTML file or a ZIP that you can share or publish online. Readers play it in their browser without installing Sequill.
 draft: true
 sidebar:
   order: 3
@@ -18,13 +18,13 @@ import Shot from "../../../../components/docs/Shot.astro";
 2. Choose a **Format**: **HTML file** or **ZIP**.
 3. Choose **Export story…**, then where to save it. The file is named after the story's title.
 
-Once a story has been exported, the view shows when and where, with **Reveal in Finder** (**Show in folder** on Windows and Linux) to find the file. The next export suggests the same folder.
+After an export, the Export view shows when it happened and where the file is. Choose **Reveal in Finder** (**Show in folder** on Windows and Linux) to open its folder. The next export suggests the same folder.
 
 ## Pick a format
 
-**HTML file** is one page with everything inside: the story, its theme, fonts, pictures, custom CSS and script.
+**HTML file** creates a single, self-contained page with the story, its theme, fonts, pictures, custom CSS and script.
 
-**ZIP** holds the same story as separate files, so you can change the CSS or script after exporting. The Export view lists what's in it.
+**ZIP** packages the same story as separate files, so you can edit its CSS or script after exporting. The Export view lists what's in it.
 
 <Shot id="export-zip" alt="The Format field set to ZIP, listing Dungeon of DOOM.EXE.zip with index.html, css/theme.css, js/index.js and js/script.js." />
 
@@ -33,25 +33,25 @@ Once a story has been exported, the view shows when and where, with **Reveal in 
 - `js/index.js` plays the story, and `js/script.js` is your script, when the story has one.
 - `js/meaning.js` is the model that matches typed replies by meaning, when a path uses it.
 
-Sequill remembers the format for each saved story. New stories start with the **Format** in **Settings…** (<Keys k="Mod+," />) › **Export**.
+Sequill remembers the format for each saved story. Set the default format for new stories under **Settings…** (<Keys k="Mod+," />) › **Export**.
 
 ## Check what goes in
 
-**Contains** lists the settings the export carries: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning. Click a row to change that setting in **Story settings**.
+**Contains** shows which settings the export includes: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning. Click a row to change that setting in **Story settings**.
 
-If the **Problems** tab has errors, a line above the button says how many, as in `2 errors can stop the run.` Choose **Show problems** to see them. You can still export, but readers may get stuck where a problem is. See [Problems](/docs/run-and-export/problems/).
+If the **Problems** tab has errors, a line above the button says how many, as in `2 errors can stop the run.` Choose **Show problems** to see them. You can still export a story with errors, but they may stop readers from getting through it. See [Problems](/docs/run-and-export/problems/).
 
 ## What readers get
 
-- **Progress.** The story saves the reader's place in their browser after every step, unless you turn off **Remember progress**. When they open it again in the same browser, it carries on where they left off. If you export a new version, a reader's save carries over as long as the node they stopped at still exists; otherwise they start from the beginning.
-- **Restart.** The story page's **Restart** button clears the saved place and starts the story over.
-- **Typewriter.** With **Typewriter** on, new text types out, and a click or key shows it all at once. Readers whose system asks for reduced motion see the text whole.
+- **Progress.** The story saves the reader's place in their browser after every step, unless you turn off **Remember progress**. When readers open it again in the same browser, they continue from where they left off. If you export a new version, a reader's save carries over as long as the node they stopped at still exists; otherwise they start from the beginning.
+- **Restart.** The story's **Restart** button clears the saved place and starts the story over.
+- **Typewriter.** With **Typewriter** on, new text types out, and a click or key shows it all at once. Readers who turn on reduced motion in their system settings see the text at once.
 
 **Remember progress** and **Typewriter** are under **Reader** in **Story settings**.
 
 ## Share it
 
-The export needs no internet connection and no server of its own. Open it in a browser to play it, send the HTML file to someone, or upload it to any web host. For a ZIP, unzip it and upload the folder as it is, keeping `index.html` beside the `css` and `js` folders.
+Exported stories play without an internet connection or a server of their own. Open one in a browser to play it, send the HTML file to someone, or upload it to any web host. For a ZIP, unzip it and upload its contents with the folder structure unchanged, keeping `index.html` beside the `css` and `js` folders.
 
 ## Next
 

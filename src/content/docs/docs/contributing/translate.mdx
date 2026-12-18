@@ -1,6 +1,6 @@
 ---
 title: Translate Sequill
-description: Every label, hint and menu in the editor is a message looked up by key, so the editor can show it in another language. Sequill ships in US English, the base, and UK English.
+description: Translate the editor, add a language, and check layouts with the pseudo-locale. Sequill ships in US English, the base language, and UK English.
 draft: true
 sidebar:
   order: 2
@@ -11,22 +11,22 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ## Where messages live
 
-Messages are JSON, in `src/i18n/locales/`:
+Every label, hint and menu in the editor is a message, looked up by its key. Messages are stored as JSON files in `src/i18n/locales/`:
 
-- `en-US/` holds every message, one file per area of the editor: `explorer.json`, `canvas.json`, `settings.json` and so on. `en-US/index.ts` gathers them, each under its file's name.
-- `en-GB.json` holds only the messages UK English spells differently, such as `Colour mode`. Any key it leaves out falls back to US English.
+- `en-US/` holds every message in US English, in one file per area of the editor: `explorer.json`, `canvas.json`, `settings.json` and so on. `en-US/index.ts` gathers them, each under its file's name.
+- `en-GB.json` holds only the messages that UK English spells differently, such as `Colour mode`. Any message it leaves out falls back to US English.
 
-A message's key is its file's name, then its path in the file: `t("settings.colorMode")`. Keys are typed against the US English files, so a key that doesn't exist fails to compile.
+A message's key is its file's name followed by its path in that file: `t("settings.colorMode")`. Keys are typed against the US English files, so a key that doesn't exist fails to compile.
 
-To add a message, add it to the US English file for its area. A new file also needs adding to `en-US/index.ts`. Write US English in American spelling, and add the UK spelling to `en-GB.json` when it differs. `npm run lint` fails on English written straight into a component, so every label in the editor has to be a message.
+To add a message, add it to the US English file for its area. A new file also needs adding to `en-US/index.ts`. Use American spelling in the US English files, and add the UK spelling to `en-GB.json` when it differs. `npm run lint` fails on English written straight into a component, so every label in the editor has to be a message.
 
 ## Placeholders, plurals and markup
 
-- **Placeholders** use single braces: `"Undo {action}"`, filled by `t("menu.undoAction", { action })`. Double braces are left alone, because the editor's own copy talks about story placeholders like `{{name}}`.
+- **Placeholders** use single braces: `"Undo {action}"`, filled by `t("menu.undoAction", { action })`. Double braces are left as they are, so messages can mention story placeholders such as `{{name}}`.
 - **Plurals** take i18next's suffixes, chosen by `count`: `lines_one` reads `{count} line`, `lines_other` reads `{count} lines`. Every plural needs an `_other` form.
 - **Markup**, such as a link inside a sentence, uses `Trans` with named tags: `"The run is open in its own window. <dock>Dock it here</dock>."`. A translation keeps the same tags and placeholders, wherever its word order puts them.
 
-Give a whole sentence one message, with placeholders for what changes. Never build a sentence from separate messages, since another language may need a different word order.
+Keep each sentence in a single message, with placeholders for the parts that change. Never build a sentence from separate messages, since another language may need a different word order.
 
 ## Add a language
 
@@ -35,11 +35,11 @@ Give a whole sentence one message, with placeholders for what changes. Never bui
 3. In `src/i18n/index.ts`, import the messages and add them to `resources` under the locale's code.
 4. To have **System** pick the language, update `resolveLocale` in `locale.ts`. It only chooses between US and UK English today, from the operating system's preferred languages.
 
-The **Language** setting lists **System** and every locale in `LOCALES`, so the new language appears there once it's added. The menus, dialogs and splash screen read the same messages.
+Once the locale is in `LOCALES`, the new language appears in the **Language** setting. The menus, dialogs and splash screen read the same messages.
 
 ## Check layouts with the pseudo-locale
 
-The pseudo-locale turns every message into accented look-alikes, about a third longer, in brackets: **Add node** becomes `[Àðð ñöðé ~~~]`. Text that isn't a message stays plain, and text that doesn't fit loses its closing bracket.
+The pseudo-locale replaces every message with an accented version, about a third longer, in brackets: **Add node** becomes `[Àðð ñöðé ~~~]`. Text that isn't a message stays plain, so you can spot it. Text with no closing bracket is being cut off.
 
 It exists only in development builds. Run the app with `npm start`, open the palette (<Keys k="Mod+K" />) and choose **Developer: Toggle pseudo-locale**. Choose it again to switch back.
 
@@ -47,7 +47,7 @@ It exists only in development builds. Run the app with `npm start`, open the pal
 
 ## What stays in English
 
-Only the editor is translated. These stay as written:
+Only the editor is translated. These stay in English:
 
 - Stories themselves, and the example stories.
 - The story page: its **Restart** button, its default error message and its `lang` attribute.
@@ -64,7 +64,7 @@ Only the editor is translated. These stay as written:
 - Labels built outside React, such as command names, follow a language switch.
 - `resolveLocale` maps the system's languages as expected.
 
-The override check reads `en-GB.json` only. Extend it to a new language's messages, and add cases to the `resolveLocale` tests for its codes. Run them with `npm test -- i18n`.
+The override check reads `en-GB.json` only. When you add a language, extend it to the new messages, and add `resolveLocale` cases for the language's codes. Run them with `npm test -- i18n`.
 
 ## Next
 

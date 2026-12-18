@@ -1,6 +1,6 @@
 ---
 title: Style hooks
-description: Hooks are the names custom CSS can select on the story page. Some you give to nodes and text yourself; the rest the page sets as the run moves, so styles can follow the scene, the reader's choices and the story's variables.
+description: Style hooks let custom CSS target specific nodes, text, variables and story states. Use them to change your story's look with the current scene or the reader's choices.
 draft: true
 sidebar:
   order: 2
@@ -9,18 +9,20 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-The Style pane's **Hooks** list shows every hook in the story, as in [Custom CSS](/docs/advanced/custom-css/). The examples on this page come from The Audition, under **Examples** on the welcome screen, which uses most of them.
+You give some hooks to nodes and text yourself, as anchors and tags. Sequill sets the rest as the story plays. The Style pane's **Hooks** list shows every hook in your story, as in [Custom CSS](/docs/advanced/custom-css/).
+
+The examples on this page come from The Audition, under **Examples** on the welcome screen.
 
 ## Name a node
 
 Select a node and open its **Properties** tab (<Keys k="Alt+E" />).
 
-- **Anchor** names this one node for CSS. It must be unique in the story.
-- **Tags** sort nodes into groups: give several nodes the same tag to style them alike. A node can have any number. Type one and press <kbd>↵</kbd>.
+- **Anchor** gives the node a unique name, so you can target it with CSS.
+- **Tags** group nodes, so you can style several nodes alike. A node can have any number. Type one and press <kbd>↵</kbd>.
 
 <Shot id="style-hooks-properties" alt="The Properties tab of an end node: Name, a Delay of 2000 ms, Role with End node ticked, then Anchor set to curtain over the line ID spotlight-n7, and Tags holding blackout." />
 
-Both start with a letter, `_` or `-`, and hold only letters, digits, `_` and `-`. A tag can't be one of the page's own classes, such as `node` or `current`.
+Anchors and tags must begin with a letter, `_` or `-`, and can contain only letters, digits, `_` and `-`. A tag can't be one of the page's own classes, such as `node` or `current`.
 
 Each time the node's text shows, it's written as an entry like this:
 
@@ -28,11 +30,11 @@ Each time the node's text shows, it's written as an entry like this:
 <div class="node blackout" id="spotlight-n7" data-anchor="curtain" data-tags="blackout">…</div>
 ```
 
-So `.node[data-anchor="curtain"]` selects that node's text, and `.blackout` the text of every node tagged `blackout`. To copy the first selector, right-click a node with an anchor and choose **Copy selector**.
+`.node[data-anchor="curtain"]` selects that node's text, and `.blackout` selects the text of every node tagged `blackout`. To copy the first selector, right-click a node with an anchor and choose **Copy selector**.
 
 ## Tag text
 
-Tags can also mark part of a node's text, such as everything one character says.
+You can also tag part of a node's text, such as a character's dialogue.
 
 1. In the **Content** tab, select the text, or put the cursor in a paragraph.
 2. Choose **Tag** in the toolbar.
@@ -42,12 +44,12 @@ Tags can also mark part of a node's text, such as everything one character says.
 
 In the editor, tagged text has a dotted underline and a tagged paragraph a dashed line down its left side. On the page, a tagged selection is wrapped in `<span class="director">`, and a tagged paragraph carries the class itself, as `<p class="cue">`. Select them as `.director` or `p.cue`.
 
-## Follow the run
+## Follow the story
 
-The page's `<body>` changes as the run moves, so one rule can restyle everything around a scene.
+Sequill updates attributes on the page's `<body>` as the story progresses. Use them to style a whole scene or state with one rule.
 
 - `data-anchor` and `data-tags` hold the current node's anchor and tags (node tags only, not tags on text). They're left off when it has none.
-- `data-state` says what the page is waiting for:
+- `data-state` gives the story's current state:
 
 | `data-state` | When |
 | --- | --- |
@@ -55,9 +57,9 @@ The page's `<body>` changes as the run moves, so one rule can restyle everything
 | `choice` | Waiting for a choice |
 | `auto` | Moving on by itself |
 | `delay` | Holding text for a delay |
-| `ended` | The run has ended |
+| `ended` | The story has ended |
 
-The latest entry of the current node also has the class `current`. During a delay, no entry has it, and `data-anchor` and `data-tags` already belong to the node that's about to show.
+The most recent entry of the current node has the class `current`. During a delay, no entry has it, and `data-anchor` and `data-tags` already belong to the node that's about to show.
 
 ```css
 /* Dim the stage in every scene tagged dim. */
@@ -72,7 +74,7 @@ Use `~=` with `data-tags`, since it can hold several tags separated by spaces.
 
 ## Style by variables
 
-Each of the story's variables is written on `<body>` as `data-var-` and its name, with its current value:
+Sequill writes each story variable on `<body>` as an attribute named `data-var-` followed by the variable's name, holding its current value:
 
 - **Text** as it is: `data-var-delivery="whisper"`.
 - **Number** and **Boolean** as written: `data-var-confidence="2"`, `data-var-lantern="true"`.
@@ -95,7 +97,7 @@ Maps, built-in variables, and variables whose names aren't valid in CSS (such as
 
 ## The page's own parts
 
-Every story page has the same structure, whatever its theme:
+Every theme uses the same page structure:
 
 ```html
 <div id="container">
@@ -117,7 +119,7 @@ Every story page has the same structure, whatever its theme:
 </div>
 ```
 
-Inside `#output`, the story so far:
+`#output` holds the story so far:
 
 | Selector | Selects |
 | --- | --- |
@@ -134,7 +136,7 @@ Each choice is a `<button>` in `#buttons`.
 
 ### Draw a prompt
 
-`#cursor` is always empty, and replies show as typed with nothing before them, so a prompt is drawn with `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
+`#cursor` is always empty, and replies show exactly as typed. To add a prompt before the reply field or earlier replies, use `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
 
 ```css
 #cursor::before { content: "What now? "; }
@@ -142,7 +144,7 @@ Each choice is a `<button>` in `#buttons`.
 ```
 
 :::caution[Problems tab]
-The Problems tab lists every hook your CSS names that the story never puts on the page, under **Custom CSS**, starting with its line: `Line 3: no node or text has tag “nigth”`. Others read `no node has anchor “stair”`, `“waiting” isn't a page state: use text, choice, auto, delay or ended` and `no variable is named “coin”`. A class that only your script adds is listed too.
+The Problems tab warns when your CSS names a hook your story doesn't have. These warnings are under **Custom CSS** and start with the line number, such as `Line 3: no node or text has tag “nigth”`. A class that only your script adds is listed too.
 :::
 
 ## Next

@@ -1,6 +1,6 @@
 ---
 title: Choices and links
-description: Choices are buttons under a node's text, and links are choices written into the text itself. Each one leads down its own path.
+description: Give readers options with choice buttons, or with links they click in the story's text.
 draft: true
 sidebar:
   order: 2
@@ -17,27 +17,27 @@ import Shot from "../../../../components/docs/Shot.astro";
 3. Choose **+ Choice** for each choice, and type its label.
 4. On the canvas, drag from the port at the right end of each choice's row, such as `[Walk away]`, to the node it leads to. Drop it on empty canvas to add a node there.
 
-The reader sees the choices as buttons under the text, in the order of the **Choices** list. Drag a choice by its handle to move it.
+Choices appear as buttons below the node's text. Drag them by their handles in the **Choices** list to change their order.
 
-To delete a choice, choose the bin beside it (**Delete choice**). If a path leads from it, Sequill asks first, since that path will stop working.
+To delete a choice, choose the bin beside it (**Delete choice**).
 
 ## Write a link
 
-A link is a choice in the middle of the text, such as `You could follow them`. Links work on Choice and Text nodes.
+Links let readers make a choice by clicking words in the text, such as `You could follow them`. Links work on Choice and Text nodes.
 
 1. Open the node's **Content** tab (<Keys k="Alt+C" />).
-2. Type the link's words between double square brackets: `[[follow them]]`. They become a link as you type the last bracket.
+2. Type the link's words between double square brackets: `[[follow them]]`. Sequill turns them into a link when you type the closing brackets.
 3. On the canvas, drag from the port at the end of the link's row to the node it leads to.
 
 <Clip id="choices-and-links-type" alt="The pointer clicks at the end of the node's text in the Content tab and types You could [[follow them]]. As the last bracket is typed, follow them becomes a link, and a [follow them] row appears in the node's footer on the canvas." />
 
-To make a link from words already in the text, select them and choose **Link** in the toolbar. To turn a link back into plain text, put the cursor in it and choose **Link** again, whose tooltip now reads **Remove link**. Delete all of a link's words, and the link goes too.
+To make a link from words already in the text, select them and choose **Link** in the toolbar. To remove a link, put the cursor inside it and choose **Link** again.
 
 The **Paths** tab lists the node's links under **Links**. Their label is their text, so change it in the **Content** tab.
 
 ## Links on a Text node
 
-On a Text node, the reader can click a link or type a reply. The node's paths can take either: a path from a link has a condition on **link**, and a typed reply never matches it.
+On a Text node, the reader can click a link or type a reply. You can draw paths for both. A link's path has a condition on **link**, which a typed reply never matches.
 
 <Shot id="choices-and-links-paths" alt="A Text node's Paths tab with two links, follow them and wait for nightfall. Paths 1 and 2 go where link is each of them; path 3 goes where response contains hello." />
 
@@ -45,9 +45,9 @@ On a Text node, the reader can click a link or type a reply. The node's paths ca
 
 ## Where links work
 
-Readers can click the links in the node the story is waiting at. Once the story moves on, links in earlier text stop working.
+Only links in the current node can be clicked. Links in earlier text stop working once the story moves on.
 
-Links on an Auto node, an end node or a portal exit can't be clicked, since the story doesn't wait there for a choice. A link inside [conditional text](/docs/state/conditional-text/) shows only when its branch does.
+Links on an Auto node, an end node or a portal exit can't be clicked, since the story doesn't wait there for a choice. A link inside [conditional text](/docs/state/conditional-text/) appears only when its branch is shown.
 
 :::caution[Problems tab]
 A Choice node with neither choices nor links is an error: `No choices or links: the run gets stuck here`. A choice or link that no path leads from is a warning, such as `Choice [Walk away] has no path`.

@@ -1,6 +1,6 @@
 ---
 title: Custom CSS
-description: Custom CSS restyles the story page on top of its theme. Use it to adjust a built-in theme, or to give characters, scenes and moments of the run a look of their own.
+description: Use custom CSS to build on your story's theme and give characters, scenes and passages a look of their own.
 draft: true
 sidebar:
   order: 1
@@ -11,9 +11,9 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ## Start from a theme
 
-Every story has a theme, which styles the whole story page. Pick it in **Story settings** under **Look**, or from **Theme** in the Run tab's **Style** pane. Both change the same setting.
+Each story has a theme that sets its default look. Pick it in **Story settings** under **Look**, or from **Theme** in the Run tab's **Style** pane. Both change the same setting.
 
-Custom CSS loads after the theme. Where one of your rules and one of the theme's set the same property with selectors of equal weight, yours wins. Start from the theme closest to what you want and change only what differs.
+Custom CSS loads after the theme, so your rules take precedence when selectors have equal specificity. Choose the theme closest to the look you want, then use custom CSS to change what differs.
 
 ## Edit custom CSS
 
@@ -22,12 +22,12 @@ Custom CSS loads after the theme. Where one of your rules and one of the theme's
 
 **Edit custom CSS** in **Story settings**, under **Look**, opens the same pane.
 
-The run restyles as you type, without restarting. The CSS is saved with the story, and <Keys k="Mod+Z" /> undoes changes to it like any other edit.
+CSS changes appear in the Run tab as you type, without restarting the story. The CSS is saved with the story, and <Keys k="Mod+Z" /> undoes changes to it like any other edit.
 
-The editor helps with the names the story page uses:
+The CSS editor helps you with:
 
 - **Completions.** Type `.` for the story's tags and the page's classes, `#` for the page's ids, or `[data-anchor="` for the story's anchors. Variables, tags and page states complete the same way inside their attribute selectors.
-- **Underlines.** A tag, anchor, variable or state that the story never puts on the page is underlined. Hover over it for the reason.
+- **Underlines.** The editor underlines tags, anchors, variables and states that your story doesn't have. Hover over an underline to see why.
 - **Hooks.** Choose **Hooks** to list everything the CSS can select in this story, grouped as **Anchors**, **Tags**, **Variables**, **State** and **Page**. Click one to insert its selector where the cursor was. Choose **Hooks** again to go back to the CSS.
 
 <Shot id="custom-css-hooks" alt="The Style pane with Hooks pressed. Anchors lists a node selector and a body selector for the anchor stairs, Tags lists .dark and a body selector for the tag dark, Variables lists body[data-var-oil] and var(--var-oil), State lists the five data-state values, and Page begins with .node and .node.current, each with a short description." />
@@ -36,7 +36,7 @@ The editor helps with the names the story page uses:
 
 ## Worked example: a group chat
 
-**Chatter** draws the story as a chat, with every message from one side. This example turns it into a group chat: each message shows who sent it, with their name above it and a round profile picture beside it, picked by the node's tag.
+The **Chatter** theme shows a story as chat messages, all from one side. This example uses node tags to turn it into a group chat, with the sender's name above each message and a round profile picture beside it.
 
 1. Start a story in **Chatter**, and write each message as its own node.
 2. Tag each node with who sends it: open its **Properties** tab (<Keys k="Alt+E" />) and add `mia` or `theo` under **Tags**.
@@ -104,7 +104,7 @@ The editor helps with the names the story page uses:
 How it works:
 
 - A node's tags are classes on its message, so `.node.mia` is every message Mia sends.
-- The first two rules give each person a name, an initial and a colour as custom properties. The rest read them with `var()`, so another person needs only a line of their own and their tag in each list.
+- The first two rules give each person a name, an initial and a colour as custom properties. The other rules read these properties with `var()`. To add another person, give them a line of their own and add their tag to each list of tags.
 - `::before` draws the name and `::after` draws the circle, so the CSS adds them without touching the story's text.
 - `.mia + .mia` is a message from Mia straight after another one from her. `:has(+ .mia)` is one with another from her straight after it.
 
@@ -112,13 +112,13 @@ To show a picture instead of an initial, set the circle's `background-image` to 
 
 ## Fonts and pictures
 
-The Run tab can't load anything from the internet, so a font or picture linked by web address doesn't show there. Exports load it, as long as the reader is online. To see it in the Run tab too, use fonts the reader's system already has, as above, or put the file in the CSS as a `data:` address.
+The Run tab can't load anything from the internet, so fonts and pictures linked by web address don't show there. Exported stories load them when the reader is online. To see it in the Run tab too, use fonts the reader's system already has, as above, or put the file in the CSS as a `data:` address.
 
 ## In exports
 
-Exports carry the custom CSS after the theme, as in the Run tab. An **HTML file** holds it inside the page, and a **ZIP** holds it as `css/style.css`, which you can keep editing after exporting. See [Export](/docs/run-and-export/export/).
+Exported stories include your custom CSS after the theme's, as in the Run tab. An **HTML file** holds it inside the page, and a **ZIP** holds it as `css/style.css`, which you can keep editing after exporting. See [Export](/docs/run-and-export/export/).
 
 ## Next
 
-- [Style hooks](/docs/advanced/style-hooks/) lists what the CSS can select: anchors, tags, variables and the run's state.
+- [Style hooks](/docs/advanced/style-hooks/) lists what the CSS can select: anchors, tags, variables and the story's state.
 - [Scripts](/docs/advanced/scripts/) add behaviour to the story page with JavaScript.

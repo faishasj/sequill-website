@@ -1,6 +1,6 @@
 ---
 title: Nodes and paths
-description: Nodes hold what the reader sees, and paths lead from one node to the next. A node's path type sets what it waits for before the story moves on.
+description: Nodes hold what the reader sees, and paths lead from one node to the next. A node's path type sets how the reader moves on to the next part of the story.
 draft: true
 sidebar:
   order: 1
@@ -12,27 +12,27 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ## Nodes
 
-A node is one step of the story. Select it, and the inspector edits what it holds:
+Each node is one part of your story. Select a node to edit it in the inspector:
 
 - **Content:** the text the reader sees, with any images.
 - **Paths:** its path type, and the paths that leave it.
 - **Actions:** changes to variables as the story enters or leaves it. See [Conditions and actions](/docs/state/conditions-and-actions/).
 - **Properties:** its **Name**, its **Delay**, and its role, such as start or end node.
 
-A node's **Name** is only for you. It labels the node on the canvas and in the Explorer, and readers never see it. Without one, the node goes by the first line of its text.
+A node's **Name** helps you organise your story and isn't visible to readers. If you don't enter a name, Sequill uses the first line of the node's text.
 
 To add a node, right-click empty canvas and choose **Add node** (<Keys k="Mod+Alt+N" />).
 
 ## Draw a path
 
-1. Point at a node. A **+ path** slot shows under its bottom-right corner.
+1. Hover over a node to reveal the **+ path** slot under its bottom-right corner.
 2. Drag from the slot to another node.
 
    <Clip id="nodes-and-paths-draw" alt="The pointer moves onto the start node and a + path slot appears under it. The pointer drags from the slot to a second node, and a path joins them, labelled always." />
 
-Drop the path on empty canvas instead, and Sequill adds a node there. **Settings… › Canvas › Path drop** chooses whether that adds a node, a fork, or asks each time.
+Drop the path on empty canvas instead, and Sequill adds a node there. To add a fork instead, or be asked each time, change **Settings… › Canvas › Path drop**.
 
-Each path has a row in its node's footer. Drag the square port at the end of the row to another node to retarget the path. To delete a path, right-click it and choose **Delete path**.
+Each outgoing path appears as a row at the bottom of its node. Drag the square port at the end of the row to another node to retarget the path. To delete a path, right-click it and choose **Delete path**.
 
 ## Path types
 
@@ -46,7 +46,7 @@ A node's path type says what the story waits for before it follows a path. Set i
 
 New nodes start as **Text**. To start them as something else, change **Path type** under **Settings… › New nodes**.
 
-The **Paths** tab lists a node's paths in the order the story checks them. The story follows the first path whose conditions hold, so drag a path by its handle to move it up or down. A path with no conditions always holds: the first one reads **always** and any later one **otherwise**. On an Auto node, it reads **continue**.
+The **Paths** tab lists a node's paths in the order the story checks them. The story follows the first path whose conditions are met, so drag a path by its handle to move it up or down. A path without conditions always matches. As the first path it reads **always**. After other paths it acts as a fallback and reads **otherwise**. On an Auto node, it reads **continue**.
 
 ## Match typed replies
 
@@ -61,17 +61,17 @@ Under **Reply matching**, tick **Capitalization** and **Punctuation** beside **I
 
 <Shot id="nodes-and-paths-reply" alt="A Text node's Paths tab: Reply matching ignores capitalization and punctuation. Path 1 goes to the boat if response is the island; path 2 goes home if response has word home." />
 
-A path without conditions takes every reply that no path above it takes. When no path takes the reply, the story page shows a message that it didn't understand, and the reader can try again.
+A path without conditions acts as a fallback for replies that don't match any earlier path. If no path matches, the reader sees an error message and can try another reply.
 
 <Shot id="nodes-and-paths-run" alt="The Run tab: the reader types Anywhere and the story answers Sorry, I didn't get that. Then they type The island! and the story moves on to the boat and the island." />
 
-A condition can also match a reply by what it means rather than its exact words. See [Conditions and actions](/docs/state/conditions-and-actions/).
+You can also match replies by meaning rather than exact wording. See [Conditions and actions](/docs/state/conditions-and-actions/).
 
 ## Start and end
 
 Every story has one start node, tagged `START`, where the reader begins. To start somewhere else, right-click another node and choose **Mark as start**. The start node can't be deleted until another node takes its place.
 
-An end node finishes the story after its text, and the story page offers **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it.
+An end node ends the story after showing its text. The reader can then choose **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it.
 
 :::caution[Problems tab]
 A node that isn't an end node but has no paths out is an error: `Dead end: no paths out`.
@@ -79,7 +79,7 @@ A node that isn't an end node but has no paths out is an error: `Dead end: no pa
 
 ## Hold the text back
 
-To pause before a node's text appears, open its **Properties** tab and type a number of milliseconds in **Delay**: `1500` waits a second and a half. Until the text shows, the reader can't reply or pick a choice, and an Auto node waits too before it moves on.
+To pause before a node's text appears, open its **Properties** tab and type a number of milliseconds in **Delay**: `1500` waits a second and a half. The reader can't reply until the delay ends. Auto nodes also wait for the delay before moving on.
 
 ## Next
 

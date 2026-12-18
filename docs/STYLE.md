@@ -8,7 +8,7 @@ People who want to write interactive fiction. Many have never coded and don't kn
 
 ## Page shape
 
-1. **Frontmatter.** `title` is the topic in sentence case (`Nodes and paths`). `description` is the lead: one or two sentences on what the thing is and why you'd use it. It shows under the title, so the body never repeats it.
+1. **Frontmatter.** `title` is the topic in sentence case (`Nodes and paths`). `description` is the lead: one or two direct sentences on what the reader can do with the feature or will learn on the page, not a tour of how it works. It shows under the title, so the body never repeats it.
 2. **Sections** with `##` headings. Task sections are imperative and short (`Place a portal`, `Offer two choices`). Reference sections name the thing (`Bottom panel`). Use `###` only when a section really splits in two.
 3. **Next.** End with a `## Next` section of one to three links, when there's a natural next page.
 
@@ -17,7 +17,12 @@ Keep pages short. A page that needs more than six sections is two pages.
 ## Voice
 
 - Second person, present tense: "Drag the port to empty canvas." Not "the user", "we" or "let's".
-- Plain words and short sentences. One idea per sentence.
+- Plain words and short sentences. One idea per sentence: don't join several behaviours into one sentence, even when that adds a few words.
+- Lead with what the reader can do, not what the app does inside. "Choose **Remove condition** to remove the frame and keep its text", not "the button takes the frame away".
+- Say "the story" for what the reader plays, and keep "run" for the Run tab and its controls (**Restart run**). Don't make the story or the page the actor where the reader is: "The reader can choose **Restart**", not "the story page offers **Restart**".
+- Conditions are **met** and paths **match**: "the first path whose conditions are met", not "whose conditions hold" or "the path catches them".
+- Name what you mean instead of "it", "one" or "them" when two things could be meant, and skip filler like "So", "This one…" and "The rest…".
+- Leave out what the reader doesn't need before acting: confirmation dialogs, what deleting obviously deletes, small UI details such as counts at the end of a list.
 - Say what to do, then what happens when it isn't obvious or needs a name: "Choose **Create story**. The editor opens with one node, tagged `START`."
 - No marketing ("powerful", "seamless", "simply", "just"), no jokes, no exclamation marks.
 - No claims that can't be checked in the app, such as how long something takes ("about ten minutes") or that a way is the quickest.
@@ -61,7 +66,7 @@ Use the editor's terms, exactly, and never a synonym. They're the messages in se
 ## Boxes
 
 - `:::tip` for a shortcut or a quicker way to do what the page just showed. One or two sentences, no title.
-- `:::caution[Problems tab]` for what the Problems tab reports about the page's subject, quoting its message as the app words it.
+- `:::caution[Problems tab]` for what the Problems tab reports about the page's subject, quoting its message as the app words it. Only for a common mistake or an important limit; the [Problems](/docs/run-and-export/problems/) page covers the rest, so don't list every message.
 - `:::danger` only for something that loses work.
 - At most two boxes on a page, and never two in a row.
 

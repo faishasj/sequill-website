@@ -1,6 +1,6 @@
 ---
 title: The Run tab
-description: The Run tab plays your story in its theme, as a reader will see it, while you keep writing. Use it to try each branch, watch variables change and check how the story looks.
+description: Play and test your story as you write. Use the Run tab to try different paths, watch variables change and check how your story looks.
 draft: true
 sidebar:
   order: 1
@@ -11,27 +11,27 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ## Start a run
 
-Choose **Run** in the title bar, or press <Keys k="Mod+R" />. The bottom panel opens on the **Run** tab and the story plays from its start node. Reply or pick choices in the run as a reader would.
+Choose **Run** in the title bar, or press <Keys k="Mod+R" />. The bottom panel opens on the **Run** tab and the story plays from its start node. Type replies or pick choices to test your story as a reader would.
 
 <Shot id="run-tab" alt="The Run tab playing The Last Light after the reply open the letter, with the Variables pane beside it: suspicion is 1, foundKey is false, and the built-in variables are listed underneath." />
 
 If the panel shows `This story has no start node. Mark a node as the start to run it.`, right-click a node on the canvas and choose **Mark as start**.
 
-The Run tab never saves progress. **Remember progress** in **Story settings** only changes [exported stories](/docs/run-and-export/export/).
+The Run tab doesn't save the reader's progress. **Remember progress** in **Story settings** only changes [exported stories](/docs/run-and-export/export/).
 
 ## Move around a run
 
 The controls sit at the right of the panel's tab strip:
 
 - **Restart run** starts again from the start node, with every variable back at its initial value. <Keys k="Mod+R" /> does the same, and so does the **Restart** button on the story page.
-- **Step back** undoes the last reply, back to where the story waited for it. Press it again to go further back.
-- **Go to node…** starts the run at the node you pick, with every variable at its initial value. Use it to try a scene deep in the story without playing up to it.
+- **Step back** returns to the last point where the story waited for a reply. Press it again to go further back.
+- **Go to node…** starts the story at the node you pick and resets every variable to its initial value. Use it to try a scene deep in the story without playing up to it.
 
 ## Watch the variables
 
-Choose **Variables** in the tab strip to show the story's variables beside the run, with the value each has right now. Your own variables are under **Story**. Under **Built-in** are the ones Sequill keeps for you, such as **response** (the last reply) and **visits** (how many times the run has reached each node).
+Choose **Variables** in the tab strip to show the story's variables beside the run, with the value each has right now. Variables you've created are under **Story**. Built-in variables are under **Built-in**, such as **response** (the last reply) and **visits** (how many times the story has reached each node).
 
-The values change as you play, so this is where to check that a choice added the point or set the flag it should. [Variables](/docs/state/variables/) covers making them.
+Use this pane to check that choices and actions change variables as you expect. [Variables](/docs/state/variables/) covers making them.
 
 ## Change the look
 
@@ -39,21 +39,21 @@ Choose **Style** to show the story's **Theme** and its **Custom CSS** beside the
 
 <Shot id="run-style" alt="The Run tab playing The Audition in the Spotlight theme, with the Style pane beside it: a Theme list set to Spotlight, then the story's custom CSS." />
 
-Custom CSS restyles the story page on top of its theme, for writers who know CSS. **Hooks** lists the names in your story that CSS can select, such as node anchors and tags. See [Custom CSS](/docs/advanced/custom-css/).
+Use **Custom CSS** to change your story's look beyond its theme. **Hooks** lists the names in your story that CSS can select, such as node anchors and tags. See [Custom CSS](/docs/advanced/custom-css/).
 
-**Script** shows the story's script, JavaScript that runs on the story page. If it fails while the run plays, a count shows on **Script**, and the pane lists each error under **Errors**. See [Scripts](/docs/advanced/scripts/).
+**Script** shows the story's script, JavaScript that runs on the story page. If it fails while the story plays, a count shows on **Script**, and the pane lists each error under **Errors**. See [Scripts](/docs/advanced/scripts/).
 
 ## Keep writing while it runs
 
-Edits reach the run as you make them, without restarting it. A new theme or custom CSS shows at once. Changes to nodes and paths apply from the run's next step. Text already on the page stays as it was shown, so restart the run to read it again from the top.
+Your edits reach the Run tab as you make them, without a restart. A new theme or custom CSS shows at once. Changes to nodes and paths apply from the story's next step. Text already shown doesn't update, so restart to see changes to earlier passages.
 
-If you delete the node the run is at, the run restarts.
+If you delete the node the story is at, the Run tab restarts.
 
 ## Pop out the run
 
-Choose **Pop out run window** at the right end of the tab strip. The run fills the editor window, with the same controls, and keeps its place. Choose **Dock run window** to put it back in the bottom panel.
+Choose **Pop out run window** at the right end of the tab strip. The run fills the editor window with the same controls, without losing its place. Choose **Dock run window** to put it back in the bottom panel.
 
 ## Next
 
-- [Problems](/docs/run-and-export/problems/) finds what would stop a run before you play into it.
+- [Problems](/docs/run-and-export/problems/) finds what would stop your story before you play into it.
 - [Export](/docs/run-and-export/export/) turns the story into a page readers can open.

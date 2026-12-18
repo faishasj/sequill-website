@@ -12,18 +12,18 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 A Sequill story is a graph. Each **node** holds a passage of text, and **paths** lead from one node to the next. The reader moves along the paths by picking a choice or typing a reply.
 
-Here you'll write a story with one decision: a door the reader can open or walk away from.
+In this tutorial, you'll write a short story where the reader chooses whether to open a door or walk away.
 
 ## Start a story
 
 1. On the welcome screen, choose **New story** (<Keys k="Mod+N" />).
-2. Pick a theme. It sets how the story looks to readers, and you can change it at any time. **Inkwell** is a good start.
+2. Choose a theme to set your story's look. You can change it later. For this tutorial, select **Inkwell**.
 
    <Shot id="first-story-theme" alt="The New story dialog: a grid of themes, each with a preview, a name and a line about its look. Inkwell is selected." />
 
 3. Choose **Create story**.
 
-The editor opens with one node, tagged `START`. It's the first thing the reader sees.
+The editor opens with a single node, labelled `START`. This is where your story begins.
 
 <Shot id="first-story-new" alt="A new story's canvas: one node, tagged START, holding the words New node." />
 
@@ -36,7 +36,7 @@ The editor opens with one node, tagged `START`. It's the first thing the reader 
 
 ## Offer two choices
 
-A new node waits for the reader to type a reply. This one should offer choices instead.
+By default, a new node waits for a typed reply. Change this node to offer two choices instead.
 
 1. Open the **Paths** tab (<Keys k="Alt+P" />).
 2. Set **Path type** to **Choice**.
@@ -51,34 +51,34 @@ A new node waits for the reader to type a reply. This one should offer choices i
    <Clip id="first-story-connect" alt="The pointer drags from the port beside Open the door to empty canvas. A dashed outline marked NEW NODE follows it, and on release a new node appears there, joined to the choice by a path." />
 
 2. Replace its `New node` with `The room beyond is full of candles, all lit.`
-3. Do the same from `[Walk away]`, with `You leave the light behind you.`
+3. Repeat these steps for `[Walk away]`, using `You leave the light behind you.` as the new node's text.
 
 ## End the story
 
-A node with no paths out is a dead end, and the Problems tab reports it. Mark these two as endings instead: right-click each one and choose **Mark as end**.
+Mark both new nodes as endings. Right-click each node and choose **Mark as end**.
 
 <Clip id="first-story-ending" alt="The finished graph, with one node still tagged TEXT. The pointer right-clicks it and chooses Mark as end from the menu, and the node turns red, tagged END like the other." />
 
 ## Play it
 
-Press <Keys k="Mod+R" />. The story plays in the **Run** tab at the bottom, in its theme, as a reader will see it. Pick a choice, then choose **Restart** to try the other.
+Press <Keys k="Mod+R" />. The **Run** tab opens at the bottom of the editor, showing your story as readers will see it. Pick a choice, then choose **Restart** to try the other.
 
 <Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then the two choices as buttons." />
 
-Keep the Run tab open while you write: edits show in the run straight away.
+Keep the Run tab open while you write. Your edits appear in it straight away.
 
 ## Save it
 
-Press <Keys k="Mod+S" /> and choose where to keep the story. It saves as a `.sequill` file. From then on, Sequill saves your changes as you work.
+Press <Keys k="Mod+S" /> and choose where to keep the story. It saves as a `.sequill` file. After that, Sequill saves your changes automatically.
 
 To give the story a title, open **Story settings** from the activity bar on the left and fill in **Title**.
 
 ## Export it
 
-Press <Keys k="Mod+E" /> to open the **Export** view, then choose **Export story…**. You get one HTML file with everything inside it. Open it in a browser, send it to a friend, or put it on any website.
+Press <Keys k="Mod+E" /> to open the **Export** view, then choose **Export story…**. Sequill creates a single HTML file containing your story. You can open it in a browser, share it with others or publish it on a website.
 
 ## Next
 
-- [The editor at a glance](/docs/start-here/the-editor/) names every part of the window.
+- Explore the editor's main parts in [The editor at a glance](/docs/start-here/the-editor/).
 - [Nodes and paths](/docs/structure/nodes-and-paths/) covers typed replies, where the reader writes their own answer.
 - Open an example story from the welcome screen to see what a finished one looks like.

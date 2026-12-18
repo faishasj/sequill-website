@@ -1,6 +1,6 @@
 ---
 title: Install
-description: Sequill runs on macOS, Windows and Linux. Download the version for your computer, install it like any other app, and you're ready to write.
+description: Download and install Sequill on macOS, Windows or Linux.
 draft: true
 sidebar:
   order: 1
@@ -25,7 +25,7 @@ Get the latest version from the [releases page](https://github.com/faishasj/sequ
 
 ## Install on Windows
 
-Run `Sequill-… Setup.exe`. It installs Sequill and opens it, and adds it to the Start menu.
+Run `Sequill-… Setup.exe` to install Sequill. Once it's installed, Sequill opens and appears in the Start menu.
 
 ## Install on Linux
 
@@ -43,8 +43,8 @@ Then open **Sequill** from your app launcher.
 
 ## Build it yourself
 
-Sequill is open source. To run it from its code, or to help work on it, see [Develop Sequill](/docs/contributing/develop/).
+Sequill is open source. To build it from source or help develop it, see [Develop Sequill](/docs/contributing/develop/).
 
 ## Next
 
-Sequill opens on the welcome screen. [Write your first story](/docs/start-here/your-first-story/) from there.
+Once Sequill is installed, follow [Your first story](/docs/start-here/your-first-story/) to get started.

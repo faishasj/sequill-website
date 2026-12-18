@@ -1,6 +1,6 @@
 ---
 title: Conditions and actions
-description: Conditions decide which path the run takes, by testing variables. Actions change variables as the run enters or leaves a node. Together they let a story remember what the reader did.
+description: Use conditions to control which paths the story follows, and actions to update variables as the story progresses.
 draft: true
 sidebar:
   order: 3
@@ -14,9 +14,9 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 1. Select the node the path leaves from, and open its **Paths** tab (<Keys k="Alt+P" />).
 2. On the path's card, choose **+ Condition**.
-3. Pick a variable, then an operator, then a value. The value can also be another variable, picked from the field's list.
+3. Pick a variable, then an operator, then a value. You can also compare against another variable by picking it from the field's list.
 
-The path is followed only when its conditions hold. Add more with **+ Condition**: they're joined by **and**, so all of them must hold. Change **and** to **or** to start a second group. The path is then followed when every condition in either group holds.
+The path is followed only when its conditions are met. Add more conditions with **+ Condition**. Conditions joined by **and** must all be met. Change **and** to **or** to start a second group. The path is then followed when all the conditions in either group are met.
 
 <Shot id="conditions-paths" alt="The Paths section of a Choice node with three paths. Path 1 has two conditions, response is Pay the fare and coins at least 2. Path 2 has response is Pay the fare. Path 3 has response is Wait." />
 
@@ -31,11 +31,11 @@ The operators depend on the variable's type:
 
 On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed.
 
-## How the run picks a path
+## How a path is picked
 
-The run checks a node's paths from the top of the Paths tab down, and follows the first one whose conditions hold. In the example above, a reader with 3 coins who picks **Pay the fare** takes path 1. With 1 coin, path 1 fails and path 2 catches them.
+Sequill checks a node's paths in the order they appear in the Paths tab, and follows the first path whose conditions are met. In the example above, a reader with 3 coins who picks **Pay the fare** follows path 1. With only 1 coin, the reader follows path 2 instead.
 
-A path with no conditions always holds. It reads **always** when it's first and **otherwise** when it comes after others, so put it last as the fallback.
+A path without conditions always matches. Put one at the end of the list as a fallback, labelled **otherwise**. As the first path, it reads **always**.
 
 Drag a card by its handle to change the order.
 
@@ -45,7 +45,7 @@ On the canvas, the node's footer lists its paths in the same order, with their c
 
 <Shot id="conditions-canvas" alt="The canvas: a start node whose footer reads [Pay the fare] and coins ≥ 2, then [Pay the fare], then [Wait], with a path from each row. The first leads to an Auto node whose footer lists three On enter actions." />
 
-When no path holds on a Text or Choice node, the reader sees an error message (`Sorry, I didn't get that.`) and can try again. On a [fork](/docs/structure/forks/) or an Auto node, the run ends.
+When no path matches on a Text or Choice node, the reader sees an error message (`Sorry, I didn't get that.`) and can try again. On a [fork](/docs/structure/forks/) or an Auto node, the story ends.
 
 :::caution[Problems tab]
 Paths under one with no conditions can never be taken, and the Problems tab warns: `1 path below “otherwise” is never taken`.
@@ -59,7 +59,7 @@ Paths under one with no conditions can never be taken, and the Problems tab warn
 
 <Shot id="conditions-actions" alt="An Auto node's On enter actions: coins subtract 2, then luck set to random from 1 to 6, then pack remove bread." />
 
-**On enter** runs when the run reaches the node, before its text shows, so the text can show the new values. **On exit** runs as the run leaves, after it has picked the next path. Actions run from the top down; drag a card to change the order. Choose **+ Condition** on an action to run it only when its conditions hold.
+**On enter** actions run before the node's text appears, so the text can show the updated values. **On exit** actions run as the story leaves the node, after the next path has been picked. Actions run from the top down. Drag a card to change the order. Choose **+ Condition** on an action to run it only when its conditions are met.
 
 What you can do depends on the type:
 
@@ -72,9 +72,9 @@ What you can do depends on the type:
 
 Every type also has **set by function**, which, like the **ƒ Function** row in a condition, runs a function from the story's script. See [Scripts](/docs/advanced/scripts/).
 
-## Write a number
+## Mathematical expressions
 
-A Number value, in a condition or an action, can be a sum. Use `+`, `-`, `*`, `/` and brackets, and put variables in double braces: `{{coins}} * 2 + 1`. These work too:
+A Number value in a condition or action can be an expression. Use `+`, `-`, `*`, `/` and brackets, and put variable names in double braces: `{{coins}} * 2 + 1`. You can also use these functions:
 
 | Write | Gives |
 | --- | --- |
@@ -83,22 +83,22 @@ A Number value, in a condition or an action, can be a sum. Use `+`, `-`, `*`, `/
 | `round(…)`, `floor(…)`, `ceil(…)` | The number rounded to the nearest, down or up |
 | `abs(…)` | The number without its minus sign |
 
-A sum that can't be worked out, such as one that divides by zero, leaves the variable as it was, and a condition with one doesn't hold.
+An action with an expression that can't be calculated, such as one that divides by zero, doesn't change its variable. A condition with such an expression is never met.
 
 ## Match a reply by meaning
 
-On a Text node, a condition on **response** can use **means** instead of **is**. Its value is a phrase, such as `open the letter`, and it holds when the reader types something close in meaning: `break the seal`, `tear it open`.
+On a Text node, a condition on **response** can use **means** instead of **is**. Enter a phrase, such as `open the letter`. The condition also matches replies with a similar meaning, such as `break the seal` or `tear it open`.
 
-Each phrase gets a score in percent for how close the reply is. Among all of a node's **means** phrases, the closest one wins, as long as it scores at least **Match at**.
+Sequill gives each phrase a percentage score for how close it is to the reader's reply. The node's closest **means** phrase matches, as long as its score is at least **Match at**.
 
 Once a path has a **means** condition, the Paths tab's **Reply matching** section adds two rows:
 
 - **Match at** sets this node's minimum. Leave it blank to use the story's, set in **Story settings** under **Replies**.
-- **Test reply** scores whatever you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.
+- **Test reply** scores a reply you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.
 
 <Shot id="conditions-meaning" alt="Reply matching with Match at 35% and Test reply look at the envelope, scoring five phrases. look closely at the envelope wins at 82%, examine the envelope gets 78%, open the letter 37%, and break the seal and tear it open are dimmed at 5% and 2%." />
 
-The **Replies** section also picks the **Meaning model**, which only understands English. The Last Light, under **Examples** on the welcome screen, matches its first reply by meaning.
+Choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English only. The Last Light, under **Examples** on the welcome screen, matches its first reply by meaning.
 
 ## Next
 
