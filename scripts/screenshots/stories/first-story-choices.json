@@ -1,0 +1,53 @@
+{
+  "title": "The Door",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "A door stands at the end of the corridor. Light shows under it."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "open",
+              "label": "Open the door"
+            },
+            {
+              "id": "walk",
+              "label": "Walk away"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": []
+}

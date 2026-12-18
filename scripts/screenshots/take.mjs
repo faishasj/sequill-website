@@ -13,6 +13,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { chromium } from "playwright";
+import sharp from "sharp";
 
 import { buildEditor } from "./build.mjs";
 import { openEditor, openStory, serve } from "./editor.mjs";
@@ -21,6 +22,9 @@ import { shots } from "./shots.mjs";
 const root = resolve(import.meta.dirname, "../..");
 const desktopDir = resolve(process.env.SEQUILL_DESKTOP ?? join(root, "../sequill-desktop"));
 const outDir = join(root, "src/assets/docs/shots");
+const clipDir = join(root, "src/assets/docs/clips");
+/** Clips play at this many frames a second. */
+const FPS = 15;
 const VIEWPORT = { width: 1440, height: 900 };
 const MODES = ["light", "dark"];
 
@@ -79,6 +83,52 @@ function editorSteps(page) {
       await settle();
     },
     panel: () => page.locator('section[aria-label="Panel"]'),
+    /** The centre of a node's port, by the port's id (`button:<choice id>` for a choice). */
+    async port(nodeId, handleId) {
+      const box = await page.locator(`.react-flow__node[data-id="${nodeId}"] .react-flow__handle[data-handleid="${handleId}"]`).boundingBox();
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    },
+    /** Box of the canvas on screen. */
+    canvas: () => page.locator(".react-flow").boundingBox(),
+    /** Pans the canvas by dragging empty pane from the side the drag moves away from. */
+    async pan(dx, dy) {
+      const canvas = await this.canvas();
+      const from = { x: dx < 0 ? canvas.x + canvas.width - 80 : canvas.x + 80, y: canvas.y + 80 };
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await page.mouse.move(from.x + dx, from.y + dy, { steps: 10 });
+      await page.mouse.up();
+      await settle();
+    },
+    /** Box of a node on screen. */
+    node: (nodeId) => page.locator(`.react-flow__node[data-id="${nodeId}"]`).boundingBox(),
+    /** Drags from `from` to `to` in `steps` moves, calling `onStep` after each (a clip's frames). */
+    async drag(from, to, options = {}) {
+      await page.mouse.move(from.x, from.y);
+      await page.mouse.down();
+      await this.glide(from, to, options);
+      await page.mouse.up();
+    },
+    /** Moves the mouse from `from` to `to` without pressing, easing in and out. */
+    async glide(from, to, { steps = 20, onStep = async () => {} } = {}) {
+      for (let i = 1; i <= steps; i += 1) {
+        const t = i / steps;
+        const ease = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+        await page.mouse.move(from.x + (to.x - from.x) * ease, from.y + (to.y - from.y) * ease);
+        await onStep();
+      }
+    },
+    /** Draws a pointer where the mouse is: headless screenshots leave the real one out. */
+    async showPointer() {
+      await page.evaluate(() => {
+        const pointer = document.createElement("div");
+        pointer.innerHTML =
+          '<svg width="20" height="28" viewBox="0 0 20 28"><path d="M1 1v22l6-6 4 9 4-2-4-9h8z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        Object.assign(pointer.style, { position: "fixed", left: "-40px", top: "-40px", zIndex: 99999, pointerEvents: "none" });
+        document.body.append(pointer);
+        addEventListener("mousemove", (e) => Object.assign(pointer.style, { left: `${e.clientX - 1}px`, top: `${e.clientY - 1}px` }), true);
+      });
+    },
     /** The inspector, down to the end of what it shows. */
     async inspector() {
       return page.evaluate(() => {
@@ -109,6 +159,15 @@ function editorSteps(page) {
   };
 }
 
+/** An animated WebP that loops like a GIF, and its last frame as a PNG for readers who prefer reduced motion. */
+async function saveClip(frames, base) {
+  await mkdir(clipDir, { recursive: true });
+  await sharp(frames, { join: { animated: true } })
+    .webp({ quality: 82, effort: 6, loop: 0, delay: frames.map(() => Math.round(1000 / FPS)) })
+    .toFile(`${base}.webp`);
+  await sharp(frames[frames.length - 1]).png().toFile(`${base}.png`);
+}
+
 const filter = process.argv[2];
 const chosen = shots.filter((shot) => !filter || shot.id.includes(filter));
 if (chosen.length === 0) throw new Error(`No shot id contains “${filter}”.`);
@@ -125,7 +184,19 @@ try {
   for (const shot of chosen) {
     for (const mode of MODES) {
       const page = await openEditor(browser, server.url, mode, VIEWPORT);
-      const kept = await shot.take(editorSteps(page));
+      const editor = editorSteps(page);
+      if (shot.clip) {
+        const frames = [];
+        const clip = await shot.clip(editor, async (box, count = 1) => {
+          const frame = await page.screenshot({ clip: box });
+          for (let i = 0; i < count; i += 1) frames.push(frame);
+        });
+        await saveClip(frames, join(clipDir, `${shot.id}-${mode}`));
+        console.log(`  ${shot.id}-${mode}.webp (${frames.length} frames)`);
+        await page.close();
+        continue;
+      }
+      const kept = await shot.take(editor);
       const path = join(outDir, `${shot.id}-${mode}.png`);
       if (kept && typeof kept.screenshot === "function") await kept.screenshot({ path });
       else await page.screenshot({ path, ...(kept && { clip: kept }) });

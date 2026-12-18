@@ -84,7 +84,8 @@ export async function openStory(page, story, name) {
     [JSON.stringify(story), `/Stories/${name}.sequill`],
   );
   await page.waitForURL(/#\/edit/);
-  await page.waitForTimeout(500);
+  // The canvas centres the start node once it has measured it.
+  await page.waitForTimeout(1200);
 }
 
 /** A page on the welcome screen, in `mode` ("light" or "dark"). */

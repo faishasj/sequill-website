@@ -7,6 +7,7 @@ sidebar:
 ---
 
 import Keys from "../../../../components/docs/Keys.astro";
+import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
 A Sequill story is a graph. Each **node** holds a passage of text, and **paths** lead from one node to the next. The reader moves along the paths by picking a choice or typing a reply.
@@ -17,6 +18,9 @@ Here you'll write a story with one decision: a door the reader can open or walk 
 
 1. On the welcome screen, choose **New story** (<Keys k="Mod+N" />).
 2. Pick a theme. It sets how the story looks to readers, and you can change it at any time. **Inkwell** is a good start.
+
+   <Shot id="first-story-theme" alt="The New story dialog: a grid of themes, each with a preview, a name and a line about its look. Inkwell is selected." />
+
 3. Choose **Create story**.
 
 The editor opens with one node on the canvas, tagged `START`: the first thing the reader sees.
@@ -44,6 +48,9 @@ Each choice now has its own row in the node's footer on the canvas, with a port 
 ## Connect each choice
 
 1. Drag from the port beside `Open the door` to an empty part of the canvas, and let go. Sequill adds a node there, with a path from the choice.
+
+   <Clip id="first-story-connect" alt="The pointer drags from the port beside Open the door to empty canvas. A dashed outline marked NEW NODE follows it, and on release a new node appears there, joined to the choice by a path." />
+
 2. Type its text: `The room beyond is full of candles, all lit.`
 3. Do the same from `Walk away`, and type: `You leave the light behind you.`
 
@@ -54,6 +61,10 @@ The start node's **Paths** tab now lists a path for each choice.
 ## End the story
 
 A node with no paths out is a dead end, and the Problems tab reports it. Tell Sequill these two are meant to end the story: right-click each one and choose **Mark as end**.
+
+Both are now tagged `END`, and the story is complete.
+
+<Shot id="first-story-graph" alt="The finished story on the canvas: the start node, with a path from each choice to its own node tagged END." />
 
 ## Play it
 

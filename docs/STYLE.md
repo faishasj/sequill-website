@@ -81,11 +81,35 @@ import Shot from "../../../../components/docs/Shot.astro";
 <Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then two choices." />
 ```
 
+### When to show one
+
+- Show what the reader hasn't seen yet: a dialog, panel or view the first time a page sends them there.
+- Show the result of a set of steps, so the reader can check theirs looks the same.
+- Skip what the words already cover: a single button, a field, a menu with one item to pick.
+- Use a clip, not a screenshot, for an action that moves: dragging a path, resizing, reordering. A screenshot can only show where it starts or ends.
+
+### Placing them
+
 - One screenshot per idea, cropped to the part being explained (an element, or the box around some). Never the whole window, except on The editor at a glance.
 - Put a shot after the step that produces what it shows, never before.
 - Use the example stories, or a story file in `scripts/screenshots/stories/`. Never a real person's story.
 - Alt text says what the picture shows, not "screenshot of…".
+- A shot of one step sits inside that step, indented under it, so the list keeps its numbers.
 - Until a shot exists, leave a comment where it goes: `{/* shot: first-story-choices — the start node's Paths tab with two choices */}`.
+
+### Clips
+
+A clip is a shot with a `clip` function instead of `take`: it moves the pointer with the `glide` and `drag` helpers and calls `frame(box)` for each frame to keep. It's saved as a looping animated WebP, which is smaller and sharper than a GIF, plus its last frame as a PNG. The `Clip` component shows the PNG to readers who prefer reduced motion.
+
+```mdx
+import Clip from "../../../../components/docs/Clip.astro";
+
+<Clip id="first-story-connect" alt="The pointer drags from a choice's port to empty canvas, and a new node appears there." />
+```
+
+- Keep a clip to one action, a few seconds long, and hold the result for two seconds before it loops.
+- Keep the box still: if the app moves the canvas after the action, set the scene up so it doesn't.
+- Alt text describes the action from start to end.
 
 ## Checking
 
