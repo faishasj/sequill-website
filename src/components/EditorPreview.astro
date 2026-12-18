@@ -8,46 +8,46 @@ import { toLocale, useTranslations } from "../i18n";
  */
 const t = useTranslations(toLocale(Astro.currentLocale));
 
-/** Path from Doormat › Open it to The letter: left, top, width, height. */
-const PATH = [
-  [182, 107, 30, 2],
-  [210, 107, 2, 40],
-  [160, 145, 52, 2],
-  [160, 145, 2, 14],
-];
 ---
 
 <div class="editor" role="img" aria-label={t("play.label")} data-editor-preview>
   <div class="window-title">{t("play.window")}</div>
   <div class="main">
     <div class="canvas sq-grid">
-      <div class="sq-node small start doormat" data-part="doormat">
-        <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span>{t("graph.start")}</span></div>
-        <div class="sq-node-body">{t("play.node1.text")}</div>
-        <div class="sq-node-divider"></div>
-        <div class="sq-node-row">{t("play.node1.choice1")}</div>
-        <div class="sq-node-row">{t("play.node1.choice2")}</div>
-      </div>
-      {
-        PATH.map(([left, top, width, height]) => (
-          <span
-            class="sq-path selected"
-            style={`left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`}
-          />
-        ))
-      }
-      <div class="sq-node small choice letter is-selected" data-part="letter">
-        <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.choice")}</span></div>
-        <div class="sq-node-body">{t("play.node2.text")}</div>
-        <div class="sq-node-divider"></div>
-        <div class="sq-node-row">{t("play.node2.choice1")}</div>
-        <div class="sq-node-row">{t("play.node2.choice2")}</div>
-      </div>
-      <div class="sq-node small text page-two">
-        <div class="sq-node-strip">
-          <span>{t("play.node3.title")}</span><span class="sq-node-tag">{t("graph.text")}</span>
+      <div class="graph">
+        <div class="sq-node small start doormat" data-part="doormat">
+          <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span>{t("graph.start")}</span></div>
+          <div class="sq-node-body">{t("play.node1.text")}</div>
+          <div class="sq-node-divider"></div>
+          <div class="sq-node-row">{t("play.node1.choice1")}<span class="sq-port selected"></span></div>
+          <div class="sq-node-row">{t("play.node1.choice2")}</div>
         </div>
-        <div class="sq-node-body">{t("play.node3.text")}</div>
+        <span class="sq-path selected open-path"></span>
+        <svg class="sq-arrow selected open-arrow" width="10" height="12" viewBox="0 0 10 12">
+          <path d="M0 0v12l10-6z"></path>
+        </svg>
+        <div class="sq-node small choice letter is-selected" data-part="letter">
+          <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.choice")}</span></div>
+          <div class="sq-node-body">{t("play.node2.text")}</div>
+          <div class="sq-node-divider"></div>
+          <div class="sq-node-row">{t("play.node2.choice1")}<span class="sq-port read-port"></span></div>
+          <div class="sq-node-row">{t("play.node2.choice2")}</div>
+        </div>
+        <span class="read-route">
+          <span class="sq-path read-1"></span>
+          <span class="sq-path read-2"></span>
+          <span class="sq-path read-3"></span>
+          <span class="sq-path read-4"></span>
+          <svg class="sq-arrow read-arrow" width="12" height="10" viewBox="0 0 12 10">
+            <path d="M0 0h12L6 10z"></path>
+          </svg>
+        </span>
+        <div class="sq-node small text page-two">
+          <div class="sq-node-strip">
+            <span>{t("play.node3.title")}</span><span class="sq-node-tag">{t("graph.text")}</span>
+          </div>
+          <div class="sq-node-body">{t("play.node3.text")}</div>
+        </div>
       </div>
     </div>
 
@@ -177,39 +177,78 @@ const PATH = [
     position: relative;
     flex: 1;
     overflow: hidden;
-  }
-
-  .canvas .sq-node {
-    position: absolute;
+    container-type: inline-size;
   }
 
   /*
-   * Positions are for a node's selected, 4px double border; unselected, its
-   * 2px border sits 2px inside, so the text never moves.
+   * The graph, centred on the canvas: Doormat and Page two in the first
+   * column, The letter in the second. --w is a node's width and --gap the
+   * space between the columns; Read on's path runs down the right of The
+   * letter, 14px out, then back to Page two. Positions are for a node's
+   * selected, 4px double border; unselected, its 2px border sits 2px inside,
+   * so the text never moves.
    */
+  .graph {
+    --w: 150px;
+    --gap: 40px;
+    --left: calc(var(--w) + var(--gap));
+    --right: calc(var(--left) + var(--w));
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--right) + 14px);
+    height: 278px;
+    transform: translate(-50%, -50%);
+  }
+
+  @container (max-width: 400px) {
+    .graph {
+      --w: 146px;
+      --gap: 24px;
+    }
+  }
+
+  .graph .sq-node {
+    position: absolute;
+    width: var(--w);
+  }
+
+  .graph .sq-node:not(.is-selected) {
+    margin: 2px;
+    width: calc(var(--w) - 4px);
+  }
+
   .doormat {
-    left: 18px;
-    top: 20px;
-    width: 164px;
+    left: 0;
+    top: 0;
+  }
+
+  .doormat .sq-node-body {
+    height: 45px;
   }
 
   .letter {
-    left: 90px;
-    top: 160px;
-    width: 170px;
+    left: var(--left);
+    top: 41px;
   }
 
-  .doormat:not(.is-selected),
-  .letter:not(.is-selected) {
-    margin: 2px;
+  .letter .sq-node-body {
+    height: 60px;
   }
 
-  .doormat:not(.is-selected) {
-    width: 160px;
+  .page-two {
+    left: 0;
+    top: 203px;
   }
 
-  .letter:not(.is-selected) {
-    width: 166px;
+  .page-two .sq-node-body {
+    height: 45px;
+  }
+
+  .sq-node-row .sq-port {
+    position: absolute;
+    right: -8px;
+    top: 5px;
   }
 
   .doormat.is-selected {
@@ -229,6 +268,61 @@ const PATH = [
     color: var(--sq-text-muted);
   }
 
+  /* Paths touching the selected node are highlighted, as on the canvas. */
+  .letter.is-selected .read-port,
+  .letter.is-selected ~ .read-route .sq-path {
+    background: var(--edge-selected);
+  }
+
+  .letter.is-selected ~ .read-route .sq-arrow {
+    fill: var(--edge-selected);
+  }
+
+  .open-path {
+    left: calc(var(--w) + 4px);
+    top: 82px;
+    width: calc(var(--gap) - 14px);
+    height: 2px;
+  }
+
+  .open-arrow {
+    left: calc(var(--left) - 10px);
+    top: 77px;
+  }
+
+  .read-1 {
+    left: calc(var(--right) + 4px);
+    top: 138px;
+    width: 10px;
+    height: 2px;
+  }
+
+  .read-2 {
+    left: calc(var(--right) + 12px);
+    top: 138px;
+    width: 2px;
+    height: 53px;
+  }
+
+  .read-3 {
+    left: calc(var(--w) / 2 - 1px);
+    top: 189px;
+    width: calc(var(--right) + 15px - var(--w) / 2);
+    height: 2px;
+  }
+
+  .read-4 {
+    left: calc(var(--w) / 2 - 1px);
+    top: 189px;
+    width: 2px;
+    height: 6px;
+  }
+
+  .read-arrow {
+    left: calc(var(--w) / 2 - 6px);
+    top: 195px;
+  }
+
   .is-pressed {
     background: var(--node-selected-strip);
     color: var(--node-on-selected);
@@ -244,12 +338,6 @@ const PATH = [
 
   [hidden] {
     display: none !important;
-  }
-
-  .page-two {
-    left: 40px;
-    top: 290px;
-    width: 150px;
   }
 
   .run {
@@ -383,10 +471,6 @@ const PATH = [
     .canvas {
       flex: none;
       height: 360px;
-    }
-
-    .doormat {
-      left: 14px;
     }
 
     .run {
