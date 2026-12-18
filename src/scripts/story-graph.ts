@@ -43,8 +43,8 @@ function viewAt(story: Story, tick: number, reduced: boolean): Record<Slot, Slot
 
 /**
  * Types each of `stories` into the graph's `[data-slot]` elements, holds it, fades
- * it and moves to the next. Pauses while the pointer is over the graph, while
- * it's off screen and while the tab is hidden.
+ * it and moves to the next. Pauses while it's off screen and while the tab is
+ * hidden.
  */
 export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   if (stories.length === 0) return;
@@ -59,7 +59,6 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   // Type the first story in too, unless the reader prefers reduced motion.
   let story = 0;
   let tick = 0;
-  let hovered = false;
   let visible = true;
 
   const render = () => {
@@ -85,7 +84,7 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   root.dataset.started = "";
 
   setInterval(() => {
-    if (hovered || !visible || document.hidden) return;
+    if (!visible || document.hidden) return;
     const end = reducedMotion.matches
       ? REDUCED_HOLD
       : typeTicks(stories[story]) + HOLD + FADE;
@@ -98,7 +97,5 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
     render();
   }, TICK_MS);
 
-  root.addEventListener("pointerenter", () => (hovered = true));
-  root.addEventListener("pointerleave", () => (hovered = false));
   new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(root);
 }
