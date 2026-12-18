@@ -103,11 +103,50 @@ export const shots = [
     },
   },
   {
-    id: "first-story-graph",
-    async take(editor) {
-      await editor.open(story("first-story"), "The Door");
+    id: "first-story-ending",
+    async clip(editor, frame) {
+      const { page } = editor;
+      await editor.open(story("first-story-ending"), "The Door");
+      // Fit the graph beside the inspector, then deselect: the inspector opens again on the
+      // right-click, outside the clip, without moving the canvas.
+      await editor.select("start");
       await editor.fit();
-      return editor.around(".react-flow__node", 48);
+      const canvas = await editor.canvas();
+      const deselect = () => page.mouse.click(canvas.x + 40, canvas.y + 40);
+      await deselect();
+      await page.waitForTimeout(400);
+      const away = await editor.node("away");
+      const target = { x: away.x + 40, y: away.y + 40 };
+      // A dry run finds where the menu opens, so the clip's box can hold it.
+      await page.mouse.click(target.x, target.y, { button: "right" });
+      await page.waitForTimeout(500);
+      const menu = await page.getByRole("menu").boundingBox();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(500);
+      await deselect();
+      await page.waitForTimeout(400);
+      const graph = await editor.around(".react-flow__node", 40);
+      const x = graph.x;
+      const y = Math.min(graph.y, menu.y - 16);
+      const right = Math.min(canvas.x + canvas.width, Math.max(graph.x + graph.width, menu.x + menu.width + 16));
+      const bottom = Math.max(graph.y + graph.height, menu.y + menu.height + 16);
+      const box = { x, y, width: right - x, height: bottom - y };
+      const rest = { x: target.x - 160, y: target.y + 90 };
+      await editor.showPointer();
+      await page.mouse.move(rest.x, rest.y);
+      await frame(box, 8);
+      await editor.glide(rest, target, { steps: 10, onStep: () => frame(box) });
+      await page.mouse.click(target.x, target.y, { button: "right" });
+      for (let i = 0; i < 4; i += 1) await frame(box);
+      await frame(box, 6);
+      const item = await page.getByRole("menuitem", { name: "Mark as end" }).boundingBox();
+      const pick = { x: item.x + 40, y: item.y + item.height / 2 };
+      await editor.glide(target, pick, { steps: 10, onStep: () => frame(box) });
+      await frame(box, 4);
+      await page.mouse.click(pick.x, pick.y);
+      await page.waitForTimeout(300);
+      await page.mouse.move(rest.x, rest.y);
+      await frame(box, 36);
     },
   },
   {
