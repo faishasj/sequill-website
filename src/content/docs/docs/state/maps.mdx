@@ -20,7 +20,7 @@ Use a map rather than a variable for each item when the items hold the same type
 
 <Shot id="maps-new" alt="The Variables pane creating a Map named trust, with a Number icon on the second row and Initial reading alice: 2; bob: 0." />
 
-Each entry is identified by its **key**: the text before the first colon. Keys can contain spaces and commas. List values separate their items with commas: `alice: rope, bread; bob: lamp`.
+Each entry is identified by its key: the text before the first colon. Keys can contain spaces and commas. List values separate their items with commas: `alice: rope, bread; bob: lamp`.
 
 A map of numbers can have **Min** and **Max** limits, which apply to every entry.
 
@@ -40,9 +40,9 @@ Map entries take the operators for their value type, plus three of their own:
 
 | Operator | Where | Does |
 | --- | --- | --- |
-| **exists** | Conditions | Is met when the entry has been set |
-| **missing** | Conditions | Is met when the entry hasn't been set |
-| **unset** | Actions | Removes the entry |
+| `exists` | Conditions | Is met when the entry has been set |
+| `missing` | Conditions | Is met when the entry hasn't been set |
+| `unset` | Actions | Removes the entry |
 
 An entry that was never set reads as the default for its type: empty text, `0`, `false` or an empty list. There are no conditions or actions on a whole map.
 

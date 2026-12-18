@@ -27,9 +27,9 @@ The strip above the canvas shows which portal you're editing. Choose **Main grap
 
 <Shot id="portals-inside" alt="Inside The Ticket Office, under a strip reading Main graph / The Ticket Office: an entry node with two choices, one leading to an exit with text, the other to an exit without text." />
 
-Every portal needs one **entry** node, where the story begins inside it. Right-click a node inside the portal and choose **Mark as portal entry**. Marking another node moves the entry there.
+Every portal needs one entry node, where the story begins inside it. Right-click a node inside the portal and choose **Mark as portal entry**. Marking another node moves the entry there. Without an entry, the story ends when it enters the portal.
 
-An **exit** node returns the story to the graph where the portal was placed. Right-click a node and choose **Mark as portal exit**. A portal can have as many exits as it needs. An exit shows its text before the story returns. It has no outgoing paths. To leave without showing anything, right-click the exit and choose **Remove content**. It's labelled **Exit**.
+An exit node returns the story to the graph where the portal was placed. Right-click a node and choose **Mark as portal exit**. A portal can have as many exits as it needs. An exit shows its text before the story returns. Like an [end node](/docs/structure/nodes-and-paths/#start-and-end-nodes), it has no outgoing paths. To leave without showing anything, right-click the exit and choose **Remove content**. It's labelled **Exit**.
 
 The **Properties** tab (<Keys k="Alt+E" />) has the same roles as checkboxes: **Portal entry** and **Portal exit**.
 
@@ -65,7 +65,3 @@ The Explorer (<Keys k="Mod+Shift+E" />) lists every portal under **Portals**, ea
 - Drag portals to change their order.
 
 Deleting a portal also deletes its nodes. Places where it was used stay on the graph, but no longer work.
-
-:::caution[Problems tab]
-A portal without an entry is an error: `No portal entry: the run ends when it enters this portal`.
-:::

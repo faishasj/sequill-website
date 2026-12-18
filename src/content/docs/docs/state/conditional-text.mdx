@@ -22,7 +22,7 @@ Click a branch's label at any time to change its conditions.
 
 ## Add conditional branches
 
-Each alternative in the frame is a **branch**. Choose **+ Branch** under a branch's conditions to add another below it, then type its text.
+Each alternative in the frame is a branch. Choose **+ Branch** under a branch's conditions to add another below it, then type its text.
 
 Sequill shows only the first branch whose conditions are met. The labels read in that order:
 
@@ -33,7 +33,7 @@ Sequill shows only the first branch whose conditions are met. The labels read in
 | **otherwise** | No branch above was shown |
 | **always** | Always: it's the first branch and has no conditions |
 
-New branches have no conditions, so a branch added after one with conditions acts as the **otherwise** fallback. If no branch's conditions are met and there's no fallback, that part of the text shows nothing.
+New branches have no conditions, so a branch added after one with conditions acts as the **otherwise** fallback. Branches below the fallback never show, and the Problems tab warns about them. If no branch's conditions are met and there's no fallback, that part of the text shows nothing.
 
 <Shot id="conditional-text-branches" alt="The Content tab: the line The ferry slides out into the fog, then a frame with two branches. if lantern = true holds Your lantern throws a ring of light on the water. otherwise holds You can't see past the rail." />
 
@@ -43,9 +43,6 @@ When the story plays, the reader sees only the branch that was picked. Here `lan
 
 To write below the frame again, press <kbd>↵</kbd> twice at the end of the last branch.
 
-:::caution[Problems tab]
-Branches under one with no conditions can never show, and the Problems tab warns: `1 branch below “otherwise” never shows`.
-:::
 
 ## Remove a branch
 

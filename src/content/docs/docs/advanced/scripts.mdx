@@ -42,7 +42,7 @@ Use `sequill.define(name, fn)` to add a function your story can call. For exampl
 
 2. Select the node where the reader gets hit, and open its **Actions** tab (<Keys k="Alt+A" />).
 3. Choose **+ Action** under **On enter**.
-4. Pick the Number variable `hp`, then **subtract**, and type `roll(2, 3)` as the value.
+4. Pick the Number variable `hp`, then `subtract`, and type `roll(2, 3)` as the value.
 
 Each time the story reaches the node, `hp` goes down by a new roll.
 
@@ -53,10 +53,10 @@ Function names can contain letters, digits and `_`, but can't begin with a digit
 | Used in | Gets | Must return |
 | --- | --- | --- |
 | A Number value, such as `roll(2, 3)` or `{{gold}} + bonus({{level}})` | The numbers written between its brackets | A number |
-| The **set by function** action | The variable's current value | A value of the variable's type: text, a number, `true` or `false`, or a list of text |
+| The `set by function` action | The variable's current value | A value of the variable's type: text, a number, `true` or `false`, or a list of text |
 | A condition's **ƒ Function** row | Nothing | `true` for the condition to be met |
 
-For **set by function**, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever [conditions](/docs/state/conditions-and-actions/) do: on paths, on actions and on conditional text.
+For `set by function`, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever [conditions](/docs/state/conditions-and-actions/) do: on paths, on actions and on conditional text.
 
 <Shot id="scripts-condition" alt="Conditional text in the Content tab: a branch labelled if ƒ isWounded showing You limp in, clutching your side, then an otherwise branch showing You stride in without a scratch." />
 
@@ -99,11 +99,8 @@ Dungeon of DOOM.EXE uses these to draw a health bar (`"render"` and `get`), heal
 
 ## Error handling
 
-- Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply` and `restart` throw an error inside one: return the value and use **set by function** instead.
+- Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply` and `restart` throw an error inside one: return the value and use `set by function` instead.
 - If a function is missing, throws an error or returns the wrong type, its action changes nothing and its condition isn't met.
 - In the Run tab, errors are counted on **Script** and listed in the pane under **Errors**, as in `roll(): sides is not defined`. In an export they go to the browser's console.
 - A syntax error stops the script from running, but the story still plays without its functions.
-
-:::caution[Problems tab]
-The Problems tab lists syntax errors under **Script**, such as `Line 4: syntax error: …`. On nodes, it warns about functions the script doesn't define, such as `On enter action calls “heal”, which the script doesn't define`.
-:::
+- The Problems tab lists syntax errors under **Script**, and warns about functions that nodes call but the script doesn't define.

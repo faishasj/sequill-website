@@ -9,7 +9,7 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-You give some hooks to nodes and text yourself, as anchors and tags. Sequill sets the rest as the story plays. The Style pane's **Hooks** list shows every hook in your story, as in [Custom CSS](/docs/advanced/custom-css/).
+You give some hooks to nodes and text yourself, as anchors and tags. Sequill sets the rest as the story plays. The Style pane's **Hooks** list shows every hook in your story, as in [Custom CSS](/docs/advanced/custom-css/). Under **Custom CSS**, the Problems tab warns when your CSS names a hook your story doesn't have, such as a misspelled tag. A class that only your script adds gets a warning too.
 
 The examples on this page come from The Audition, under **Examples** on the welcome screen.
 
@@ -142,7 +142,3 @@ Each choice is a `<button>` in `#buttons`.
 #cursor::before { content: "What now? "; }
 .previousResponse p::before { content: "— "; }
 ```
-
-:::caution[Problems tab]
-The Problems tab warns when your CSS names a hook your story doesn't have. These warnings are under **Custom CSS** and start with the line number, such as `Line 3: no node or text has tag “nigth”`. A class that only your script adds is listed too.
-:::

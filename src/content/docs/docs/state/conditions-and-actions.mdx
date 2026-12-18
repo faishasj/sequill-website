@@ -18,7 +18,7 @@ Conditions test variables and the reader's reply. Actions run as the story enter
 2. On the path's card, choose **+ Condition**.
 3. Pick a variable, then an operator, then a value. You can also compare against another variable by picking it from the field's list.
 
-The path is followed only when its conditions are met. Add more conditions with **+ Condition**. Conditions joined by **and** must all be met. Change **and** to **or** to start a second group. The path is then followed when all the conditions in either group are met.
+The path is followed only when its conditions are met. Add more conditions with **+ Condition**. Conditions joined by `and` must all be met. Change `and` to `or` to start a second group. The path is then followed when all the conditions in either group are met.
 
 <Shot id="conditions-paths" alt="The Paths section of a Choice node with three paths. Path 1 has two conditions, response is Pay the fare and coins at least 2. Path 2 has response is Pay the fare. Path 3 has response is Wait." />
 
@@ -26,10 +26,10 @@ The operators depend on the variable's type:
 
 | Type | Operators |
 | --- | --- |
-| Text | **is**, **is not**, **contains**, **lacks**, **has word**, **lacks word**, **starts**, **ends** |
-| Number | **is**, **is not**, **greater than**, **less than**, **at least**, **at most** |
-| Boolean | **is**, **is not** |
-| List | **is**, **is not**, **contains**, **lacks** |
+| Text | `is`, `is not`, `contains`, `lacks`, `has word`, `lacks word`, `starts`, `ends` |
+| Number | `is`, `is not`, `greater than`, `less than`, `at least`, `at most` |
+| Boolean | `is`, `is not` |
+| List | `is`, `is not`, `contains`, `lacks` |
 
 On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed.
 
@@ -49,9 +49,7 @@ On the canvas, the node's footer lists its paths in the same order, with their c
 
 When no path matches on a Text or Choice node, the reader sees an error message (`Sorry, I didn't get that.`) and can try again. On a [fork](/docs/structure/forks/) or an Auto node, the story ends.
 
-:::caution[Problems tab]
-Paths under one with no conditions can never be taken, and the Problems tab warns: `1 path below “otherwise” is never taken`.
-:::
+Paths below one with no conditions are never taken, and the Problems tab warns about them.
 
 ## Variable actions
 
@@ -67,12 +65,12 @@ What you can do depends on the type:
 
 | Type | Actions |
 | --- | --- |
-| Text | **set to**, **append** (adds text to the end), **set to random** (picks one of the items you list, as `heads, tails`) |
-| Number | **set to**, **add**, **subtract**, **multiply by**, **divide by**, **set to random** (a whole number from one value to another) |
-| Boolean | **set to**, **and**, **or**, **not** (sets it to the opposite of the value) |
-| List | **set to**, **append** (adds an item), **remove** (takes an item out), **shuffle** (puts the items in random order) |
+| Text | `set to`, `append` (adds text to the end), `set to random` (picks one of the items you list, as `heads, tails`) |
+| Number | `set to`, `add`, `subtract`, `multiply by`, `divide by`, `set to random` (a whole number from one value to another) |
+| Boolean | `set to`, `and`, `or`, `not` (sets it to the opposite of the value) |
+| List | `set to`, `append` (adds an item), `remove` (takes an item out), `shuffle` (puts the items in random order) |
 
-Every type also has **set by function**, which, like the **ƒ Function** row in a condition, runs a function from the story's script. See [Scripts](/docs/advanced/scripts/).
+Every type also has `set by function`, which, like the **ƒ Function** row in a condition, runs a function from the story's script. See [Scripts](/docs/advanced/scripts/).
 
 ## Mathematical expressions
 
@@ -89,11 +87,11 @@ An action with an expression that can't be calculated, such as one that divides 
 
 ## Meaning-based reply matching
 
-On a Text node, a condition on **response** can use **means** instead of **is**. Enter a phrase, such as `take me to the island`. The condition also matches replies with a similar meaning, such as `row me across to the island`.
+On a Text node, a condition on **response** can use `means` instead of `is`. Enter a phrase, such as `take me to the island`. The condition also matches replies with a similar meaning, such as `row me across to the island`.
 
-Sequill gives each phrase a percentage score for how close it is to the reader's reply. The node's closest **means** phrase matches, as long as its score is at least **Match at**.
+Sequill gives each phrase a percentage score for how close it is to the reader's reply. The node's closest `means` phrase matches, as long as its score is at least **Match at**.
 
-Once a path has a **means** condition, the Paths tab's **Reply matching** section adds two rows:
+Once a path has a `means` condition, the Paths tab's **Reply matching** section adds two rows:
 
 - **Match at** sets this node's minimum. Leave it blank to use the story's, set in **Story settings** under **Replies**.
 - **Test reply** scores a reply you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.

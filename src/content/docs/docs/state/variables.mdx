@@ -32,7 +32,7 @@ Click a variable to edit it, or drag it to reorder the list.
 | --- | --- | --- |
 | **Text** | Words, such as a name | Anything you type, or nothing |
 | **Number** | A number, such as coins or health | A number |
-| **Boolean** | `true` or `false`, such as whether the reader has a lantern | **true** or **false** |
+| **Boolean** | `true` or `false`, such as whether the reader has a lantern | `true` or `false` |
 | **List** | Several pieces of text, such as an inventory | Items separated by commas: `rope, bread` |
 | **Map** | Several named values of one type, such as each character's trust | See [Maps](/docs/state/maps/) |
 
@@ -54,8 +54,8 @@ The reader sees the variable's value as it is when the node's text appears. A Li
 
 To show different text depending on a variable, use [conditional text](/docs/state/conditional-text/).
 
-:::caution[Problems tab]
-Braces around a name that isn't a variable show to the reader as typed, and the Problems tab warns: `{{coins}} isn't a variable: readers see the braces`. Renaming a variable doesn't change the names you've typed in text, so check for this after a rename.
+:::caution
+Renaming a variable doesn't change the names you've typed in text. Braces around a name that isn't a variable show to the reader as typed, and the Problems tab warns: `{{coins}} isn't a variable: readers see the braces`.
 :::
 
 ## Built-in variables

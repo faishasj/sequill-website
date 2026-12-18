@@ -54,6 +54,8 @@ Use the editor's terms, exactly, and never a synonym. They're the messages in se
 - UI labels are bold, with their ellipsis when the app has one: **Add portal…**, **Export story…**.
 - Menu routes use `›`: **File › Open example…**.
 - Variables the writer names, tags, anchors and anything the reader types go in backticks: `hp`, `#clue`, `{{hp}}`.
+- Comparators, connectives and action operators go in backticks too, as the app's own words: `is`, `has word`, `and`, `set to`, `set by function`. So do values such as `true`.
+- Bold only labels the reader looks for in the app. Don't bold a term to define or stress it: "Each node holds a passage of text", not "Each **node**".
 - Built-in variables are labels the app gives them, picked from a menu, so they're bold like any label: **response**, **last response**, **visits**.
 
 ## Keys
@@ -66,7 +68,8 @@ Use the editor's terms, exactly, and never a synonym. They're the messages in se
 ## Boxes
 
 - `:::tip` for a shortcut or a quicker way to do what the page just showed. One or two sentences, no title.
-- `:::caution[Problems tab]` for what the Problems tab reports about the page's subject, quoting its message as the app words it. Only for a common mistake or an important limit; the [Problems](/docs/run-and-export/problems/) page covers the rest, so don't list every message.
+- `:::caution`, with no title, only for behaviour that gives an unexpected result, such as a story that ends silently. It can quote the Problems tab's message as the app words it.
+- Mention what the Problems tab reports in the text, in a sentence where the subject is explained, not in a box. Only for a common mistake; the [Problems](/docs/run-and-export/problems/) page covers the rest, so don't list every message.
 - `:::danger` only for something that loses work.
 - At most two boxes on a page, and never two in a row.
 

@@ -58,7 +58,7 @@ On a Text node, each path tests the reader's reply with a condition on **respons
 
 1. Draw a path from the Text node to the node the reply should lead to.
 2. In the **Paths** tab, choose **+ Condition** on that path.
-3. Pick **response**, then how to compare it, such as **is** or **has word**.
+3. Pick **response**, then how to compare it, such as `is` or `has word`.
 4. Type the reply to look for, such as `the island`.
 
 Under **Reply matching**, tick **Capitalization** and **Punctuation** beside **Ignore**, so `The island!` matches `the island`.
@@ -75,11 +75,7 @@ You can also match replies by meaning rather than exact wording. See [Conditions
 
 Every story has one start node, tagged `START`, where the reader begins. To start somewhere else, right-click another node and choose **Mark as start**. The start node can't be deleted until another node takes its place.
 
-An end node ends the story after showing its text. The reader can then choose **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it.
-
-:::caution[Problems tab]
-A node that isn't an end node but has no paths out is an error: `Dead end: no paths out`.
-:::
+An end node ends the story after showing its text. The reader can then choose **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it. Any other node needs at least one path out, and the Problems tab reports one without as a dead end.
 
 ## Text delays
 

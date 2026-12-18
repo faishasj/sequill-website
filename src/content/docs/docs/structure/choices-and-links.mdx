@@ -51,6 +51,4 @@ Only links in the current node can be clicked. Links in earlier text stop workin
 
 Links on an Auto node, an end node or a portal exit can't be clicked, since the story doesn't wait there for a choice. A link inside [conditional text](/docs/state/conditional-text/) appears only when its branch is shown.
 
-:::caution[Problems tab]
-A Choice node with neither choices nor links is an error: `No choices or links: the run gets stuck here`. A choice or link that no path leads from is a warning, such as `Choice [Move on] has no path`.
-:::
+A Choice node needs at least one choice or link, or the story gets stuck there. The Problems tab also warns about a choice or link that no path leads from.
