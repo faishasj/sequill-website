@@ -1,130 +1,256 @@
-# Docs style guide
+# Sequill documentation style guide
 
-How the pages under `src/content/docs/docs/` are written. Every page follows it, whoever writes it. The Getting started pages are the worked example: when this guide doesn't cover something, do what they do.
+This guide applies to the documentation in `src/content/docs/docs/`, including its examples, screenshots and clips.
 
-## Who reads them
+The aim is to help authors understand Sequill, complete tasks and find information quickly. Documentation should be accurate, approachable, precise and easy to scan. It should explain the application, not market it or describe every visible detail.
 
-People who want to write interactive fiction. Many have never coded and don't know developer words (no "IDE", "repo", "runtime" or "graph traversal"). Assume they know how to use a computer and nothing about Sequill. The Script pages and Contributing are the exceptions: there, readers know JavaScript.
+## Audience
 
-## Page shape
+Write for people creating interactive fiction. Assume they are comfortable using a computer but may be new to Sequill, interactive fiction tools or programming. Explain unfamiliar concepts when they become relevant. The scripting and contributing pages can assume the technical knowledge their subjects require.
 
-1. **Frontmatter.** `title` is the topic in sentence case (`Nodes and paths`). `description` is the lead: one or two direct sentences on what the feature does and why someone would use it, not a tour of how it works and not the title restated. It shows under the title, so the body never repeats it. A page that goes straight into steps first gets a short paragraph on when to use the feature, from the shared ferry story where it fits. No rhetorical questions or chattiness.
-2. **Sections** with `##` headings that make sense on their own in the page's table of contents. Task sections are imperative and short, naming the thing they act on (`Create a fork`, `Save your story`, never `Save it`). Reference sections name their subject with the usual term (`Variable types`, `Path evaluation`, `HTML structure`), not a phrase or a metaphor (`Build the inside`, `Where things live`). Use `###` only when a section really splits in two.
-3. **Related pages.** No `## Next steps` section: the page's Next button leads on. Link related pages in the text instead, where the feature first comes up, for readers who arrive from a search.
+Address the author as **you** and the person playing the story as **the reader**.
 
-Keep pages short. A page that needs more than six sections is two pages.
+Make each page understandable on its own. Readers may arrive through search rather than follow the sidebar in order. Link to prerequisite concepts rather than repeating their explanations.
 
-## Voice
+Prioritise accuracy, clarity, consistency and concision, in that order. Never omit a necessary qualification merely to make a page shorter.
 
-- Second person, present tense: "Drag the port to empty canvas." Not "the user", "we" or "let's".
-- Plain words and short sentences. One idea per sentence: don't join several behaviours into one sentence, even when that adds a few words.
-- Lead with what the reader can do, not what the app does inside. "Choose **Remove condition** to remove the frame and keep its text", not "the button takes the frame away".
-- Say "the story" for what the reader plays, and keep "run" for the Run tab and its controls (**Restart run**). Don't make the story or the page the actor where the reader is: "The reader can choose **Restart**", not "the story page offers **Restart**".
-- Conditions are **met** and paths **match**: "the first path whose conditions are met", not "whose conditions hold" or "the path catches them".
-- Name what you mean instead of "it", "one" or "them" when two things could be meant, and skip filler like "So", "This one…" and "The rest…".
-- Leave out what the reader doesn't need before acting: confirmation dialogs, what deleting obviously deletes, small UI details such as counts at the end of a list.
-- Say what to do, then what happens when it isn't obvious or needs a name: "Choose **Create story**. The editor opens with one node, tagged `START`."
-- No marketing ("powerful", "seamless", "simply", "just"), no jokes, no exclamation marks.
-- No claims that can't be checked in the app, such as how long something takes ("about ten minutes") or that a way is the quickest.
-- Don't explain what the reader can see on screen, and don't confirm what a step plainly did ("The text shows in the node as you type"). Explain what it means or what it changes. If the reader needs to see it, show it with a screenshot or clip instead.
-- Australian/British spelling in prose (colour, organise, behaviour). UI labels are quoted exactly as the app shows them in US English, even where that differs (**Color mode**, **Ignore capitalization**).
+## Page structure
 
-## Steps
+Choose the form that serves the reader's purpose.
 
-- Number steps only when order matters. Each step is one action, starting with a verb.
-- Put text the reader types in backticks, however long (`A door stands at the end of the corridor. Light shows under it.`). Never a quote block.
-- A result worth naming goes after the steps, not inside them.
+| Form            | Purpose                      | Approach                                                                             |
+| --------------- | ---------------------------- | ------------------------------------------------------------------------------------ |
+| Getting started | Learn Sequill                | Introduce concepts through a clear, achievable sequence of tasks.                    |
+| Feature guides  | Understand and use a feature | Explain its purpose, common tasks, examples and relevant behaviour.                  |
+| Reference       | Look up precise information  | Arrange information by subject or interface area. Use tables and lists where useful. |
+| Contributing    | Work on Sequill              | State prerequisites, instructions, expected results and checks.                      |
 
-## The app's words
+### Titles and introductions
 
-Use the editor's terms, exactly, and never a synonym. They're the messages in sequill-desktop's `src/i18n/locales/en-US/`: check every label against them before using it. The ones that come up most:
+Give each page a short, descriptive title in sentence case, such as `Nodes and paths` or `Testing your story`.
 
-| Say | Never |
-| --- | --- |
-| node, path | passage, edge, link (for a path) |
-| **Choice** (path type) | button |
-| link (a choice written in the text, `[[label]]`) | hyperlink |
-| **Run**, the Run tab | preview, play mode |
-| **Go to** | navigate, jump |
-| portal, placed on a graph | ref, call site, subroutine |
-| comment | note, sticky |
-| canvas, **Main graph** | board, workspace |
-| story page (what readers see) | output, frontend |
+The frontmatter `description` is the lead displayed beneath the title. Explain what the subject is and why it matters in one or two direct sentences. Do not repeat the title or description in the body.
 
-- UI labels are bold, with their ellipsis when the app has one: **Add portal…**, **Export story…**.
-- Menu routes use `›`: **File › Open example…**.
-- Variables the writer names, tags, anchors and anything the reader types go in backticks: `hp`, `#clue`, `{{hp}}`.
-- Comparators, connectives and action operators go in backticks too, as the app's own words: `is`, `has word`, `and`, `set to`, `set by function`. So do values such as `true`.
-- Bold only labels the reader looks for in the app. Don't bold a term to define or stress it: "Each node holds a passage of text", not "Each **node**".
-- Built-in variables are labels the app gives them, picked from a menu, so they're bold like any label: **response**, **last response**, **visits**.
+Add an opening paragraph only when useful context is missing, such as when to use the feature, how it differs from a related feature or what must already be in place.
 
-## Keys
+### Headings and organisation
 
-- Write a shortcut with the `Keys` component, spelled as in the app's `COMMAND_SPECS` (sequill-desktop `src/features/commands/command-specs.ts`): `<Keys k="Mod+Shift+E" />`. It shows the chord as the app does on the reader's system: `⇧⌘E` on a Mac, `Ctrl+Shift+E` elsewhere. Check every shortcut against `COMMAND_SPECS` (or the Electron menu in `src/index.ts` for `native` ones); never write one from memory.
-- A key that isn't a shortcut, such as Enter on the canvas or the arrow keys, is a plain `<kbd>`, written as the app shows it (`<kbd>↵</kbd>`).
-- Give a shortcut in brackets after the action it runs, the first time on a page: "choose **New story** (<Keys k="Mod+N" />)".
-- A page that uses `Keys` is `.mdx` and imports it: `import Keys from "../../../../components/docs/Keys.astro";`.
+Use `##` for sections and `###` for meaningful subsections. Headings should make sense on their own in the table of contents.
 
-## Boxes
+- Use task headings for instructions: `Create a portal`, `Save your story`.
+- Use subject headings for explanations and reference: `Path evaluation`, `Variable types`, `Export formats`.
+- Group related instructions, examples and limitations together.
+- Split a page when it serves distinct reader needs, not because it exceeds an arbitrary number of sections. A coherent tutorial or comprehensive reference may need more sections.
 
-- `:::tip` for a shortcut or a quicker way to do what the page just showed. One or two sentences, no title.
-- `:::caution`, with no title, only for behaviour that gives an unexpected result, such as a story that ends silently. It can quote the Problems tab's message as the app words it.
-- Mention what the Problems tab reports in the text, in a sentence where the subject is explained, not in a box. Only for a common mistake; the [Problems](/docs/run-and-export/problems/) page covers the rest, so don't list every message.
-- `:::danger` only for something that loses work.
-- At most two boxes on a page, and never two in a row.
+Avoid generic headings such as `More information` when a specific heading would be clearer. Do not add routine `Next steps` sections that duplicate pagination. A related-resources section is appropriate when it provides useful destinations beyond the normal reading sequence.
 
-## Links
+## Voice and language
 
-- Link to another page with its full path from the site root, with a trailing slash: `[Portals](/docs/structure/portals/)`.
-- Link the words that say where it goes, never "here" or "this page".
-- Link a page the first time it's useful, not every time it's named.
+Use a calm, direct and approachable voice. Write as someone who understands both Sequill and the people using it.
 
-## Screenshots
+- Prefer second person, present tense and active voice where natural.
+- Choose familiar, precise words over technical jargon and unnecessary abstraction.
+- Keep sentences and paragraphs manageable. Use longer sentences when they express an important relationship or qualification more clearly.
+- Avoid marketing language, rhetorical questions, jokes and conversational filler.
+- Avoid “simply”, “just”, “obviously” and “easy” when they imply the reader should already know something.
+- Describe observable behaviour and actual requirements. Do not make unsupported claims about performance, convenience or time needed.
+- Use Australian English in prose: colour, organise, centre, behaviour, initialise. Preserve the spelling, capitalisation and punctuation of application labels and literals.
 
-Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in its section's file in `scripts/screenshots/shots/` (`structure.mjs`, `state.mjs`, …): what to open, what to click or select, and what to keep. Ids start with the page's name (`portals-add`), and story files for shots go in `scripts/screenshots/stories/`, named the same way. `npm run screenshots` renders every shot in light and dark into `src/assets/docs/shots/` (`npm run screenshots -- <id>` renders the ones whose id contains it). It needs a sequill-desktop checkout beside this repo, or at `SEQUILL_DESKTOP`, installed with `PIXELARTICONS_LICENSE_KEY` set. Set `SEQUILL_EDITOR_BUILD` to a folder to build the editor there once and reuse it on later runs.
+| Prefer                                                     | Avoid                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------- |
+| Choose **Run** to test your story.                         | Simply click Run to see your story in action!        |
+| The story follows the first path whose conditions are met. | The system evaluates the outgoing edges in sequence. |
+| Use a map to store each character's trust.                 | Maps provide a powerful way to manage complex data.  |
 
-A page with screenshots is `.mdx` and shows each with the `Shot` component, which picks light or dark to match the reader:
+Explain a result when it helps the reader understand what changed, recognise success or make the next decision. Omit obvious restatements, but retain necessary confirmations, prerequisites and warnings.
+
+## Terminology
+
+Use Sequill's terminology consistently for named concepts. Check UI labels against the English interface messages in `sequill-desktop/src/i18n/locales/en-US/`. Keep the Glossary aligned with this guide.
+
+| Term       | Usage                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------- |
+| Story      | The work being authored or played; use project or game when that distinction matters.                       |
+| Author     | The person creating the story; usually address them as you.                                                 |
+| Reader     | The person playing the story.                                                                               |
+| Node       | A structural part of a graph. A passage may describe its text, but is not another name for the node.        |
+| Path       | A connection between nodes, not an edge or link.                                                            |
+| Graph      | Nodes and their paths, including the main graph and portal graphs.                                          |
+| Canvas     | The editor area where authors arrange and connect nodes.                                                    |
+| Choice     | An option the reader selects. **Choice** is also a named path type; a choice button is its visible control. |
+| Link       | A selectable choice embedded in a node's text.                                                              |
+| Portal     | A reusable section of a story with its own graph, which can be placed on a graph.                           |
+| Fork       | A node that selects a path without asking the reader.                                                       |
+| Condition  | A test that is met or not met. A path or reply may match.                                                   |
+| Action     | An operation that changes story state, such as changing a variable.                                         |
+| Run tab    | The named editor tab used to play and test stories.                                                         |
+| Story page | The page where the reader plays a story.                                                                    |
+| Comment    | An annotation on the canvas for the author.                                                                 |
+
+Distinguish concepts rather than mechanically prohibiting synonyms. Graph and canvas are not interchangeable, for example, but button is appropriate when describing a visible button rather than naming a path type.
+
+## Instructions and behaviour
+
+Use numbered steps when order matters, bullets when it does not, and prose for short tasks that read more naturally as a sentence or paragraph.
+
+- State prerequisites before the reader needs them.
+- Start steps with action verbs such as choose, select, type, drag, press or open.
+- Identify the relevant object and location clearly enough to find them without a screenshot.
+- Group closely related actions; separate significant decisions and actions that depend on a previous result.
+- Provide the interface route alongside a shortcut where practical so a shortcut is not the only way to complete a task.
+- Describe results at the relevant step, or after the procedure if they concern the whole task.
+- Explain what happens when important conditions are not met, when a default changes or when an operation cannot be undone.
+
+Describe the normal workflow first, then relevant alternatives and limits. Distinguish defaults from requirements, and errors from warnings. Link to more specialised material where it would otherwise interrupt the main explanation.
+
+## Formatting
+
+Use formatting to convey meaning and support scanning, not decoration.
+
+| Content                                       | Convention                                                     | Example                                        |
+| --------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
+| UI labels                                     | Bold, including exact punctuation and ellipses                 | **Add portal…**, **Run**                       |
+| Menu routes                                   | Bold labels separated by `›`                                   | **File › Open example…**                       |
+| Named options and types                       | Bold for a UI label; normal prose for the concept              | Set **Path type** to **Auto**.                 |
+| Built-in variables                            | Bold for the displayed label; inline code for the literal name | **last response**, `response`                  |
+| User-defined identifiers                      | Inline code                                                    | `coins`, `lantern`, `trust.alice`              |
+| Comparators, connectives and action operators | Inline code when referring to the operator itself              | `is`, `and`, `subtract`, `set by function`     |
+| Literal values and short input                | Inline code                                                    | `true`, `the island`, `[[board now]]`          |
+| Expressions, selectors and filenames          | Inline code                                                    | `{{coins}} * 2`, `.node.current`, `index.html` |
+| Longer input, commands or code                | Fenced code block with a language identifier where appropriate | `js`, `css`, `bash`, `text`                    |
+| Story and example titles in prose             | Italics                                                        | _The Ferry_, _Dungeon of DOOM.EXE_             |
+
+Use bold sparingly beyond UI labels, for example to clarify an important warning or help readers scan a glossary. Do not bold every newly introduced term.
+
+Use tables for comparisons and lookup information rather than procedures or ordinary prose. Keep runnable code examples complete and copyable.
+
+### Keyboard input
+
+Use `Keys` for shortcuts and platform-dependent modifier combinations. Follow the shortcut spelling in Sequill's command definitions rather than hardcoding a platform-specific symbol.
+
+```mdx
+import Keys from "../../../../components/docs/Keys.astro";
+
+Choose **Run** (<Keys k="Mod+R" />).
+```
+
+Use `<kbd>` for individual keys, such as `<kbd>↵</kbd>` or `<kbd>Esc</kbd>`, matching the application's conventions. Give a shortcut at its first useful mention on a page rather than repeating it at every occurrence. Check keyboard behaviour against the application source, including native menu accelerators.
+
+## Examples and the shared story
+
+Use _The Ferry_ across the core feature documentation, including testing, problem checking and exporting. A familiar scenario lets readers focus on Sequill instead of learning a new setting on every page.
+
+Keep the first-story tutorial independent and small. Advanced pages may use purpose-built examples or existing example stories when these better demonstrate the feature.
+
+Maintain a consistent set of facts for the shared story. The baseline for new examples is:
+
+- A traveller at a quay who wants to cross to an island.
+- The ticket office, gangway, ferry and island as recurring locations.
+- A crossing fare of 2 coins, with the reader starting with `coins = 3`.
+- Captain Alice (`captain = "Alice"`) and the existing map keys `alice` and `bob` where character state is demonstrated.
+- The lantern (`lantern = false`) and inventory (`pack` initially containing `rope` and `bread`) where relevant.
+
+These conventions do not require every fixture to contain the whole story. If a different value or initial state is necessary to demonstrate a feature, make the variation intentional and explain it if it could confuse the reader. Update the shared conventions and affected examples together when changing them.
+
+Use focused fixtures so each example is independently understandable. Avoid irrelevant branches, variables and narrative detail. Do not require readers to recreate the entire story or complete another page to understand a feature.
+
+Examples of correct authoring should be valid stories. An intentionally incomplete editing fixture or broken story for Problems is an exception when the purpose is clear. Keep prose, data, images and alternative text in agreement.
+
+## Notices and troubleshooting
+
+Put ordinary explanations, restrictions and common Problems messages in the main text. Use an admonition when the information warrants extra prominence.
+
+| Admonition   | Use                                                                     |
+| ------------ | ----------------------------------------------------------------------- |
+| `:::note`    | Important context or a qualification that might otherwise go unnoticed. |
+| `:::tip`     | An optional shortcut, technique or alternative workflow.                |
+| `:::caution` | Behaviour that may surprise the author or produce an unwanted result.   |
+| `:::danger`  | A substantial risk of losing work or an irreversible consequence.       |
+
+Keep notices concise. Add a custom title only if it clarifies the subject. Do not repeat nearby prose or add notices merely to vary the layout. If a page has many notices, reconsider their placement rather than enforcing a fixed limit.
+
+Quote exact Problems messages in inline code when the wording helps authors recognise or search for them. Explain the consequence and the remedy. Link to the Problems page for broader troubleshooting instead of duplicating its reference tables.
+
+## Links and navigation
+
+Link related concepts when it helps the reader understand a prerequisite, perform a task or find a more detailed explanation. Use descriptive link text that makes sense independently; avoid “click here”. Link the first useful mention rather than every occurrence.
+
+Use site-root paths with trailing slashes for internal documentation links. Include an anchor when the relevant information is in a particular section:
+
+```md
+[Portals](/docs/structure/portals/)
+[Path types](/docs/structure/nodes-and-paths/#path-types)
+```
+
+Check paths and anchors when adding, moving or renaming pages. Avoid additional pages that merely duplicate material already covered adequately.
+
+## Screenshots and clips
+
+A visual should improve comprehension or help the reader perform a task. Prefer a screenshot for a static layout or result, and a clip when movement or interaction is important. Use an orienting visual before instructions when helpful; otherwise place it beside or after the relevant explanation or step.
+
+### Composition and accessibility
+
+- Capture the real application with the automated workflow. Never invent UI labels or behaviour.
+- Frame the relevant area with sufficient context to identify it. Use a full window when orientation requires it, not by default.
+- Maintain readable text, consistent zoom and cropping, and check light and dark appearance. Avoid unrelated distractions and never use a real person's story or private data.
+- Show meaningful outcomes or differences, not merely a button the instructions already identify.
+- Write alternative text that describes the relevant content, result or action without inventorying incidental controls or starting with “Screenshot of…”. Keep essential instructions in the main text; do not rely on alternative text or motion alone.
+- Indent visuals belonging to individual numbered steps so list numbering remains correct.
+
+### Capture workflow
+
+Screenshot definitions live in `scripts/screenshots/shots/`, story fixtures in `scripts/screenshots/stories/`. Use stable IDs prefixed with the page name, such as `portals-add` or `variables-new`.
+
+Run `npm run screenshots` to generate light and dark assets, or `npm run screenshots -- <id>` to regenerate matching shots. The workflow needs a `sequill-desktop` checkout beside this repository or at `SEQUILL_DESKTOP`, with dependencies installed and `PIXELARTICONS_LICENSE_KEY` configured. `SEQUILL_EDITOR_BUILD` can point to a reusable editor build directory.
+
+Use `.mdx` for pages containing `Shot`, `Clip` or `Keys`. Use the correct relative import path for the page location. For a standard section page:
 
 ```mdx
 import Shot from "../../../../components/docs/Shot.astro";
 
-<Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then two choices." />
+<Shot
+  id="first-story-run"
+  alt="The Run tab playing the opening passage, followed by two choice buttons."
+/>
 ```
 
-### When to show one
+Use an MDX comment to identify a planned visual until it exists. Remove unresolved placeholders before publication.
 
-- Show what the reader hasn't seen yet: a dialog, panel or view the first time a page sends them there.
-- Show the result of a set of steps, so the reader can check theirs looks the same.
-- Skip what the words already cover: a single button, a field, a menu with one item to pick.
-- Use a clip, not a screenshot, for an action that moves: dragging a path, resizing, reordering. A screenshot can only show where it starts or ends.
+### Animated demonstrations
 
-### Placing them
-
-- One screenshot per idea, cropped to the part being explained (an element, or the box around some). Never the whole window, except on Editor overview.
-- Put a shot after the step that produces what it shows, never before.
-- Use the example stories, or a story file in `scripts/screenshots/stories/`. Never a real person's story.
-- Alt text says what the picture shows, not "screenshot of…".
-- A shot of one step sits inside that step, indented under it, so the list keeps its numbers.
-- Until a shot exists, leave a comment where it goes: `{/* shot: first-story-choices — the start node's Paths tab with two choices */}`.
-
-### Clips
-
-A clip is a shot with a `clip` function instead of `take`: it moves the pointer with the `glide` and `drag` helpers and calls `frame(box)` for each frame to keep. It's saved as a looping animated WebP, which is smaller and sharper than a GIF, plus its last frame as a PNG. The `Clip` component shows the PNG to readers who prefer reduced motion.
+A capture definition with a `clip` function uses the existing pointer and framing helpers (`glide`, `drag`, `frame(box)`). Clips generate looping animated WebP assets and PNG fallback frames. The `Clip` component selects light or dark assets and uses the fallback for readers who prefer reduced motion.
 
 ```mdx
 import Clip from "../../../../components/docs/Clip.astro";
 
-<Clip id="first-story-connect" alt="The pointer drags from a choice's port to empty canvas, and a new node appears there." />
+<Clip
+  id="first-story-connect"
+  alt="The pointer drags a choice's port onto empty canvas, creating and connecting a new node."
+/>
 ```
 
-- Keep a clip to one action, a few seconds long, and hold the result for two seconds before it loops.
-- Keep the box still: if the app moves the canvas after the action, set the scene up so it doesn't.
-- Alt text describes the action from start to end.
+Focus on one interaction or a tightly related sequence. Keep movement easy to follow, the frame stable and the result visible long enough to read before the loop repeats. Check that the static fallback remains useful.
 
-## Checking
+## Technical verification and publication
 
-Before a page is done:
+The application is the source of truth. Check claims against the desktop revision the documentation will describe, normally `sequill-desktop`'s `main` during development. If documenting a released version, verify against that version instead.
 
-- Every label, shortcut and behaviour is checked against sequill-desktop's `main`: messages, `command-specs.ts` and the code that does the thing.
-- If something can't be confirmed, leave it out and say so in the PR or message, rather than guessing.
-- Pages stay `draft: true` until Faisha approves them.
+- Check exact English labels in `src/i18n/locales/en-US/` and shortcuts in `src/features/commands/command-specs.ts` or the native menu implementation in `src/index.ts`.
+- Check actual behaviour in the relevant source and tests. Exercise uncertain or consequential workflows in the application where possible.
+- Verify defaults, limits, ordering, error handling, file formats, recovery behaviour and platform differences. Include applicable exceptions and qualifications.
+- For scripts, check signatures, arguments, return values, event timing and failure behaviour. Test runnable examples and distinguish supported APIs from internal implementation details.
+- Screenshots confirm what is visible, not necessarily how a feature behaves in every case. Do not infer general guarantees from a single example.
+- If something cannot be verified, do not publish it as fact. Qualify or omit it, and record the outstanding question in the PR.
+
+### Review checklist
+
+- [ ] The page has a clear purpose and contains the information needed to understand or use the feature.
+- [ ] Terminology, labels, shortcuts, procedures and examples match the application and related pages.
+- [ ] Defaults, constraints, important failure cases and platform differences are accurate.
+- [ ] Links, anchors and component imports are valid.
+- [ ] Visuals represent the documented state and have meaningful alternative text.
+- [ ] The site builds, and changed pages are checked in their rendered form, including narrow layouts and light and dark appearance where relevant.
+- [ ] Related references and the Glossary are updated if a feature or term has changed.
+- [ ] Unverified behaviour, missing assets and outstanding work are identified in the PR.
+
+New pages remain `draft: true` until Faisha approves them for publication. Keep editorial and visual revisions proportionate to their benefit. A technically accurate, useful page does not need rewriting merely to make it sound different.
