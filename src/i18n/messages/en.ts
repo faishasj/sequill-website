@@ -25,6 +25,7 @@ const en = {
   "docs.group.state": "Story logic",
   "docs.group.runAndExport": "Testing and publishing",
   "docs.group.advanced": "Advanced",
+  "docs.group.reference": "Reference",
   "docs.group.contributing": "Contributing",
 
   "hero.tagline":

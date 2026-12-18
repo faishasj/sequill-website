@@ -35,6 +35,7 @@ export default defineConfig({
         group("docs.group.state", "state"),
         group("docs.group.runAndExport", "run-and-export", true),
         group("docs.group.advanced", "advanced", true),
+        group("docs.group.reference", "reference", true),
         group("docs.group.contributing", "contributing", true),
       ],
       // The header, page title, footer and right-hand column, drawn as in the Docs mockup.

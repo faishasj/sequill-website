@@ -1,0 +1,61 @@
+---
+title: Text formatting
+description: A reference for the formatting and inline syntax you can use in a node's text.
+draft: true
+sidebar:
+  order: 2
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+
+Write a node's text in its **Content** tab (<Keys k="Alt+C" />). The toolbar above the text holds every option on this page. Formatting carries through to the exported story, and its theme decides how each kind of text looks.
+
+## Text styles
+
+Select text, then choose a style in the toolbar or press its shortcut. Choose it again to remove it.
+
+| Toolbar | Shortcut | Use it for |
+| --- | --- | --- |
+| **Bold** | <Keys k="Mod+B" /> | Strong emphasis |
+| **Italic** | <Keys k="Mod+I" /> | Emphasis, thoughts, titles |
+| **Underline** | <Keys k="Mod+U" /> | Underlined text |
+| **Strikethrough** | | Crossed-out text |
+| **Code** | <Keys k="Mod+`" /> | Commands, codes and other text set in a fixed-width font |
+
+## Paragraphs
+
+Press <kbd>↵</kbd> to start a new paragraph, or <Keys k="Shift+↵" /> to break the line without one.
+
+| Toolbar | Does |
+| --- | --- |
+| **Quote** | Sets the paragraph apart as a quotation |
+| **Bulleted list** | Starts a list with bullets |
+| **Numbered list** | Starts a numbered list |
+| **Align left**, **Align center**, **Align right**, **Justify** | Aligns the paragraph |
+
+## Inline syntax
+
+Some things can be typed straight into the text as well as added from the toolbar.
+
+| Type | Shows | Toolbar |
+| --- | --- | --- |
+| `[[board now]]` | A link the reader clicks to make a choice | **Link** |
+| `{{coins}}` | The value of the variable `coins` | **Variable** |
+| `{{trust.alice}}` | The map entry `alice` | |
+| `{{trust[npc]}}` | The map entry named by the variable `npc` | |
+| `{{trust}}` | Every entry in the map | |
+
+A link takes shape when you type its closing brackets. [Choices and links](/docs/structure/choices-and-links/) explains how to give it a path.
+
+Variable names in braces show as boxes in the editor when they name a variable, and as their value in the story. Anything else between braces stays as typed, and the **Problems** tab warns about it, since it's often a typo. See [Variables](/docs/state/variables/) and [Maps](/docs/state/maps/).
+
+## Images
+
+Choose **Image** to insert a picture from a file, or paste or drop one into the text. Sequill accepts JPEG, PNG, GIF, WebP and SVG files, and keeps the picture inside the story file. Where the picture shows on the story page depends on the theme.
+
+## Conditions and tags
+
+Two toolbar options change what text shows or how custom CSS can style it, rather than how it looks in the editor:
+
+- **Condition** shows the selected text only when conditions are met. See [Conditional text](/docs/state/conditional-text/).
+- **Tag** gives the selected text or paragraph a name custom CSS can select. See [Style hooks](/docs/advanced/style-hooks/).
