@@ -1,0 +1,69 @@
+/*
+ * Site colours, from sequill-desktop's COLOR_TOKENS (src/color-mode.ts).
+ * Dark is the default; light applies when the reader's setting asks for it
+ * (see the theme script in layouts/Base.astro). Opaque colours only.
+ */
+:root {
+  --sq-canvas: #141414;
+  --sq-panel: #1c1c1c;
+  --sq-raised: #242424;
+  --sq-border: #2e2e2e;
+  --sq-border-strong: #454545;
+  --sq-text: #e4e4e0;
+  --sq-text-body: #b8b8b2;
+  --sq-text-muted: #9a9a94;
+  --sq-selection: #f5d547;
+  --sq-on-selection: #141414;
+  --sq-link: #f5d547;
+  --sq-link-hover: #fff4bf;
+  --sq-grid-dot: #2c2c2c;
+
+  --mark-bg: #1c1c1c;
+  --mark-edge: #1c1c1c;
+  --mark-outline: #1c1c1c;
+  --mark-wall: #e4e4e0;
+  --mark-lip: #e4e4e0;
+  --mark-nib: #e4e4e0;
+  --mark-bevel: #9a9a94;
+  --mark-ink: #1f2f8f;
+  --mark-glint: #7c94f2;
+  --mark-shade: #111a55;
+  --mark-vane: #f5d547;
+  --mark-rachis: #fff4bf;
+
+  --sq-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sq-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --sq-canvas: #f5f4f0;
+  --sq-panel: #ffffff;
+  --sq-raised: #f0eee8;
+  --sq-border: #dddad2;
+  --sq-border-strong: #b9b5ab;
+  --sq-text: #1b1b1b;
+  --sq-text-body: #3a3a36;
+  --sq-text-muted: #62625c;
+  --sq-selection: #ffe066;
+  --sq-on-selection: #1b1b1b;
+  --sq-link: #2f4bc4;
+  --sq-link-hover: #1b1b1b;
+  --sq-grid-dot: #d6d3ca;
+
+  --mark-bg: #f5f4f0;
+  --mark-edge: #1b1b1b;
+  --mark-outline: #1b1b1b;
+  --mark-wall: #1b1b1b;
+  --mark-lip: #1b1b1b;
+  --mark-nib: #ffffff;
+  --mark-bevel: #62625c;
+  --mark-ink: #2f4bc4;
+  --mark-glint: #ffffff;
+  --mark-shade: #1b1b1b;
+  --mark-vane: #ffe066;
+  --mark-rachis: #8a5a00;
+
+  color-scheme: light;
+}

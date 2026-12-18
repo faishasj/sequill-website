@@ -1,0 +1,30 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sq-canvas);
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+}
+
+a {
+  color: var(--sq-link);
+}
+
+a:hover {
+  color: var(--sq-link-hover);
+}
+
+/* The canvas's dot grid. */
+.sq-grid {
+  background-color: var(--sq-canvas);
+  background-image: radial-gradient(circle, var(--sq-grid-dot) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
