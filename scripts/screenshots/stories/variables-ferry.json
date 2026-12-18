@@ -5,7 +5,7 @@
   "errorMessages": ["Sorry, I didn't get that."],
   "replaceNode": false,
   "variables": [
-    { "id": "v-captain", "name": "captain", "type": "TEXT", "initialValue": "Ada" },
+    { "id": "v-captain", "name": "captain", "type": "TEXT", "initialValue": "Alice" },
     { "id": "v-lantern", "name": "lantern", "type": "BOOLEAN", "initialValue": false },
     { "id": "v-pack", "name": "pack", "type": "LIST", "initialValue": ["rope", "bread"] }
   ],

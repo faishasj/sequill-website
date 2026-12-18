@@ -147,7 +147,7 @@ export default [
       await form.getByLabel("Variable name").fill("trust");
       await form.getByLabel("Value type").click();
       await page.getByRole("option", { name: "Number values" }).click();
-      await form.getByLabel("Initial entries").fill("ada: 2; bram: 0");
+      await form.getByLabel("Initial entries").fill("alice: 2; bob: 0");
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
       return variablesPane(editor);
@@ -252,11 +252,11 @@ export default [
     async take(editor) {
       const { page } = editor;
       await provideMeaningModel(editor);
-      await editor.openExample("inkwell");
-      await editor.select("inkwell-n1");
+      await editor.open(story("meaning-ferry"), "The Ferry");
+      await editor.select("start");
       await widenInspector(editor, -160);
       await editor.inspectorTab("Paths");
-      await page.locator("#node-test-reply").fill("look at the envelope");
+      await page.locator("#node-test-reply").fill("row me across to the island");
       await page.locator("#node-test-reply-hint[role=list]").waitFor();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);

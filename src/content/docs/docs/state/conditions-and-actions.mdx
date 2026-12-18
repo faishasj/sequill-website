@@ -87,7 +87,7 @@ An action with an expression that can't be calculated, such as one that divides 
 
 ## Meaning-based reply matching
 
-On a Text node, a condition on **response** can use **means** instead of **is**. Enter a phrase, such as `open the letter`. The condition also matches replies with a similar meaning, such as `break the seal` or `tear it open`.
+On a Text node, a condition on **response** can use **means** instead of **is**. Enter a phrase, such as `take me to the island`. The condition also matches replies with a similar meaning, such as `row me across to the island`.
 
 Sequill gives each phrase a percentage score for how close it is to the reader's reply. The node's closest **means** phrase matches, as long as its score is at least **Match at**.
 
@@ -96,7 +96,7 @@ Once a path has a **means** condition, the Paths tab's **Reply matching** sectio
 - **Match at** sets this node's minimum. Leave it blank to use the story's, set in **Story settings** under **Replies**.
 - **Test reply** scores a reply you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.
 
-<Shot id="conditions-meaning" alt="Reply matching with Match at 35% and Test reply look at the envelope, scoring five phrases. look closely at the envelope wins at 82%, examine the envelope gets 78%, open the letter 37%, and break the seal and tear it open are dimmed at 5% and 2%." />
+<Shot id="conditions-meaning" alt="Reply matching with Match at 35% and Test reply row me across to the island, scoring three phrases. take me to the island wins at 54%, and take me home and how much is it are dimmed at 19% and 9%." />
 
 Choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English only. The Last Light, under **Examples** on the welcome screen, matches its first reply by meaning.
 

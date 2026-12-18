@@ -13,12 +13,12 @@ import Shot from "../../../../components/docs/Shot.astro";
 1. In the Explorer's **Variables** pane (see [Variables](/docs/state/variables/)), choose **+** (**New variable…**) and pick **Map** as the type.
 2. Name it, such as `trust`.
 3. In the menu on the second row, choose the type of value the map's entries hold: **Text values**, **Number values**, **Boolean values** or **List values**.
-4. Enter the map's initial entries in **Initial**, as `key: value` pairs separated by semicolons: `ada: 2; bram: 0`.
+4. Enter the map's initial entries in **Initial**, as `key: value` pairs separated by semicolons: `alice: 2; bob: 0`.
 5. Choose **Create**.
 
-<Shot id="maps-new" alt="The Variables pane creating a Map named trust, with a Number icon on the second row and Initial reading ada: 2; bram: 0." />
+<Shot id="maps-new" alt="The Variables pane creating a Map named trust, with a Number icon on the second row and Initial reading alice: 2; bob: 0." />
 
-Each entry is identified by its **key**: the text before the first colon. Keys can contain spaces and commas. List values separate their items with commas: `ada: rope, bread; bram: lamp`.
+Each entry is identified by its **key**: the text before the first colon. Keys can contain spaces and commas. List values separate their items with commas: `alice: rope, bread; bob: lamp`.
 
 A map of numbers can have **Min** and **Max** limits, which apply to every entry.
 
@@ -26,13 +26,13 @@ A map of numbers can have **Min** and **Max** limits, which apply to every entry
 
 [Conditions and actions](/docs/state/conditions-and-actions/) work on one map entry at a time. After you pick the map, use the **Key** field to choose the entry. The key can be:
 
-- **Written out:** type `ada`.
-- **Read from a variable:** pick a Text, Number or Node variable from the field's list. If `npc` holds `bram`, the action changes `bram`'s entry.
+- **Written out:** type `alice`.
+- **Read from a variable:** pick a Text, Number or Node variable from the field's list. If `npc` holds `bob`, the action changes `bob`'s entry.
 - **Built from variables:** combine text with variable names in double braces, such as `{{x}},{{y}}` for a grid square.
 
-<Shot id="maps-actions" alt="The Actions tab's On enter section with two actions: trust, key ada, add 1, then trust, key npc picked as a variable, subtract 1." />
+<Shot id="maps-actions" alt="The Actions tab's On enter section with two actions: trust, key alice, add 1, then trust, key npc picked as a variable, subtract 1." />
 
-On the canvas, an entry reads `trust.ada` for a written key, `trust[npc]` for a key from a variable, and `tiles["{{x}},{{y}}"]` for a built one.
+On the canvas, an entry reads `trust.alice` for a written key, `trust[npc]` for a key from a variable, and `tiles["{{x}},{{y}}"]` for a built one.
 
 Map entries take the operators for their value type, plus three of their own:
 
@@ -50,12 +50,12 @@ To show map values in a node's text, type the map's name, then the key:
 
 | Type | Shows |
 | --- | --- |
-| `{{trust.ada}}` | The entry `ada` |
+| `{{trust.alice}}` | The entry `alice` |
 | `{{trust[npc]}}` | The entry named by the variable `npc` |
-| `{{trust}}` | Every entry, as `ada: 3, bram: 0` |
+| `{{trust}}` | Every entry, as `alice: 3, bob: 0` |
 
-<Shot id="maps-in-text" alt="The Content tab with the text You share your bread with Ada. Her trust in you is trust.ada, and npc's is trust[npc]. Each reference is boxed." />
+<Shot id="maps-in-text" alt="The Content tab with the text You share your bread with Alice. Her trust in you is trust.alice, and npc's is trust[npc]. Each reference is boxed." />
 
 ## Track node visits
 
-The built-in **visits** variable counts the visits to each node, with the node as its key. In a condition, pick **visits**, then the node, to test how many times the story has reached it: `visits[Cave] ≥ 2`.
+The built-in **visits** variable counts the visits to each node, with the node as its key. In a condition, pick **visits**, then the node, to test how many times the story has reached it: `visits[Quay] ≥ 2`.
