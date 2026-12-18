@@ -20,6 +20,7 @@ Keep pages short. A page that needs more than six sections is two pages.
 - Plain words and short sentences. One idea per sentence.
 - Say what to do, then what happens when it isn't obvious or needs a name: "Choose **Create story**. The editor opens with one node, tagged `START`."
 - No marketing ("powerful", "seamless", "simply", "just"), no jokes, no exclamation marks.
+- No claims that can't be checked in the app, such as how long something takes ("about ten minutes") or that a way is the quickest.
 - Don't explain what the reader can see on screen, and don't confirm what a step plainly did ("The text shows in the node as you type"). Explain what it means or what it changes. If the reader needs to see it, show it with a screenshot or clip instead.
 - Australian/British spelling in prose (colour, organise, behaviour). UI labels are quoted exactly as the app shows them in US English, even where that differs (**Color mode**, **Ignore capitalization**).
 
