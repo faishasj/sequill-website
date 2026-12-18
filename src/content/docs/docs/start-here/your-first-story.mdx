@@ -6,6 +6,8 @@ sidebar:
   order: 2
 ---
 
+import Shot from "../../../../components/docs/Shot.astro";
+
 A Sequill story is a graph. Each **node** holds a passage of text, and **paths** lead from one node to the next. The reader moves along the paths by picking a choice or typing a reply.
 
 Here you'll write a story with one decision: a door the reader can open or walk away from.
@@ -18,11 +20,11 @@ Here you'll write a story with one decision: a door the reader can open or walk 
 
 The editor opens with one node on the canvas, tagged `START`: the first thing the reader sees.
 
-<!-- shot: first-story-new — a new story's canvas with its start node -->
+<Shot id="first-story-new" alt="A new story's canvas: one node, tagged START, holding the words New node." />
 
 ## Write the opening
 
-Click the start node, then type in the inspector's **Content** tab, on the right:
+Click the start node. Its text, `New node`, opens in the inspector's **Content** tab on the right. Replace it with:
 
 > A door stands at the end of the corridor. Light shows under it.
 
@@ -38,13 +40,15 @@ A new node waits for the reader to type a reply. This one should offer choices i
 
 Each choice now has its own row in the node's footer on the canvas, with a port on its right edge.
 
-<!-- shot: first-story-choices — the start node's Paths tab with two choices, beside the node's footer -->
-
 ## Connect each choice
 
 1. Drag from the port beside `Open the door` to an empty part of the canvas, and let go. Sequill adds a node there, with a path from the choice.
 2. Type its text: `The room beyond is full of candles, all lit.`
 3. Do the same from `Walk away`, and type: `You leave the light behind you.`
+
+The start node's **Paths** tab now lists a path for each choice.
+
+<Shot id="first-story-choices" alt="The start node's Paths tab, with Path type set to Choice and two choices, Open the door and Walk away, each with a path to its own node." />
 
 ## End the story
 
@@ -54,7 +58,7 @@ A node with no paths out is a dead end, and the Problems tab reports it. Tell Se
 
 Press <kbd>⌘</kbd> <kbd>R</kbd>. The story plays in the **Run** tab at the bottom, in its theme, as a reader will see it. Pick a choice, then choose **Restart** to try the other.
 
-<!-- shot: first-story-run — the Run tab playing the story in Inkwell -->
+<Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then the two choices as buttons." />
 
 Keep the Run tab open while you write: edits show in the run straight away.
 

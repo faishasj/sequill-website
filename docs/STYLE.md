@@ -71,12 +71,21 @@ Use the editor's terms, exactly, and never a synonym. They're defined in sequill
 
 ## Screenshots
 
-Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in the shared list (`scripts/screenshots/shots.ts`): which example story to open, what to click or select, and what to crop. The script renders every shot in light and dark, and the page shows the one that matches the reader's setting.
+Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in `scripts/screenshots/shots.mjs`: what to open, what to click or select, and what to keep. `npm run screenshots` renders every shot in light and dark into `src/assets/docs/shots/` (`npm run screenshots -- <id>` renders the ones whose id contains it). It needs a sequill-desktop checkout beside this repo, or at `SEQUILL_DESKTOP`, installed with `PIXELARTICONS_LICENSE_KEY` set.
 
-- One screenshot per idea, cropped to the part being explained. Never the whole window, except on The editor at a glance.
-- Use the example stories, or a story built in the shot's steps. Never a real person's story.
-- Every screenshot has alt text that says what it shows, not "screenshot of…".
-- Until a shot exists, leave a comment where it goes: `<!-- shot: first-story-choices — the start node's Paths tab with two choices -->`.
+A page with screenshots is `.mdx` and shows each with the `Shot` component, which picks light or dark to match the reader:
+
+```mdx
+import Shot from "../../../../components/docs/Shot.astro";
+
+<Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then two choices." />
+```
+
+- One screenshot per idea, cropped to the part being explained (an element, or the box around some). Never the whole window, except on The editor at a glance.
+- Put a shot after the step that produces what it shows, never before.
+- Use the example stories, or a story file in `scripts/screenshots/stories/`. Never a real person's story.
+- Alt text says what the picture shows, not "screenshot of…".
+- Until a shot exists, leave a comment where it goes: `{/* shot: first-story-choices — the start node's Paths tab with two choices */}`.
 
 ## Checking
 

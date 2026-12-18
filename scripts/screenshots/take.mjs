@@ -1,0 +1,140 @@
+/**
+ * Takes the docs' screenshots from the real editor, in light and dark.
+ *
+ *   npm run screenshots                 every shot
+ *   npm run screenshots -- first-story  shots whose id contains "first-story"
+ *
+ * Needs a sequill-desktop checkout with its dependencies installed, beside this repo or at
+ * SEQUILL_DESKTOP. With PIXELARTICONS_LICENSE_KEY set when it was installed, icons are the real
+ * ones; without, Pro icons draw as squares. Writes src/assets/docs/shots/<id>-<mode>.png.
+ */
+
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { chromium } from "playwright";
+
+import { buildEditor } from "./build.mjs";
+import { openEditor, openStory, serve } from "./editor.mjs";
+import { shots } from "./shots.mjs";
+
+const root = resolve(import.meta.dirname, "../..");
+const desktopDir = resolve(process.env.SEQUILL_DESKTOP ?? join(root, "../sequill-desktop"));
+const outDir = join(root, "src/assets/docs/shots");
+const VIEWPORT = { width: 1440, height: 900 };
+const MODES = ["light", "dark"];
+
+/** The steps shots take, so each one reads as what a person would do. */
+function editorSteps(page) {
+  const settle = () => page.waitForTimeout(400);
+  return {
+    page,
+    async newStory() {
+      await page.evaluate(() => window.__menu.fire("onNew"));
+      await page.getByRole("button", { name: "Create story" }).click();
+      await page.waitForURL(/#\/edit/);
+      // The canvas centres the start node once it has measured it.
+      await page.waitForTimeout(1200);
+    },
+    async open(story, name) {
+      await openStory(page, story, name);
+    },
+    async openExample(themeId) {
+      await page.evaluate((id) => window.__menu.fire("onOpenExample", id), themeId);
+      await page.waitForURL(/#\/edit/);
+      await settle();
+    },
+    async select(nodeId) {
+      await page.locator(`.react-flow__node[data-id="${nodeId}"]`).click({ position: { x: 20, y: 10 } });
+      await settle();
+    },
+    async inspectorTab(name) {
+      await page.locator("aside[data-inspector]").getByRole("tab", { name: new RegExp(`^${name}`, "i") }).click();
+      await settle();
+    },
+    async run() {
+      await page.keyboard.press("Meta+R");
+      await page.waitForTimeout(800);
+    },
+    async fit() {
+      await page.keyboard.press("Meta+0");
+      await settle();
+    },
+    async toggle(label, on) {
+      const button = page.getByRole("button", { name: label, exact: true });
+      if ((await button.getAttribute("aria-pressed")) !== String(on)) await button.click();
+      // Move off it, so its tooltip doesn't show.
+      await page.mouse.move(0, VIEWPORT.height / 2);
+      await settle();
+    },
+    /** Drags the edge above the bottom panel so the panel is `height` px tall. */
+    async panelHeight(height) {
+      const handle = await page.getByLabel("Resize panel").boundingBox();
+      const panel = await page.locator('section[aria-label="Panel"]').boundingBox();
+      const y = handle.y + handle.height / 2;
+      await page.mouse.move(handle.x + handle.width / 2, y);
+      await page.mouse.down();
+      await page.mouse.move(handle.x + handle.width / 2, y - (height - panel.height), { steps: 8 });
+      await page.mouse.up();
+      await settle();
+    },
+    panel: () => page.locator('section[aria-label="Panel"]'),
+    /** The inspector, down to the end of what it shows. */
+    async inspector() {
+      return page.evaluate(() => {
+        const aside = document.querySelector("aside[data-inspector]");
+        const box = aside.getBoundingClientRect();
+        let bottom = box.top;
+        for (const el of aside.querySelectorAll("*")) {
+          const r = el.getBoundingClientRect();
+          if (r.height > 0 && r.height < box.height * 0.9) bottom = Math.max(bottom, r.bottom);
+        }
+        return { x: box.left, y: box.top, width: box.width, height: Math.min(box.height, bottom - box.top + 24) };
+      });
+    },
+    /** The box around every element matching `selector`, grown by `pad` px. */
+    async around(selector, pad) {
+      return page.evaluate(
+        ([selector, pad]) => {
+          const boxes = [...document.querySelectorAll(selector)].map((e) => e.getBoundingClientRect());
+          const x = Math.min(...boxes.map((b) => b.left)) - pad;
+          const y = Math.min(...boxes.map((b) => b.top)) - pad;
+          const right = Math.max(...boxes.map((b) => b.right)) + pad;
+          const bottom = Math.max(...boxes.map((b) => b.bottom)) + pad;
+          return { x, y, width: right - x, height: bottom - y };
+        },
+        [selector, pad],
+      );
+    },
+  };
+}
+
+const filter = process.argv[2];
+const chosen = shots.filter((shot) => !filter || shot.id.includes(filter));
+if (chosen.length === 0) throw new Error(`No shot id contains “${filter}”.`);
+
+const buildDir = await mkdtemp(join(tmpdir(), "sequill-editor-"));
+console.log(`Building the editor from ${desktopDir}…`);
+const { standIns } = await buildEditor(desktopDir, buildDir);
+if (standIns > 0) console.warn(`${standIns} Pro icons are missing and draw as squares: install sequill-desktop with PIXELARTICONS_LICENSE_KEY set.`);
+
+const server = await serve(buildDir);
+const browser = await chromium.launch();
+await mkdir(outDir, { recursive: true });
+try {
+  for (const shot of chosen) {
+    for (const mode of MODES) {
+      const page = await openEditor(browser, server.url, mode, VIEWPORT);
+      const kept = await shot.take(editorSteps(page));
+      const path = join(outDir, `${shot.id}-${mode}.png`);
+      if (kept && typeof kept.screenshot === "function") await kept.screenshot({ path });
+      else await page.screenshot({ path, ...(kept && { clip: kept }) });
+      await page.close();
+      console.log(`  ${shot.id}-${mode}.png`);
+    }
+  }
+} finally {
+  await browser.close();
+  server.close();
+  await rm(buildDir, { recursive: true, force: true });
+}
