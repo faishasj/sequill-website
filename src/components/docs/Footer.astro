@@ -1,0 +1,28 @@
+---
+import Pagination from "virtual:starlight/components/Pagination";
+import EditLink from "virtual:starlight/components/EditLink";
+
+/** Previous and next. Wide screens show the edit link in the right-hand column; narrower ones here. */
+---
+
+<footer>
+  <div class="edit lg:sl-hidden"><EditLink /></div>
+  <Pagination />
+</footer>
+
+<style>
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .edit {
+    font-size: 13px;
+  }
+
+  .edit :global(a) {
+    color: var(--sq-link);
+  }
+</style>

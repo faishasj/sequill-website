@@ -1,0 +1,66 @@
+---
+/** Previous and next pages as two boxes; next takes the canvas's double border, as a selected node does. */
+const { dir, pagination } = Astro.locals.starlightRoute;
+const { prev, next } = pagination;
+---
+
+<div class="pagination print:hidden" dir={dir}>
+  {
+    prev && (
+      <a href={prev.href} rel="prev">
+        <span class="label">{Astro.locals.t("page.previousLink")}</span>
+        <span class="title">← {prev.label}</span>
+      </a>
+    )
+  }
+  {
+    next && (
+      <a href={next.href} rel="next">
+        <span class="label">{Astro.locals.t("page.nextLink")}</span>
+        <span class="title">{next.label} →</span>
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .pagination {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--sq-panel);
+    border: 2px solid var(--sq-border-strong);
+    color: var(--sq-text);
+    text-decoration: none;
+    font-family: var(--sq-font-mono);
+  }
+
+  [rel="next"] {
+    grid-column: -2;
+    align-items: flex-end;
+    padding: 12px 14px;
+    border: 4px double var(--sq-text);
+  }
+
+  a:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .label {
+    color: var(--sq-text-muted);
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+</style>

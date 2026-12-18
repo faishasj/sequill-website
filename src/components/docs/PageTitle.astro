@@ -1,0 +1,101 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { toLocale, useTranslations } from "../../i18n";
+
+/**
+ * Breadcrumbs (Docs / group / page), the page's title and its description as
+ * the lead paragraph, as in the Docs mockup.
+ */
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { title, description } = entry.data;
+const docs = getRelativeLocaleUrl(locale, "docs/");
+
+type Entry = (typeof sidebar)[number];
+const hasCurrent = (item: Entry): boolean =>
+  item.type === "link" ? item.isCurrent : item.entries.some(hasCurrent);
+const group = sidebar.find((item) => item.type === "group" && hasCurrent(item));
+const isHome = sidebar.every((item) => !hasCurrent(item));
+---
+
+<div class="page-title">
+  {
+    !isHome && (
+      <nav class="crumbs" aria-label={t("docs.breadcrumbs")}>
+        <a href={docs}>{t("nav.docs")}</a>
+        {group && (
+          <>
+            <span class="slash" aria-hidden="true">/</span>
+            <span>{group.label}</span>
+          </>
+        )}
+        <span class="slash" aria-hidden="true">/</span>
+        <span class="here" aria-current="page">{title}</span>
+      </nav>
+    )
+  }
+  <h1 id="_top">{title}</h1>
+  {description && <p class="lead">{description}</p>}
+</div>
+
+<style>
+  .page-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6em;
+    margin-bottom: 12px;
+    color: var(--sq-text-muted);
+    font-family: var(--sq-font-mono);
+    font-size: 12px;
+  }
+
+  .crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .crumbs a:hover {
+    color: var(--sq-text);
+  }
+
+  .slash {
+    color: var(--sq-border-strong);
+  }
+
+  .here {
+    color: var(--sq-text);
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--sq-text);
+    font-family: var(--sq-font-mono);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 40em;
+    color: var(--sq-text-body);
+    font-family: var(--sq-font-sans);
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 50rem) {
+    .lead {
+      font-size: 17px;
+    }
+  }
+</style>

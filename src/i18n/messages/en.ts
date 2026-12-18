@@ -17,6 +17,15 @@ const en = {
   "nav.openMenu": "Open menu",
   "nav.closeMenu": "Close menu",
 
+  "docs.tag": "Docs",
+  "docs.home": "Home",
+  "docs.breadcrumbs": "Breadcrumbs",
+  "docs.group.startHere": "Start here",
+  "docs.group.structure": "Structure",
+  "docs.group.state": "State",
+  "docs.group.runAndExport": "Run & export",
+  "docs.group.contributing": "Contributing",
+
   "hero.tagline":
     "Write, branch, playtest and publish interactive fiction, all in one integrated engine.",
   "hero.download": "Download for {os}",
