@@ -1,5 +1,5 @@
 {
-  "title": "The Gate",
+  "title": "The Ferry",
   "theme": "inkwell",
   "startNodeId": "start",
   "errorMessages": [
@@ -9,7 +9,7 @@
   "variables": [
     {
       "id": "v-gold",
-      "name": "gold",
+      "name": "coins",
       "type": "NUMBER",
       "initialValue": 3
     }
@@ -35,7 +35,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "You reach the city gate at dusk. The guard holds out a hand."
+                  "text": "You reach the ferry at dusk. The ferryman holds out a hand."
                 }
               ]
             }
@@ -75,7 +75,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "He pockets the gold and waves you through, smiling."
+                  "text": "He pockets the coins and shows you to the best seat."
                 }
               ]
             }
@@ -102,7 +102,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "He takes the toll and lets you pass."
+                  "text": "He takes the fare and lets you aboard."
                 }
               ]
             }
@@ -129,7 +129,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "“No coin, no city.” The gate stays shut."
+                  "text": "“No coin, no crossing.” The gangway goes up."
                 }
               ]
             }

@@ -1,5 +1,5 @@
 {
-  "title": "The Clearing",
+  "title": "The Ferry",
   "theme": "inkwell",
   "startNodeId": "start",
   "errorMessages": [
@@ -28,14 +28,14 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "Fresh footprints cross the clearing and vanish into the trees. You could "
+                  "text": "The ferry's horn sounds across the quay. You could "
                 },
                 {
                   "type": "link",
                   "id": "follow",
                   "children": [
                     {
-                      "text": "follow them"
+                      "text": "board now"
                     }
                   ]
                 },
@@ -47,7 +47,7 @@
                   "id": "wait",
                   "children": [
                     {
-                      "text": "wait for nightfall"
+                      "text": "wait for the next one"
                     }
                   ]
                 },
@@ -83,7 +83,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The prints lead to a cabin with a light in the window."
+                  "text": "You hurry up the gangway as the ropes come in."
                 }
               ]
             }
@@ -110,7 +110,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The stars come out. Nobody comes back for you."
+                  "text": "The ferry pulls away. The quay goes quiet."
                 }
               ]
             }
@@ -137,7 +137,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "Your voice echoes. Something in the trees goes quiet."
+                  "text": "The ferryman waves from the deck."
                 }
               ]
             }

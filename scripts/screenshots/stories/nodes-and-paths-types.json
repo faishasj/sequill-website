@@ -1,0 +1,171 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": -460,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The quay is quiet. One boat is still tied up."
+                }
+              ]
+            }
+          ]
+        },
+        "isStartNode": true
+      }
+    },
+    {
+      "id": "ask",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferryman holds out a hand for the coin. “Where to?”"
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "ignoreCapitalisation": true,
+          "ignorePunctuation": true
+        }
+      }
+    },
+    {
+      "id": "fog",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The boat slides out into the fog. Nobody speaks."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "light",
+      "type": "GraphNode",
+      "position": {
+        "x": 760,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Halfway across, a light blinks off to the left."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "row",
+              "label": "Row towards it"
+            },
+            {
+              "id": "keep",
+              "label": "Keep going"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "p0",
+      "source": "start",
+      "target": "ask",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "p1",
+      "source": "ask",
+      "target": "fog",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c1",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "the island"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "source": "fog",
+      "target": "light",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    }
+  ]
+}

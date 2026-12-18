@@ -1,5 +1,5 @@
 {
-  "title": "The Market",
+  "title": "The Ferry",
   "theme": "inkwell",
   "startNodeId": "start",
   "errorMessages": [
@@ -10,7 +10,7 @@
   "portals": [
     {
       "id": "smithy",
-      "name": "The Smithy"
+      "name": "The Ticket Office"
     }
   ],
   "nodes": [
@@ -33,7 +33,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The market is loud with hawkers. Smoke rises from the smithy."
+                  "text": "The quay is busy with passengers. A queue runs from the ticket office."
                 }
               ]
             }
@@ -43,7 +43,7 @@
           "buttons": [
             {
               "id": "smith",
-              "label": "Visit the smith"
+              "label": "Visit the ticket office"
             },
             {
               "id": "go",
@@ -86,7 +86,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "You leave the market by the east gate."
+                  "text": "You join the crowd at the gangway."
                 }
               ]
             }
@@ -114,7 +114,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The smith looks up from the anvil. “Buying?”"
+                  "text": "The clerk looks up from behind the glass. “Ticket?”"
                 }
               ]
             }
@@ -124,7 +124,7 @@
           "buttons": [
             {
               "id": "buy",
-              "label": "Buy a sword"
+              "label": "Buy a ticket"
             },
             {
               "id": "leave",
@@ -154,7 +154,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "You leave with a sword at your belt."
+                  "text": "You leave with a ticket in your pocket."
                 }
               ]
             }

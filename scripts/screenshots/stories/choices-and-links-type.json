@@ -1,5 +1,5 @@
 {
-  "title": "The Clearing",
+  "title": "The Ferry",
   "theme": "inkwell",
   "startNodeId": "start",
   "errorMessages": [
@@ -28,7 +28,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "Fresh footprints cross the clearing and vanish into the trees."
+                  "text": "The ferry's horn sounds across the quay."
                 }
               ]
             }

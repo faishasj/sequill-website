@@ -15,7 +15,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 1. Select the node, and open its **Paths** tab (<Keys k="Alt+P" />).
 2. Set **Path type** to **Choice**.
 3. Choose **+ Choice** for each choice, and type its label.
-4. On the canvas, drag from the port at the right end of each choice's row, such as `[Walk away]`, to the node it leads to. Drop it on empty canvas to add a node there.
+4. On the canvas, drag from the port at the right end of each choice's row, such as `[Move on]`, to the node it leads to. Drop it on empty canvas to add a node there.
 
 Choices appear as buttons below the node's text. Drag them by their handles in the **Choices** list to change their order.
 
@@ -23,13 +23,13 @@ To delete a choice, choose the bin beside it (**Delete choice**).
 
 ## Add inline links
 
-Links let readers make a choice by clicking words in the text, such as `You could follow them`. Links work on Choice and Text nodes.
+Links let readers make a choice by clicking words in the text, such as `You could board now`. Links work on Choice and Text nodes.
 
 1. Open the node's **Content** tab (<Keys k="Alt+C" />).
-2. Type the link's words between double square brackets: `[[follow them]]`. Sequill turns them into a link when you type the closing brackets.
+2. Type the link's words between double square brackets: `[[board now]]`. Sequill turns them into a link when you type the closing brackets.
 3. On the canvas, drag from the port at the end of the link's row to the node it leads to.
 
-<Clip id="choices-and-links-type" alt="The pointer clicks at the end of the node's text in the Content tab and types You could [[follow them]]. As the last bracket is typed, follow them becomes a link, and a [follow them] row appears in the node's footer on the canvas." />
+<Clip id="choices-and-links-type" alt="The pointer clicks at the end of the node's text in the Content tab and types You could [[board now]]. As the last bracket is typed, board now becomes a link, and a [board now] row appears in the node's footer on the canvas." />
 
 To make a link from words already in the text, select them and choose **Link** in the toolbar. To remove a link, put the cursor inside it and choose **Link** again.
 
@@ -39,9 +39,9 @@ The **Paths** tab lists the node's links under **Links**. Their label is their t
 
 On a Text node, the reader can click a link or type a reply. You can draw paths for both. A link's path has a condition on **link**, which a typed reply never matches.
 
-<Shot id="choices-and-links-paths" alt="A Text node's Paths tab with two links, follow them and wait for nightfall. Paths 1 and 2 go where link is each of them; path 3 goes where response contains hello." />
+<Shot id="choices-and-links-paths" alt="A Text node's Paths tab with two links, board now and wait for the next one. Paths 1 and 2 go where link is each of them; path 3 goes where response contains hello." />
 
-<Shot id="choices-and-links-run" alt="The Run tab: the node's text, with follow them and wait for nightfall underlined as links, above the reply field." />
+<Shot id="choices-and-links-run" alt="The Run tab: the node's text, with board now and wait for the next one underlined as links, above the reply field." />
 
 ## Link behaviour
 
@@ -50,7 +50,7 @@ Only links in the current node can be clicked. Links in earlier text stop workin
 Links on an Auto node, an end node or a portal exit can't be clicked, since the story doesn't wait there for a choice. A link inside [conditional text](/docs/state/conditional-text/) appears only when its branch is shown.
 
 :::caution[Problems tab]
-A Choice node with neither choices nor links is an error: `No choices or links: the run gets stuck here`. A choice or link that no path leads from is a warning, such as `Choice [Walk away] has no path`.
+A Choice node with neither choices nor links is an error: `No choices or links: the run gets stuck here`. A choice or link that no path leads from is a warning, such as `Choice [Move on] has no path`.
 :::
 
 ## Next steps

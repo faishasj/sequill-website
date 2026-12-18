@@ -1,5 +1,5 @@
 {
-  "title": "The Road",
+  "title": "The Ferry",
   "theme": "inkwell",
   "startNodeId": "start",
   "errorMessages": [
@@ -28,7 +28,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "You wake on the road. The sky is grey."
+                  "text": "The ferry pulls away from the quay. The sky is grey."
                 }
               ]
             }
@@ -68,7 +68,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The clouds part. It's going to be a fine day."
+                  "text": "The fog lifts. It's going to be a calm crossing."
                 }
               ]
             }
@@ -94,7 +94,7 @@
               "type": "paragraph",
               "children": [
                 {
-                  "text": "The first drops fall. Then it pours."
+                  "text": "The first drops fall. Then the swell picks up."
                 }
               ]
             }

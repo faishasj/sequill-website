@@ -1,6 +1,6 @@
 ---
 title: Portals
-description: Portals are reusable sections of a story, such as a shop or a fight, that you can place on any graph. When the story reaches a portal, it follows the portal's own paths, then returns to the graph it came from.
+description: Portals are reusable sections of a story, such as a ticket office or a fight, that you can place on any graph. When the story reaches a portal, it follows the portal's own paths, then returns to the graph it came from.
 draft: true
 sidebar:
   order: 4
@@ -13,9 +13,9 @@ import Shot from "../../../../components/docs/Shot.astro";
 ## Create and place portals
 
 1. Right-click empty canvas and choose **Add portal…**.
-2. Type a name for a new portal, such as `The Tavern`, and choose **New portal “The Tavern”**. To place a portal you already have, pick it from the list instead.
+2. Type a name for a new portal, such as `The Harbour Inn`, and choose **New portal “The Harbour Inn”**. To place a portal you already have, pick it from the list instead.
 
-   <Shot id="portals-add" alt="The Add portal dialog: the name The Tavern typed in, over one row reading New portal “The Tavern”." />
+   <Shot id="portals-add" alt="The Add portal dialog: the name The Harbour Inn typed in, over one row reading New portal “The Harbour Inn”." />
 
 Sequill adds the new portal to the graph and opens it so you can start adding nodes. A portal you already have is placed without opening it.
 
@@ -23,7 +23,7 @@ Sequill adds the new portal to the graph and opens it so you can start adding no
 
 The strip above the canvas shows which portal you're editing. Choose **Main graph** in the strip to go back. To go inside again, double-click the portal on the canvas.
 
-<Shot id="portals-inside" alt="Inside The Smithy, under a strip reading Main graph / The Smithy: an entry node with two choices, one leading to an exit with text, the other to an exit without text." />
+<Shot id="portals-inside" alt="Inside The Ticket Office, under a strip reading Main graph / The Ticket Office: an entry node with two choices, one leading to an exit with text, the other to an exit without text." />
 
 Every portal needs one **entry** node, where the story begins inside it. Right-click a node inside the portal and choose **Mark as portal entry**. Marking another node moves the entry there.
 
@@ -35,7 +35,7 @@ The **Properties** tab (<Keys k="Alt+E" />) has the same roles as checkboxes: **
 
 On the graph where it's placed, a portal reads `calls` followed by the portal's name. Its paths read **on return**, and decide where the story continues after leaving the portal.
 
-<Shot id="portals-placed" alt="The main graph: the start node's Visit the smith choice leads to The Smithy, which calls The Smithy and has one on return path to the ending." />
+<Shot id="portals-placed" alt="The main graph: the start node's Visit the ticket office choice leads to The Ticket Office, which calls The Ticket Office and has one on return path to the gangway." />
 
 Paths on return can have conditions, like a [fork's](/docs/structure/forks/). You can use [variables](/docs/state/variables/) changed inside the portal to decide which path the story follows on return. See [Conditions and actions](/docs/state/conditions-and-actions/).
 
@@ -45,7 +45,7 @@ Portals can be placed inside other portals. Each exit goes back to the place tha
 
 To turn part of a graph into a portal, select its nodes, right-click one and choose **Move to new portal…**. Name the portal and choose **Move**.
 
-<Clip id="portals-move" alt="Two selected nodes are right-clicked and Move to new portal… is chosen. In the dialog, the name The Smithy is typed and Move pressed. The two nodes are replaced by The Smithy, with the path from the start node leading into it and one on return path to the ending." />
+<Clip id="portals-move" alt="Two selected nodes are right-clicked and Move to new portal… is chosen. In the dialog, the name The Ticket Office is typed and Move pressed. The two nodes are replaced by The Ticket Office, with the path from the start node leading into it and one on return path to the gangway." />
 
 Sequill replaces the selected nodes with the portal, and the story plays the same way. The node that paths led into becomes the entry, and an exit without text is added for the paths that left the selection.
 
@@ -55,7 +55,7 @@ You can only move a selection into a portal if paths from outside lead into at m
 
 The Explorer (<Keys k="Mod+Shift+E" />) lists every portal under **Portals**, each with its nodes.
 
-<Shot id="portals-explorer" alt="The Explorer: the main graph's three nodes, including The Smithy tagged PORTAL, then Portals listing The Smithy with its entry and two exits." />
+<Shot id="portals-explorer" alt="The Explorer: the main graph's three nodes, including The Ticket Office tagged PORTAL, then Portals listing The Ticket Office with its entry and two exits." />
 
 - Click a portal to go inside it.
 - Point at a portal to rename or delete it, or right-click it for **Rename portal…** and **Delete portal…**.

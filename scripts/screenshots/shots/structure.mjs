@@ -75,6 +75,13 @@ export default [
     },
   },
   {
+    id: "nodes-and-paths-types",
+    async take(editor) {
+      await editor.open(story("nodes-and-paths-types"), "The Ferry");
+      return centre(editor, ["ask", "fog", "light"], 40);
+    },
+  },
+  {
     id: "nodes-and-paths-reply",
     async take(editor) {
       await editor.open(story("nodes-and-paths"), "The Ferry");
@@ -106,7 +113,7 @@ export default [
     id: "choices-and-links-type",
     async clip(editor, frame) {
       const { page } = editor;
-      await editor.open(story("choices-and-links-type"), "The Clearing");
+      await editor.open(story("choices-and-links-type"), "The Ferry");
       const node = page.locator('.react-flow__node[data-id="start"]');
       let box = await node.boundingBox();
       await editor.pan(0, 150 - box.y);
@@ -131,7 +138,7 @@ export default [
       await page.keyboard.press("End");
       await page.mouse.move(end.x + 40, end.y + 110);
       await frame(clip, 6);
-      const typed = " You could [[follow them]].";
+      const typed = " You could [[board now]].";
       for (let i = 0; i < typed.length; i += 1) {
         await page.keyboard.type(typed[i]);
         if (i % 2 === 1 || i === typed.length - 1) await frame(clip);
@@ -143,7 +150,7 @@ export default [
   {
     id: "choices-and-links-paths",
     async take(editor) {
-      await editor.open(story("choices-and-links"), "The Clearing");
+      await editor.open(story("choices-and-links"), "The Ferry");
       await editor.select("start");
       await inspectorWidth(editor, 500);
       await editor.inspectorTab("Paths");
@@ -153,7 +160,7 @@ export default [
   {
     id: "choices-and-links-run",
     async take(editor) {
-      await editor.open(story("choices-and-links"), "The Clearing");
+      await editor.open(story("choices-and-links"), "The Ferry");
       await editor.run();
       await editor.panelHeight(420);
       await editor.toggle("Variables", false);
@@ -166,14 +173,14 @@ export default [
   {
     id: "forks-fork",
     async take(editor) {
-      await editor.open(story("forks"), "The Gate");
+      await editor.open(story("forks"), "The Ferry");
       return centre(editor, ["start", "gate", "bribe", "toll", "turned"], 40);
     },
   },
   {
     id: "forks-random",
     async take(editor) {
-      await editor.open(story("forks-random"), "The Road");
+      await editor.open(story("forks-random"), "The Ferry");
       await editor.select("weather");
       await editor.inspectorTab("Paths");
       return editor.inspector();
@@ -185,11 +192,11 @@ export default [
     id: "portals-add",
     async take(editor) {
       const { page } = editor;
-      await editor.open(story("portals"), "The Market");
+      await editor.open(story("portals"), "The Ferry");
       const point = await editor.emptyPoint();
       await page.mouse.click(point.x, point.y, { button: "right" });
       await page.getByRole("menuitem", { name: "Add portal…" }).click();
-      await page.keyboard.type("The Tavern");
+      await page.keyboard.type("The Harbour Inn");
       await page.waitForTimeout(400);
       return page.getByRole("dialog");
     },
@@ -198,7 +205,7 @@ export default [
     id: "portals-inside",
     async take(editor) {
       const { page } = editor;
-      await editor.open(story("portals"), "The Market");
+      await editor.open(story("portals"), "The Ferry");
       const visit = await editor.node("visit");
       await page.mouse.dblclick(visit.x + 40, visit.y + 12);
       await page.waitForTimeout(1200);
@@ -217,7 +224,7 @@ export default [
   {
     id: "portals-placed",
     async take(editor) {
-      await editor.open(story("portals"), "The Market");
+      await editor.open(story("portals"), "The Ferry");
       return centre(editor, ["start", "visit", "gate"], 40);
     },
   },
@@ -225,9 +232,9 @@ export default [
     id: "portals-move",
     async clip(editor, frame) {
       const { page } = editor;
-      await editor.open(story("portals-move"), "The Market");
+      await editor.open(story("portals-move"), "The Ferry");
       await centre(editor, ["start", "anvil", "bought", "gate"], 0);
-      // Select the smithy's two nodes, then right-click one of them. The rightmost first: selecting
+      // Select the ticket office's two nodes, then right-click one of them. The rightmost first: selecting
       // one node opens the inspector over it, and it closes again once two are selected.
       const anvil = await editor.node("anvil");
       const bought = await editor.node("bought");
@@ -256,7 +263,7 @@ export default [
       await page.mouse.click(pick.x, pick.y);
       await page.waitForTimeout(400);
       await frame(box, 6);
-      const name = "The Smithy";
+      const name = "The Ticket Office";
       for (let i = 0; i < name.length; i += 1) {
         await page.keyboard.type(name[i]);
         if (i % 2 === 1 || i === name.length - 1) await frame(box);
@@ -282,7 +289,7 @@ export default [
     id: "portals-explorer",
     async take(editor) {
       const { page } = editor;
-      await editor.open(story("portals"), "The Market");
+      await editor.open(story("portals"), "The Ferry");
       // The Explorer opens with each portal expanded. Keep it down to the end of Portals.
       await page.mouse.move(700, 450);
       await page.waitForTimeout(400);
