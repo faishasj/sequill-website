@@ -30,7 +30,7 @@ const locale = LOCALES[toLocale(Astro.currentLocale)];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
     <meta property="og:type" content="website" />
-    {/* Follows the reader's setting, or the choice they made in the docs' theme menu. */}
+    {/* Follows the reader's setting, or the choice they made in the docs' theme menu, and marks that scripts run. */}
     <script is:inline>
       (() => {
         const stored = localStorage.getItem("starlight-theme");
@@ -42,6 +42,7 @@ const locale = LOCALES[toLocale(Astro.currentLocale)];
         };
         apply();
         query.addEventListener("change", apply);
+        document.documentElement.dataset.js = "";
       })();
     </script>
   </head>

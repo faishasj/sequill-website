@@ -5,8 +5,8 @@ import { getStories, toLocale, useTranslations } from "../i18n";
 /**
  * The hero's story graph, drawn like the editor's canvas: nodes as windows,
  * square-cornered paths. Wide screens get the graph laid out across the
- * canvas; narrow ones a column, top to bottom. Text starts as the first
- * story, and the script types the rest in.
+ * canvas; narrow ones a column, top to bottom. The page holds the first
+ * story, for readers without scripts; the script types each story in.
  */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -213,6 +213,11 @@ const ARROWS: [number, number, boolean][] = [
 
   [data-slot] {
     transition: opacity 0.6s ease;
+  }
+
+  /* With scripts, the first story types in, so hide its text until they start. */
+  :global(html[data-js]) .story-graph:not([data-started]) [data-slot] {
+    visibility: hidden;
   }
 
   [data-slot].is-faded {

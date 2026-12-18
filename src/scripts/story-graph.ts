@@ -56,9 +56,9 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   const shown = new Map<Slot, string>();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // The page loads with the first story typed out, so start in its hold.
+  // Type the first story in too, unless the reader prefers reduced motion.
   let story = 0;
-  let tick = typeTicks(stories[0]);
+  let tick = 0;
   let hovered = false;
   let visible = true;
 
@@ -80,6 +80,9 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
       }
     }
   };
+
+  render();
+  root.dataset.started = "";
 
   setInterval(() => {
     if (hovered || !visible || document.hidden) return;
