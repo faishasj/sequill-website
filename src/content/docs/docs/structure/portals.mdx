@@ -1,6 +1,6 @@
 ---
 title: Portals
-description: Portals are reusable sections of a story, such as a ticket office or a fight, that you can place on any graph. When the story reaches a portal, it follows the portal's own paths, then returns to the graph it came from.
+description: Portals let you build a section of a story once, in its own graph, and use it from anywhere. They keep large stories easier to manage.
 draft: true
 sidebar:
   order: 4
@@ -9,6 +9,8 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
+
+A portal is a graph of its own, such as the ticket office in the ferry story. When the story reaches a portal, it plays the portal's nodes, then returns to the graph it came from. Portals suit sections the reader can visit from several places, or that would crowd the main graph.
 
 ## Create and place portals
 

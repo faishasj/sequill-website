@@ -1,6 +1,6 @@
 {
   "title": "The Ferry",
-  "theme": "phosphor",
+  "theme": "gloam",
   "startNodeId": "dock",
   "errorMessages": [
     "Sorry, I didn't get that."
