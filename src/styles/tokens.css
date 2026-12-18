@@ -36,9 +36,15 @@
   /* Previews of the editor and a browser */
   --preview-pane: #141414;
   --preview-pane-header: #1c1c1c;
-  --preview-tab-accent: #f5d547;
-  --var-name: #4fd1d9;
-  --warning: #f59e4a;
+  /* The editor's accent, hover and type colours, for the editor preview. */
+  --sq-hover: #2a2a2a;
+  --sq-accent: #3b5bdb;
+  --sq-accent-text: #7c94f2;
+  --sq-amber: #f5d547;
+  --sq-cyan: #4fd1d9;
+  --sq-magenta: #e06ad8;
+  --sq-green: #5fd068;
+  --sq-red: #f0645a;
 
   /* Buttons */
   --button-primary: #f5d547;
@@ -97,9 +103,14 @@
 
   --preview-pane: #ffffff;
   --preview-pane-header: #faf9f6;
-  --preview-tab-accent: #2f4bc4;
-  --var-name: #0a727a;
-  --warning: #a14a00;
+  --sq-hover: #e9e7e0;
+  --sq-accent: #2f4bc4;
+  --sq-accent-text: #2f4bc4;
+  --sq-amber: #8a5a00;
+  --sq-cyan: #0a727a;
+  --sq-magenta: #a8279f;
+  --sq-green: #257a2c;
+  --sq-red: #b42318;
 
   --button-primary: #ffe066;
   --button-primary-border: #1b1b1b;
