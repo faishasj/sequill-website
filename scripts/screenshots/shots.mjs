@@ -112,7 +112,7 @@ export const shots = [
       await editor.select("start");
       await editor.fit();
       const canvas = await editor.canvas();
-      const deselect = () => page.mouse.click(canvas.x + 40, canvas.y + 40);
+      const deselect = () => editor.deselect();
       await deselect();
       await page.waitForTimeout(400);
       const away = await editor.node("away");
@@ -170,6 +170,65 @@ export const shots = [
       await editor.panelHeight(340);
       await editor.fit();
       return null;
+    },
+  },
+  {
+    id: "editor-sidebar",
+    async take(editor) {
+      await editor.openExample("inkwell");
+      const box = await editor.around('nav[aria-label="Activity"], aside[aria-label="Explorer"]', 0);
+      return { ...box, height: Math.min(box.height, 560) };
+    },
+  },
+  {
+    id: "editor-canvas",
+    async take(editor) {
+      await editor.openExample("inkwell");
+      // At 100%, the first four nodes: a start node, an Auto node, a Text node and a fork.
+      // Deselect first, so the inspector closes and the canvas takes its room.
+      await editor.deselect();
+      const canvas = await editor.canvas();
+      const nodes = ["inkwell-n1", "inkwell-n11", "inkwell-n2", "inkwell-n3"].map((id) => `.react-flow__node[data-id="${id}"]`).join(", ");
+      const box = await editor.around(nodes, 0);
+      await editor.pan(canvas.x + canvas.width / 2 - (box.x + box.width / 2), canvas.y + canvas.height / 2 - (box.y + box.height / 2));
+      return editor.around(nodes, 40);
+    },
+  },
+  {
+    id: "editor-inspector",
+    async take(editor) {
+      await editor.openExample("inkwell");
+      await editor.select("inkwell-n1");
+      const box = await editor.inspector();
+      return { ...box, height: Math.min(box.height, 320) };
+    },
+  },
+  {
+    id: "editor-problems",
+    async take(editor) {
+      await editor.open(story("first-story-ending"), "The Door");
+      await editor.page.keyboard.press("Alt+O");
+      await editor.page.waitForTimeout(400);
+      await editor.panelHeight(150);
+      return editor.panel();
+    },
+  },
+  {
+    id: "editor-palette",
+    async take(editor) {
+      await editor.openExample("inkwell");
+      await editor.page.keyboard.press("Meta+K");
+      await editor.page.waitForTimeout(400);
+      return editor.page.getByRole("dialog");
+    },
+  },
+  {
+    id: "editor-settings",
+    async take(editor) {
+      await editor.openExample("inkwell");
+      await editor.page.evaluate(() => window.__menu.fire("onOpenSettings"));
+      await editor.page.waitForTimeout(500);
+      return editor.page.getByRole("dialog");
     },
   },
 ];

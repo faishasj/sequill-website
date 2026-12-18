@@ -90,10 +90,26 @@ function editorSteps(page) {
     },
     /** Box of the canvas on screen. */
     canvas: () => page.locator(".react-flow").boundingBox(),
-    /** Pans the canvas by dragging empty pane from the side the drag moves away from. */
+    /** A point on empty canvas, preferring the side `dx` moves away from, so a drag from it pans. */
+    emptyPoint: (dx = 0) =>
+      page.evaluate((dx) => {
+        const box = document.querySelector(".react-flow").getBoundingClientRect();
+        const xs = [];
+        for (let x = box.left + 40; x < box.right - 40; x += 40) xs.push(x);
+        if (dx < 0) xs.reverse();
+        for (let y = box.top + 40; y < box.bottom - 40; y += 40)
+          for (const x of xs) if (document.elementFromPoint(x, y)?.classList.contains("react-flow__pane")) return { x, y };
+        throw new Error("No empty canvas to pan from.");
+      }, dx),
+    /** Clicks empty canvas, which clears the selection. */
+    async deselect() {
+      const point = await this.emptyPoint();
+      await page.mouse.click(point.x, point.y);
+      await settle();
+    },
+    /** Pans the canvas by dragging empty pane. */
     async pan(dx, dy) {
-      const canvas = await this.canvas();
-      const from = { x: dx < 0 ? canvas.x + canvas.width - 80 : canvas.x + 80, y: canvas.y + 80 };
+      const from = await this.emptyPoint(dx);
       await page.mouse.move(from.x, from.y);
       await page.mouse.down();
       await page.mouse.move(from.x + dx, from.y + dy, { steps: 10 });

@@ -25,6 +25,8 @@ Every edge between areas can be dragged to resize it.
 
 ## Sidebar views
 
+<Shot id="editor-sidebar" alt="The activity bar's three icons beside the Explorer, which lists the main graph's nodes and the story's portals." />
+
 - **Explorer** (<Keys k="Mod+Shift+E" />) lists every node, portal and comment in the story, with its variables in a pane underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
 - **Export** (<Keys k="Mod+E" />) turns the story into a web page.
 - **Story settings** holds the title, theme, custom CSS, reader options and script.
@@ -33,12 +35,16 @@ Every edge between areas can be dragged to resize it.
 
 Each node is a small window. The title strip shows its name and the kind of node it is, the body shows its text, and the footer lists its paths and actions. Paths are the lines between nodes.
 
+<Shot id="editor-canvas" alt="Four nodes on the canvas: a start node, an Auto node, a Text node and a fork, each with a title strip, text and a footer of paths and actions, joined by paths." />
+
 - **Add a node:** right-click empty canvas and choose **Add node**, or drag a path from a node's footer to empty space.
 - **Select:** click a node or path. Shift-click adds to the selection, and Shift-drag selects everything in a box.
 - **Move around:** drag the background to pan and scroll to zoom, or use the strip in the bottom-left corner. **Fit** shows the whole graph.
 - **Keyboard:** the arrow keys step between nodes, and <kbd>↵</kbd> opens the selected one in the inspector.
 
 ## Inspector
+
+<Shot id="editor-inspector" alt="The inspector showing the start node's Content tab: tabs for Content, Paths, Actions and Properties, a formatting toolbar, and the node's text." />
 
 The inspector edits the selected node, in four tabs:
 
@@ -53,6 +59,8 @@ The inspector edits the selected node, in four tabs:
 
 <Keys k="Mod+J" /> shows or hides it.
 
+<Shot id="editor-problems" alt="The bottom panel's Problems tab, listing one error under a node: Dead end: no paths out." />
+
 - **Run** (<Keys k="Alt+R" />) plays the story as a reader will see it. Press <Keys k="Mod+R" /> to start it from the top.
 - **Problems** (<Keys k="Alt+O" />) lists anything that would stop or stall the story, and anything that looks unintended.
 
@@ -60,7 +68,11 @@ The inspector edits the selected node, in four tabs:
 
 Press <Keys k="Mod+K" /> and start typing. The palette finds every command, with its shortcut, and every node by name, so you can go to a node without finding it on the canvas.
 
+<Shot id="editor-palette" alt="The command palette: a field reading Type a command or node, over a list of commands with their shortcuts." />
+
 ## Settings
 
 **Settings…** (<Keys k="Mod+," />) holds the app's own options: language, autosave, colour mode and text size, how the canvas behaves, and the defaults for new nodes and exports.
+
+<Shot id="editor-settings" alt="The Settings dialog, with sections for General, Appearance, Canvas, New nodes and Export." />
 
