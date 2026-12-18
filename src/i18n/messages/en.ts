@@ -24,6 +24,7 @@ const en = {
   "docs.group.structure": "Structure",
   "docs.group.state": "State",
   "docs.group.runAndExport": "Run & export",
+  "docs.group.advanced": "Advanced",
   "docs.group.contributing": "Contributing",
 
   "hero.tagline":

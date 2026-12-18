@@ -1,0 +1,111 @@
+---
+title: Scripts
+description: A story's script is JavaScript that runs on the story page. It can define functions for conditions and actions to call, react as the page changes, and read or set the story's variables.
+draft: true
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Edit the script
+
+1. Start a run (<Keys k="Mod+R" />).
+2. Choose **Script** in the Run tab's strip.
+
+**Edit script** in **Story settings**, under **Script**, opens the same pane.
+
+<Shot id="scripts-pane" alt="The Run tab playing Dungeon of DOOM.EXE in the Bitquest theme, with the Script pane beside it. The script defines roll, isWounded and rankHero. On the page, under the title, the script has drawn an HP bar reading 10/10 and two buttons, TAKE SWORD and PROCEED." />
+
+The script runs once on the story page, before the story starts. At that point the page's elements, such as `#title` and `#output`, exist, but no node's text is on it yet. The script talks to the story through one object, `sequill`.
+
+When you stop typing for a second, or leave the editor, the run reloads with the new script and carries on from where it was. **Restart run** and **Go to node…** run the script again too.
+
+Dungeon of DOOM.EXE, under **Examples** on the welcome screen, uses everything on this page.
+
+## Define a function
+
+`sequill.define(name, fn)` gives the story a function it can call. This one rolls dice: `roll(2, 3)` is the total of two three-sided dice.
+
+1. In the **Script** pane, type:
+
+   ```js
+   sequill.define("roll", (count, sides) => {
+     let total = 0;
+     for (let i = 0; i < count; i++) total += Math.floor(sequill.random() * sides) + 1;
+     return total;
+   });
+   ```
+
+2. Select the node where the reader gets hit, and open its **Actions** tab (<Keys k="Alt+A" />).
+3. Choose **+ Action** under **On enter**.
+4. Pick the Number variable `hp`, then **subtract**, and type `roll(2, 3)` as the value.
+
+Each time the run enters the node, `hp` drops by a fresh roll.
+
+A name holds only letters, digits and `_`, and doesn't start with a digit. Don't reuse a name the app already has (`min`, `max`, `round`, `floor`, `ceil`, `abs`, `random`): the app's own function wins.
+
+## Where functions are used
+
+| Used in | Gets | Must return |
+| --- | --- | --- |
+| A Number value, such as `roll(2, 3)` or `{{gold}} + bonus({{level}})` | The numbers written between its brackets | A number |
+| The **set by function** action | The variable's current value | A value of the variable's type: text, a number, `true` or `false`, or a list of text |
+| A condition's **ƒ Function** row | Nothing | `true` for the condition to hold |
+
+For **set by function**, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever conditions do: on paths, on actions and on conditional text.
+
+<Shot id="scripts-condition" alt="Conditional text in the Content tab: a branch labelled if ƒ isWounded showing You limp in, clutching your side, then an otherwise branch showing You stride in without a scratch." />
+
+The pickers and the Problems tab know the functions the script defines with a quoted name, as in `sequill.define("roll", …)`. Write names that way, not built while the script runs.
+
+Functions get copies of their arguments and the story keeps a copy of what they return, so changing an argument changes nothing in the story.
+
+## React to the page
+
+`sequill.on(event, fn)` runs `fn` as the page changes:
+
+- `"render"` runs after every change to the page, with one argument: `{ nodeId, anchor, tags, state }` for the current node. `state` is the page's `data-state`, such as `"text"` or `"ended"`.
+- `"entry"` runs as each node's text is added to the page, with the entry's element and `{ nodeId, anchor, tags }`. It runs before **Typewriter** starts typing, so anything you add to the element types out with the text.
+
+`anchor` and `tags` are what the node's **Properties** tab sets (see [Style hooks](/docs/advanced/style-hooks/)), so a script can pick out a scene the same way CSS does:
+
+```js
+// A line under every node tagged clue.
+sequill.on("entry", (element, node) => {
+  if (!node.tags.includes("clue")) return;
+  const note = document.createElement("p");
+  note.textContent = "You note this down.";
+  element.append(note);
+});
+```
+
+Text may still be typing out when `"render"` runs. Step back and other redraws add every entry again, so `"entry"` runs again for each.
+
+## Read and change variables
+
+- `sequill.get(name)` returns a copy of a variable's value, by the name you'd write in `{{…}}`: a story variable, or **response**, **last node**, **next node**, **visits** or **turns** as `response`, `lastNode`, `nextNode`, `visits` and `turns`. At the top of the script, before the story starts, it returns `undefined`.
+- `sequill.set(name, value)` changes a story variable, as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
+- `sequill.reply(text)` replies as the reader: on a Choice node, it picks the choice whose label is `text`.
+- `sequill.restart()` starts the story over, as the page's **Restart** button does.
+- `sequill.random()` returns a number from 0 up to 1, like `Math.random()`.
+
+Dungeon of DOOM.EXE uses `"render"` to draw an HP bar, `get` to read `hp`, `set` for a potion that heals, and `reply` for buttons that type a command.
+
+Values the script keeps in its own JavaScript variables don't go back when you choose **Step back**. Only the story's variables do.
+
+## When something goes wrong
+
+- A function the story calls must only work out its result. `set`, `reply` and `restart` throw an error inside one: return the value and use **set by function** instead.
+- A function that's missing, throws, or returns the wrong type changes nothing, and its condition doesn't hold.
+- In the Run tab, errors are counted on **Script** and listed in the pane under **Errors**, as in `roll(): sides is not defined`. In an export they go to the browser's console.
+- A syntax error stops only the script. The story still plays, without its functions.
+
+:::caution[Problems tab]
+The Problems tab checks the script under **Script**: `Line 4: syntax error: …`, and `Line 1: “max” is a built-in function, so expressions never call this one`. On nodes it reports a function the script doesn't define, as in `On enter action calls “heal”, which the script doesn't define`, and a function row with none picked: `Path condition has no function`.
+:::
+
+## Next
+
+- [Export](/docs/run-and-export/export/) carries the script into the story page, or as `js/script.js` in a ZIP.

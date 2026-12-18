@@ -1,0 +1,84 @@
+---
+title: Custom CSS
+description: Custom CSS restyles the story page on top of its theme. Use it to adjust a built-in theme, or to give single scenes, tagged text and moments of the run a look of their own.
+draft: true
+sidebar:
+  order: 1
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Start from a theme
+
+Every story has a theme, which styles the whole story page. Pick it in **Story settings** under **Look**, or from **Theme** in the Run tab's **Style** pane. Both change the same setting.
+
+Custom CSS loads after the theme. Where one of your rules and one of the theme's set the same property with selectors of equal weight, yours wins. Start from the theme closest to what you want and change only what differs.
+
+## Edit custom CSS
+
+1. Start a run (<Keys k="Mod+R" />).
+2. Choose **Style** in the Run tab's strip.
+
+**Edit custom CSS** in **Story settings**, under **Look**, opens the same pane.
+
+The run restyles as you type, without restarting. The CSS is saved with the story, and <Keys k="Mod+Z" /> undoes changes to it like any other edit.
+
+The editor helps with the names the story page uses:
+
+- **Completions.** Type `.` for the story's tags and the page's classes, `#` for the page's ids, or `[data-anchor="` for the story's anchors. Variables, tags and page states complete the same way inside their attribute selectors.
+- **Underlines.** A tag, anchor, variable or state that the story never puts on the page is underlined. Hover over it for the reason.
+- **Hooks.** Choose **Hooks** to list everything the CSS can select in this story, grouped as **Anchors**, **Tags**, **Variables**, **State** and **Page**. Click one to insert its selector where the cursor was. Choose **Hooks** again to go back to the CSS.
+
+<Shot id="custom-css-hooks" alt="The Style pane with Hooks pressed. Anchors lists a node selector and a body selector for the anchor stairs, Tags lists .dark and a body selector for the tag dark, Variables lists body[data-var-oil] and var(--var-oil), State lists the five data-state values, and Page begins with .node and .node.current, each with a short description." />
+
+[Style hooks](/docs/advanced/style-hooks/) explains each of them.
+
+## Restyle a theme
+
+This example changes two things about Inkwell: its serif type, and its choices, which it draws as outlined boxes in a column.
+
+1. Open a story that uses Inkwell and has a node with choices, and start a run.
+2. Choose **Style**.
+3. Type this into **Custom CSS**:
+
+   ```css
+   /* A plain sans-serif face for the whole page. */
+   body {
+     font-family: system-ui, sans-serif;
+   }
+
+   /* Choices side by side, as solid boxes. */
+   #buttons {
+     flex-direction: row;
+     flex-wrap: wrap;
+   }
+
+   #buttons button {
+     border: none;
+     border-radius: 6px;
+     background: #1a1a1a;
+     color: #ffffff;
+   }
+
+   #buttons button:hover {
+     background: #444444;
+   }
+   ```
+
+<Shot id="custom-css-inkwell" alt="The Run tab with the Style pane open: the Theme is Inkwell, and the custom CSS above sets the page in a sans-serif face. The run shows The Keeper in that face, with two choices side by side as black boxes with white text." />
+
+Inkwell styles every `button` on the page, including **Restart**. The rules above start with `#buttons`, so they change only the choices.
+
+## Fonts and pictures
+
+The Run tab can't load anything from the internet, so a font or picture linked by web address doesn't show there. Exports load it, as long as the reader is online. To see it in the Run tab too, use fonts the reader's system already has, as above, or put the file in the CSS as a `data:` address.
+
+## In exports
+
+Exports carry the custom CSS after the theme, as in the Run tab. An **HTML file** holds it inside the page, and a **ZIP** holds it as `css/style.css`, which you can keep editing after exporting. See [Export](/docs/run-and-export/export/).
+
+## Next
+
+- [Style hooks](/docs/advanced/style-hooks/) lists what the CSS can select: anchors, tags, variables and the run's state.
+- [Scripts](/docs/advanced/scripts/) add behaviour to the story page with JavaScript.

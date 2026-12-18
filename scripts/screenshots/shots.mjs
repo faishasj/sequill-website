@@ -6,13 +6,14 @@
  * Pages show a shot with <Shot id="…" alt="…" />. Keep ids in page order, prefixed by page.
  */
 
+import advanced from "./shots/advanced.mjs";
 import contributing from "./shots/contributing.mjs";
 import runAndExport from "./shots/run-and-export.mjs";
 import startHere from "./shots/start-here.mjs";
 import state from "./shots/state.mjs";
 import structure from "./shots/structure.mjs";
 
-export const shots = [...startHere, ...structure, ...state, ...runAndExport, ...contributing];
+export const shots = [...startHere, ...structure, ...state, ...runAndExport, ...advanced, ...contributing];
 
 const ids = new Set();
 for (const { id } of shots) {
