@@ -1,7 +1,6 @@
 ---
 title: Installation
 description: Download and install Sequill on macOS, Windows or Linux.
-draft: true
 sidebar:
   order: 1
 ---

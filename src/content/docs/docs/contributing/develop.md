@@ -1,7 +1,6 @@
 ---
 title: Develop Sequill
 description: Set up Sequill's code on your computer to fix bugs, add features or build installers. Sequill is built with Electron, TypeScript and React.
-draft: true
 sidebar:
   order: 1
 ---
