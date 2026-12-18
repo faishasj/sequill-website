@@ -7,7 +7,7 @@ import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  /** The shot's id in scripts/screenshots/shots.mjs. */
+  /** The shot's id in scripts/screenshots/shots/. */
   id: string;
   /** What the picture shows. */
   alt: string;
@@ -17,7 +17,7 @@ const { id, alt } = Astro.props;
 const files = import.meta.glob<{ default: ImageMetadata }>("/src/assets/docs/shots/*.png", { eager: true });
 const shot = (mode: "light" | "dark") => {
   const file = files[`/src/assets/docs/shots/${id}-${mode}.png`];
-  if (!file) throw new Error(`No screenshot “${id}-${mode}”: add it to scripts/screenshots/shots.mjs and run npm run screenshots.`);
+  if (!file) throw new Error(`No screenshot “${id}-${mode}”: add it to scripts/screenshots/shots/ and run npm run screenshots.`);
   return file.default;
 };
 const light = shot("light");

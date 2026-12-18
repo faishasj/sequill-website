@@ -4,11 +4,14 @@
  *   npm run screenshots                 every shot
  *   npm run screenshots -- first-story  shots whose id contains "first-story"
  *
+ * Set SEQUILL_EDITOR_BUILD to a folder to build the editor there once and reuse it.
+ *
  * Needs a sequill-desktop checkout with its dependencies installed, beside this repo or at
  * SEQUILL_DESKTOP. With PIXELARTICONS_LICENSE_KEY set when it was installed, icons are the real
  * ones; without, Pro icons draw as squares. Writes src/assets/docs/shots/<id>-<mode>.png.
  */
 
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -188,10 +191,17 @@ const filter = process.argv[2];
 const chosen = shots.filter((shot) => !filter || shot.id.includes(filter));
 if (chosen.length === 0) throw new Error(`No shot id contains “${filter}”.`);
 
-const buildDir = await mkdtemp(join(tmpdir(), "sequill-editor-"));
-console.log(`Building the editor from ${desktopDir}…`);
-const { standIns } = await buildEditor(desktopDir, buildDir);
-if (standIns > 0) console.warn(`${standIns} Pro icons are missing and draw as squares: install sequill-desktop with PIXELARTICONS_LICENSE_KEY set.`);
+// SEQUILL_EDITOR_BUILD keeps the built editor in that folder and reuses it on later runs.
+const keptBuild = process.env.SEQUILL_EDITOR_BUILD;
+const buildDir = keptBuild ? resolve(keptBuild) : await mkdtemp(join(tmpdir(), "sequill-editor-"));
+if (keptBuild && existsSync(join(buildDir, "index.html"))) {
+  console.log(`Using the editor built in ${buildDir}.`);
+} else {
+  console.log(`Building the editor from ${desktopDir}…`);
+  await mkdir(buildDir, { recursive: true });
+  const { standIns } = await buildEditor(desktopDir, buildDir);
+  if (standIns > 0) console.warn(`${standIns} Pro icons are missing and draw as squares: install sequill-desktop with PIXELARTICONS_LICENSE_KEY set.`);
+}
 
 const server = await serve(buildDir);
 const browser = await chromium.launch();
@@ -223,5 +233,5 @@ try {
 } finally {
   await browser.close();
   server.close();
-  await rm(buildDir, { recursive: true, force: true });
+  if (!keptBuild) await rm(buildDir, { recursive: true, force: true });
 }

@@ -72,7 +72,7 @@ Use the editor's terms, exactly, and never a synonym. They're the messages in se
 
 ## Screenshots
 
-Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in `scripts/screenshots/shots.mjs`: what to open, what to click or select, and what to keep. `npm run screenshots` renders every shot in light and dark into `src/assets/docs/shots/` (`npm run screenshots -- <id>` renders the ones whose id contains it). It needs a sequill-desktop checkout beside this repo, or at `SEQUILL_DESKTOP`, installed with `PIXELARTICONS_LICENSE_KEY` set.
+Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in its section's file in `scripts/screenshots/shots/` (`structure.mjs`, `state.mjs`, …): what to open, what to click or select, and what to keep. Ids start with the page's name (`portals-add`), and story files for shots go in `scripts/screenshots/stories/`, named the same way. `npm run screenshots` renders every shot in light and dark into `src/assets/docs/shots/` (`npm run screenshots -- <id>` renders the ones whose id contains it). It needs a sequill-desktop checkout beside this repo, or at `SEQUILL_DESKTOP`, installed with `PIXELARTICONS_LICENSE_KEY` set. Set `SEQUILL_EDITOR_BUILD` to a folder to build the editor there once and reuse it on later runs.
 
 A page with screenshots is `.mdx` and shows each with the `Shot` component, which picks light or dark to match the reader:
 
