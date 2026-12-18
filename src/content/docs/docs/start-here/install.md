@@ -44,7 +44,3 @@ Then open **Sequill** from your app launcher.
 ## Build from source
 
 Sequill is open source. To build it from source or help develop it, see [Develop Sequill](/docs/contributing/develop/).
-
-## Next steps
-
-Once Sequill is installed, follow [Your first story](/docs/start-here/your-first-story/) to get started.

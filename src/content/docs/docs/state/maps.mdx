@@ -10,7 +10,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ## Create a map
 
-1. In the Explorer's **Variables** pane, choose **+** (**New variable…**) and pick **Map** as the type.
+1. In the Explorer's **Variables** pane (see [Variables](/docs/state/variables/)), choose **+** (**New variable…**) and pick **Map** as the type.
 2. Name it, such as `trust`.
 3. In the menu on the second row, choose the type of value the map's entries hold: **Text values**, **Number values**, **Boolean values** or **List values**.
 4. Enter the map's initial entries in **Initial**, as `key: value` pairs separated by semicolons: `ada: 2; bram: 0`.
@@ -24,7 +24,7 @@ A map of numbers can have **Min** and **Max** limits, which apply to every entry
 
 ## Access map entries
 
-Conditions and actions work on one map entry at a time. After you pick the map, use the **Key** field to choose the entry. The key can be:
+[Conditions and actions](/docs/state/conditions-and-actions/) work on one map entry at a time. After you pick the map, use the **Key** field to choose the entry. The key can be:
 
 - **Written out:** type `ada`.
 - **Read from a variable:** pick a Text, Number or Node variable from the field's list. If `npc` holds `bram`, the action changes `bram`'s entry.
@@ -59,7 +59,3 @@ To show map values in a node's text, type the map's name, then the key:
 ## Track node visits
 
 The built-in **visits** variable counts the visits to each node, with the node as its key. In a condition, pick **visits**, then the node, to test how many times the story has reached it: `visits[Cave] ≥ 2`.
-
-## Next steps
-
-[Conditions and actions](/docs/state/conditions-and-actions/) covers the operators each type of entry can use.

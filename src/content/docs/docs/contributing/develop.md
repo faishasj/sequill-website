@@ -82,7 +82,3 @@ The app's code is organised under `src/`:
 | `ui/` | Shared components and the pixel icons. |
 | `themes/`, `examples/` | The built-in themes and their example stories. |
 | `i18n/` | The editor's messages, in every language it ships in. |
-
-## Next steps
-
-- [Translate Sequill](/docs/contributing/translate/)

@@ -54,7 +54,7 @@ Function names can contain letters, digits and `_`, but can't begin with a digit
 | The **set by function** action | The variable's current value | A value of the variable's type: text, a number, `true` or `false`, or a list of text |
 | A condition's **ƒ Function** row | Nothing | `true` for the condition to be met |
 
-For **set by function**, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever conditions do: on paths, on actions and on conditional text.
+For **set by function**, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever [conditions](/docs/state/conditions-and-actions/) do: on paths, on actions and on conditional text.
 
 <Shot id="scripts-condition" alt="Conditional text in the Content tab: a branch labelled if ƒ isWounded showing You limp in, clutching your side, then an otherwise branch showing You stride in without a scratch." />
 
@@ -86,7 +86,7 @@ sequill.on("entry", (element, node) => {
 ## Read and update variables
 
 - `sequill.get(name)` returns a copy of a variable's value, by the name you'd write in `{{…}}`: a story variable, or **response**, **last node**, **next node**, **visits** or **turns** as `response`, `lastNode`, `nextNode`, `visits` and `turns`. At the top of the script, before the story starts, it returns `undefined`.
-- `sequill.set(name, value)` changes a story variable, as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
+- `sequill.set(name, value)` changes a story [variable](/docs/state/variables/), as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
 - `sequill.reply(text)` replies as the reader: on a Choice node, it picks the choice whose label is `text`.
 - `sequill.restart()` starts the story over, as the page's **Restart** button does.
 - `sequill.random()` returns a number from 0 up to 1, like `Math.random()`.

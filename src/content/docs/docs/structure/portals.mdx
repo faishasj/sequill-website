@@ -37,7 +37,7 @@ On the graph where it's placed, a portal reads `calls` followed by the portal's 
 
 <Shot id="portals-placed" alt="The main graph: the start node's Visit the smith choice leads to The Smithy, which calls The Smithy and has one on return path to the ending." />
 
-Paths on return can have conditions, like a fork's. You can use variables changed inside the portal to decide which path the story follows on return. See [Conditions and actions](/docs/state/conditions-and-actions/).
+Paths on return can have conditions, like a [fork's](/docs/structure/forks/). You can use [variables](/docs/state/variables/) changed inside the portal to decide which path the story follows on return. See [Conditions and actions](/docs/state/conditions-and-actions/).
 
 Portals can be placed inside other portals. Each exit goes back to the place that called the portal it's in.
 
@@ -67,7 +67,3 @@ Deleting a portal also deletes its nodes. Places where it was used stay on the g
 :::caution[Problems tab]
 A portal without an entry is an error: `No portal entry: the run ends when it enters this portal`.
 :::
-
-## Next steps
-
-- [Variables](/docs/state/variables/) let a portal remember what happened inside it.
