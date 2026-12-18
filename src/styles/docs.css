@@ -108,7 +108,15 @@ site-search dialog {
 
 .sidebar-content {
   padding-top: 28px;
-  padding-bottom: 160px;
+}
+
+/* Room under the last link. A spacer rather than padding: Safari leaves a scroll box's end
+   padding out of what it scrolls when the content overflows it, as the sidebar's does. */
+.sidebar-content::after {
+  content: "";
+  flex-shrink: 0;
+  height: 160px;
+  padding-bottom: 0;
 }
 
 .sidebar-content ul.top-level > li + li {
