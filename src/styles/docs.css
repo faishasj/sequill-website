@@ -469,3 +469,70 @@ mobile-starlight-toc .dropdown {
 .sl-markdown-content .sl-anchor-link {
   margin-inline-start: 0.5em;
 }
+
+/* Docs home: Getting started rows, split by rules. */
+.link-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sq-border);
+}
+
+.link-row:last-child {
+  border-bottom: none;
+}
+
+.link-row svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: var(--sq-text-muted);
+}
+
+.link-row a {
+  color: var(--sq-link);
+  font-size: 17px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.link-row a:hover {
+  color: var(--sq-link-hover);
+}
+
+.link-row p {
+  margin: 2px 0 0;
+  color: var(--sq-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Docs home: Explore Sequill cards. */
+.sl-markdown-content .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.sl-markdown-content .card-grid > .card {
+  margin: 0;
+  padding: 16px 18px;
+  border: 2px solid var(--sq-border);
+  background: var(--sq-panel);
+}
+
+.sl-markdown-content .card > * {
+  margin: 0;
+}
+
+.sl-markdown-content .card > .card-title {
+  margin-bottom: 6px;
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+  font-weight: 600;
+}
