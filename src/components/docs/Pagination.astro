@@ -1,5 +1,5 @@
 ---
-/** Previous and next pages as two boxes; next takes the canvas's double border, as a selected node does. */
+/** Previous and next pages as two boxes; next has a stronger border, in the text colour. */
 const { dir, pagination } = Astro.locals.starlightRoute;
 const { prev, next } = pagination;
 ---
@@ -45,8 +45,7 @@ const { prev, next } = pagination;
   [rel="next"] {
     grid-column: -2;
     align-items: flex-end;
-    padding: 12px 14px;
-    border: 4px double var(--sq-text);
+    border-color: var(--sq-text);
   }
 
   a:hover .title {
