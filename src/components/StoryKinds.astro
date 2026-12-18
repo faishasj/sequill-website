@@ -29,7 +29,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       <span class="command">&gt; <span data-part="command1">{t("engine.adventure.command1")}</span></span>
       <span class="is-dim" data-part="reply">{t("engine.adventure.reply")}</span>
       <span class="command" data-part="prompt2">&gt; <span data-part="command2">{t("engine.adventure.command2")}</span></span>
-      <span class="command" data-part="prompt3">&gt; <span class="cursor"></span></span>
+      <span data-part="reply2">{t("engine.adventure.reply2")}</span>
       <span class="scanlines"></span>
     </div>
   </div>
@@ -48,16 +48,60 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="window novel-window">
     <div class="title">{t("engine.novel.title")}</div>
     <div class="spotlight">
-      <span class="moon"></span>
-      <span class="moon-shadow"></span>
-      <span class="ground"></span>
-      <span class="house"></span>
-      <span class="tower"></span>
+      <svg
+        class="scene"
+        viewBox="0 0 120 70"
+        preserveAspectRatio="xMidYMid slice"
+        shape-rendering="crispEdges"
+        aria-hidden="true"
+      >
+        <defs>
+          <clipPath id="story-kinds-earth"><circle cx="60" cy="120" r="100"></circle></clipPath>
+        </defs>
+        <rect width="120" height="70" fill="#0b0d1c"></rect>
+        <g fill="#cfd6ff">
+          <rect x="8" y="6" width="1" height="1"></rect>
+          <rect x="41" y="4" width="1" height="1"></rect>
+          <rect x="76" y="8" width="1" height="1"></rect>
+          <rect x="108" y="5" width="1" height="1"></rect>
+          <rect x="93" y="17" width="1" height="1"></rect>
+          <rect x="24" y="15" width="1" height="1"></rect>
+        </g>
+        <g fill="#5b6584">
+          <rect x="15" y="24" width="1" height="1"></rect>
+          <rect x="33" y="10" width="1" height="1"></rect>
+          <rect x="57" y="13" width="1" height="1"></rect>
+          <rect x="66" y="22" width="1" height="1"></rect>
+          <rect x="86" y="3" width="1" height="1"></rect>
+          <rect x="102" y="26" width="1" height="1"></rect>
+          <rect x="115" y="14" width="1" height="1"></rect>
+          <rect x="4" y="17" width="1" height="1"></rect>
+        </g>
+        <circle cx="60" cy="120" r="101.5" fill="#8fd0ff"></circle>
+        <circle cx="60" cy="120" r="100" fill="#1d4f8c"></circle>
+        <g clip-path="url(#story-kinds-earth)">
+          <g fill="#2f6b4f">
+            <rect x="16" y="26" width="16" height="4"></rect>
+            <rect x="20" y="30" width="12" height="6"></rect>
+            <rect x="76" y="23" width="20" height="5"></rect>
+            <rect x="84" y="28" width="10" height="6"></rect>
+          </g>
+          <g fill="#e6eaf5">
+            <rect x="6" y="22" width="26" height="2"></rect>
+            <rect x="38" y="21" width="30" height="3"></rect>
+            <rect x="50" y="26" width="16" height="2"></rect>
+            <rect x="80" y="19" width="24" height="2"></rect>
+            <rect x="96" y="25" width="20" height="3"></rect>
+            <rect x="26" y="34" width="26" height="2"></rect>
+            <rect x="66" y="33" width="28" height="3"></rect>
+          </g>
+        </g>
+      </svg>
       <span class="band"></span>
       <span class="line" data-part="line">{t("engine.novel.line")}</span>
       <span class="menu"
-        ><span>{t("engine.novel.storyTitle")}</span><span>·</span><span class="restart"
-          >{t("engine.novel.restart")}</span
+        ><span>{t("engine.novel.storyTitle")}</span><span>·</span><span class="continue"
+          >{t("engine.novel.continue")}</span
         ></span
       >
     </div>
@@ -80,7 +124,8 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       clear(part("reply"));
       part("reply").classList.remove("is-dim");
       clear(part("command2"));
-      hide(part("prompt2"), part("prompt3"));
+      clear(part("reply2"));
+      hide(part("prompt2"));
       // Messages stack as they arrive, so keep the room they'll fill.
       const chat = part("chat");
       chat.style.minHeight = "";
@@ -105,7 +150,8 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       part("reply").classList.add("is-dim");
       show(part("prompt2"));
       await type(part("command2"), clock, 55);
-      show(part("prompt3"));
+      await clock.wait(300);
+      await type(part("reply2"), clock, 18);
     };
 
     const chat = async (clock: Clock) => {
@@ -210,13 +256,14 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     padding: 14px 18px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 12px;
     background: radial-gradient(ellipse at 50% 40%, #0d0801 0%, #080500 65%, #000000 100%);
     color: #ffb000;
     font-family: "VT323", var(--sq-font-mono);
-    font-size: 20px;
+    font-size: 18px;
     line-height: 1.2;
     text-shadow: 0 0 1px rgba(255, 176, 0, 0.3);
+    white-space: pre-line;
   }
 
   .command {
@@ -227,17 +274,12 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     color: #b97f00;
   }
 
-  .phosphor :global(.caret),
-  .cursor {
+  .phosphor :global(.caret) {
     display: inline-block;
     width: 0.5em;
     height: 0.9em;
     vertical-align: -0.05em;
     background: #ffb000;
-  }
-
-  .cursor {
-    animation: caret-blink 1s steps(1) infinite;
   }
 
   .scanlines {
@@ -359,44 +401,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     position: absolute;
   }
 
-  .moon {
-    right: 36px;
-    top: 18px;
-    width: 28px;
-    height: 28px;
-    background: #fff4bf;
-  }
-
-  .moon-shadow {
-    right: 30px;
-    top: 14px;
-    width: 18px;
-    height: 18px;
-    background: #1f2f8f;
-  }
-
-  .ground {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 70px;
-    background: #111a55;
-  }
-
-  .house {
-    left: 40px;
-    bottom: 70px;
-    width: 44px;
-    height: 38px;
-    background: #111a55;
-  }
-
-  .tower {
-    left: 100px;
-    bottom: 70px;
-    width: 24px;
-    height: 58px;
-    background: #111a55;
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
   .band {
@@ -439,14 +448,8 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     letter-spacing: 0.06em;
   }
 
-  .restart {
+  .continue {
     color: #a9b4cf;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cursor {
-      animation: none;
-    }
   }
 
   @media (max-width: 999px) {
