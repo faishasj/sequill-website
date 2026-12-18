@@ -440,3 +440,12 @@ mobile-starlight-toc .dropdown {
 .expressive-code .copy button div {
   border-radius: 0;
 }
+
+/* A heading's link icon sits a space after it, not against its last letter. */
+.sl-markdown-content .sl-heading-wrapper {
+  --sl-anchor-icon-space: 0;
+}
+
+.sl-markdown-content .sl-anchor-link {
+  margin-inline-start: 0.5em;
+}
