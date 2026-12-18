@@ -1,6 +1,6 @@
 ---
 title: Custom CSS
-description: Custom CSS restyles the story page on top of its theme. Use it to adjust a built-in theme, or to give single scenes, tagged text and moments of the run a look of their own.
+description: Custom CSS restyles the story page on top of its theme. Use it to adjust a built-in theme, or to give characters, scenes and moments of the run a look of their own.
 draft: true
 sidebar:
   order: 1
@@ -34,41 +34,81 @@ The editor helps with the names the story page uses:
 
 [Style hooks](/docs/advanced/style-hooks/) explains each of them.
 
-## Restyle a theme
+## Worked example: a group chat
 
-This example changes two things about Inkwell: its serif type, and its choices, which it draws as outlined boxes in a column.
+**Chatter** draws the story as a chat, with every message from one side. This example turns it into a group chat: each message shows who sent it, with their name above it and a round profile picture beside it, picked by the node's tag.
 
-1. Open a story that uses Inkwell and has a node with choices, and start a run.
-2. Choose **Style**.
-3. Type this into **Custom CSS**:
+1. Start a story in **Chatter**, and write each message as its own node.
+2. Tag each node with who sends it: open its **Properties** tab (<Keys k="Alt+E" />) and add `mia` or `theo` under **Tags**.
+3. Start a run, choose **Style**, and type this into **Custom CSS**:
 
    ```css
-   /* A plain sans-serif face for the whole page. */
-   body {
-     font-family: system-ui, sans-serif;
+   /* Who each tag is: a name, an initial and a colour. */
+   .node.mia { --name: "Mia"; --initial: "M"; --tint: #b8326f; }
+   .node.theo { --name: "Theo"; --initial: "T"; --tint: #1f7a68; }
+
+   /* Room beside each message for the profile picture, and above it for the name. */
+   .node:is(.mia, .theo) {
+     position: relative;
+     margin: 20px 0 0 44px;
    }
 
-   /* Choices side by side, as solid boxes. */
-   #buttons {
-     flex-direction: row;
-     flex-wrap: wrap;
+   /* The name, above the bubble. */
+   .node:is(.mia, .theo)::before {
+     content: var(--name);
+     position: absolute;
+     bottom: 100%;
+     left: 14px;
+     margin-bottom: 2px;
+     font-size: 13px;
+     font-weight: 600;
+     color: var(--tint);
    }
 
-   #buttons button {
-     border: none;
-     border-radius: 6px;
-     background: #1a1a1a;
+   /* The profile picture: a circle beside the bubble's last line. */
+   .node:is(.mia, .theo)::after {
+     content: var(--initial);
+     position: absolute;
+     left: -44px;
+     bottom: 0;
+     width: 34px;
+     height: 34px;
+     border-radius: 50%;
+     display: grid;
+     place-items: center;
+     background: var(--tint);
      color: #ffffff;
+     font-size: 14px;
+     font-weight: 700;
    }
 
-   #buttons button:hover {
-     background: #444444;
+   /* Messages in a row from one person: the name over the first, the picture by the last. */
+   .mia + .mia,
+   .theo + .theo {
+     margin-top: 0;
+   }
+
+   .mia + .mia::before,
+   .theo + .theo::before {
+     content: none;
+   }
+
+   .mia:has(+ .mia)::after,
+   .theo:has(+ .theo)::after {
+     visibility: hidden;
    }
    ```
 
-<Shot id="custom-css-inkwell" alt="The Run tab with the Style pane open: the Theme is Inkwell, and the custom CSS above sets the page in a sans-serif face. The run shows The Keeper in that face, with two choices side by side as black boxes with white text." />
+<Shot id="custom-css-group-chat" alt="The Run tab playing The lake in Chatter, with the Style pane showing the CSS above. Mia's name sits over her first message and a pink M circle beside her last; Theo's messages have his name and a green T circle. The reader's reply, I'll pick you up, stays on the right without a name." />
 
-Inkwell styles every `button` on the page, including **Restart**. The rules above start with `#buttons`, so they change only the choices.
+How it works:
+
+- A node's tags are classes on its message, so `.node.mia` is every message Mia sends.
+- The first two rules give each person a name, an initial and a colour as custom properties. The rest read them with `var()`, so another person needs only a line of their own and their tag in each list.
+- `::before` draws the name and `::after` draws the circle, so the CSS adds them without touching the story's text.
+- `.mia + .mia` is a message from Mia straight after another one from her. `:has(+ .mia)` is one with another from her straight after it.
+
+To show a picture instead of an initial, set the circle's `background-image` to the picture and its `content` to `""`. See below for how to include the picture.
 
 ## Fonts and pictures
 

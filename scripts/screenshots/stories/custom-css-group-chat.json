@@ -1,0 +1,266 @@
+{
+  "title": "The lake",
+  "theme": "bubble",
+  "customCss": "/* Who each tag is: a name, an initial and a colour. */\n.node.mia { --name: \"Mia\"; --initial: \"M\"; --tint: #b8326f; }\n.node.theo { --name: \"Theo\"; --initial: \"T\"; --tint: #1f7a68; }\n\n/* Room beside each message for the profile picture, and above it for the name. */\n.node:is(.mia, .theo) {\n  position: relative;\n  margin: 20px 0 0 44px;\n}\n\n/* The name, above the bubble. */\n.node:is(.mia, .theo)::before {\n  content: var(--name);\n  position: absolute;\n  bottom: 100%;\n  left: 14px;\n  margin-bottom: 2px;\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--tint);\n}\n\n/* The profile picture: a circle beside the bubble's last line. */\n.node:is(.mia, .theo)::after {\n  content: var(--initial);\n  position: absolute;\n  left: -44px;\n  bottom: 0;\n  width: 34px;\n  height: 34px;\n  border-radius: 50%;\n  display: grid;\n  place-items: center;\n  background: var(--tint);\n  color: #ffffff;\n  font-size: 14px;\n  font-weight: 700;\n}\n\n/* Messages in a row from one person: the name over the first, the picture by the last. */\n.mia + .mia,\n.theo + .theo {\n  margin-top: 0;\n}\n\n.mia + .mia::before,\n.theo + .theo::before {\n  content: none;\n}\n\n.mia:has(+ .mia)::after,\n.theo:has(+ .theo)::after {\n  visibility: hidden;\n}\n",
+  "startNodeId": "m1",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "m1",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "tags": [
+          "mia"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Is everyone still coming to the lake tomorrow?"
+                }
+              ]
+            }
+          ]
+        },
+        "isStartNode": true
+      }
+    },
+    {
+      "id": "m2",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 160
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "tags": [
+          "mia"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Bring something to eat. I'm not feeding you all again."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t1",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 320
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "tags": [
+          "theo"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "I'm in. I'll bring the good bread."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 480
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "tags": [
+          "theo"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Can someone pick me up? My bike has a flat."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "pick",
+              "label": "I'll pick you up"
+            },
+            {
+              "id": "walk",
+              "label": "Walk, Theo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "m3",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": 420
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "tags": [
+          "mia"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Theo, you owe them a coffee."
+                }
+              ]
+            }
+          ]
+        },
+        "isEndNode": true
+      }
+    },
+    {
+      "id": "t3",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": 600
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "tags": [
+          "theo"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Rude."
+                }
+              ]
+            }
+          ]
+        },
+        "isEndNode": true
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "p1",
+      "source": "m1",
+      "target": "m2",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "p2",
+      "source": "m2",
+      "target": "t1",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "p3",
+      "source": "t1",
+      "target": "t2",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "p4",
+      "source": "t2",
+      "target": "m3",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-p4",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "pick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "source": "t2",
+      "target": "t3",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-p5",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "walk"
+          }
+        ]
+      }
+    }
+  ]
+}

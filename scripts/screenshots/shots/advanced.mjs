@@ -32,10 +32,14 @@ async function sidePane(editor) {
 export default [
   // Advanced › Custom CSS
   {
-    id: "custom-css-inkwell",
+    id: "custom-css-group-chat",
     async take(editor) {
-      await editor.open(story("custom-css-keeper"), "The Keeper");
-      await runWithPane(editor, "Style", 500, 560);
+      await editor.open(story("custom-css-group-chat"), "The lake");
+      await runWithPane(editor, "Style", 600, 520);
+      // Reply as the reader, so the run shows their bubble and the answer after it.
+      await editor.page.frameLocator("iframe").getByRole("button", { name: "I'll pick you up" }).click();
+      await editor.page.mouse.move(0, 450);
+      await editor.page.waitForTimeout(800);
       return editor.panel();
     },
   },
