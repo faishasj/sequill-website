@@ -1,35 +1,73 @@
 ---
 title: Portals
-description: A portal is a named piece of story you can place anywhere — a shop, a fight, a phone call. The run steps into it, plays it through, and comes back to where it left.
+description: A portal is a named piece of story, such as a shop or a fight, that you can place on any graph. The story steps into it, plays it through, and comes back to where it left.
 draft: true
 sidebar:
   order: 4
 ---
 
 import Keys from "../../../../components/docs/Keys.astro";
-
-{/* A sample page for the docs theme, from the mockup. Real copy comes once the page list is agreed. */}
+import Clip from "../../../../components/docs/Clip.astro";
+import Shot from "../../../../components/docs/Shot.astro";
 
 ## Place a portal
 
-Right-click the canvas and choose **Add portal…**. Type to find an existing portal and place it, or pick **New portal “name”** to create one, place it and step inside. You can also turn a group of nodes into a portal with **Move to new portal**, as long as paths come into at most one of them and leave from at most one.
+1. Right-click empty canvas and choose **Add portal…**.
+2. Type a name for a new portal, such as `The Tavern`, and choose **New portal “The Tavern”**. To place a portal you already have, pick it from the list instead.
 
-:::tip
-Open the Explorer with <Keys k="Mod+Shift+E" /> to see every portal, rename it, or go inside.
-:::
+   <Shot id="portals-add" alt="The Add portal dialog: the name The Tavern typed in, over one row reading New portal “The Tavern”." />
 
-## Entry and exits
+Sequill places the new portal on the graph and takes you inside it, where it's empty until you add nodes. A portal you already have is placed without going inside.
 
-Every portal has exactly one **entry**, where the run arrives. It can have any number of **exits**. An exit shows its text, then the run returns along the paths of the portal it came through, labelled _on return_. An exit without text returns at once.
+## Build the inside
+
+Inside a portal, the strip at the top of the canvas names it. Choose **Main graph** in the strip to go back. To go inside again, double-click the portal on the canvas.
+
+<Shot id="portals-inside" alt="Inside The Smithy, under a strip reading Main graph / The Smithy: an entry node with two choices, one leading to an exit with text, the other to an exit without text." />
+
+Every portal needs one **entry**, where the story arrives. Right-click a node inside the portal and choose **Mark as portal entry**. Marking another node moves the entry there.
+
+An **exit** is where the story leaves. Right-click a node and choose **Mark as portal exit**. A portal can have as many exits as it needs. An exit has no paths of its own: it shows its text, then the story goes back to where the portal was placed. To leave without showing anything, right-click the exit and choose **Remove content**. It's labelled **Exit**.
+
+The **Properties** tab (<Keys k="Alt+E" />) has the same roles as checkboxes: **Portal entry** and **Portal exit**.
+
+## Paths on return
+
+On the graph where it's placed, a portal reads `calls` and its name. Its paths read **on return**: the story follows them when it comes back out through an exit.
+
+<Shot id="portals-placed" alt="The main graph: the start node's Visit the smith choice leads to The Smithy, which calls The Smithy and has one on return path to the ending." />
+
+Paths on return can have conditions, like a fork's. A condition on a variable set inside the portal can send the story a different way depending on what happened there. See [Conditions and actions](/docs/state/conditions-and-actions/).
+
+Portals can be placed inside other portals. Each exit goes back to the place that called the portal it's in.
+
+## Move nodes into a portal
+
+To turn part of a graph into a portal, select its nodes, right-click one and choose **Move to new portal…**. Name the portal and choose **Move**.
+
+<Clip id="portals-move" alt="Two selected nodes are right-clicked and Move to new portal… is chosen. In the dialog, the name The Smithy is typed and Move pressed. The two nodes are replaced by The Smithy, with the path from the start node leading into it and one on return path to the ending." />
+
+The portal takes the nodes' place, and the story plays the same way. The node that paths led into becomes the entry, and an exit without text is added for the paths that left the selection.
+
+This works only when paths from outside lead into one of the selected nodes at most, and paths out of the selection lead to one node at most. The start node, and another portal's entry or exits, can't move. When the selection can't move, Sequill says why.
+
+## Portals in the Explorer
+
+The Explorer (<Keys k="Mod+Shift+E" />) lists every portal under **Portals**, each with its nodes.
+
+<Shot id="portals-explorer" alt="The Explorer: the main graph's three nodes, including The Smithy tagged PORTAL, then Portals listing The Smithy with its entry and two exits." />
+
+- Click a portal to go inside it.
+- Point at a portal to rename or delete it, or right-click it for **Rename portal…** and **Delete portal…**.
+- Choose **+** beside **Portals** (**New portal…**) to create a portal and go inside it without placing it.
+- Drag portals to change their order.
+
+Deleting a portal deletes its nodes too. Wherever it was placed stays on the graph, but no longer works.
 
 :::caution[Problems tab]
-A portal without an entry is an error: the run ends when it enters. Deleting a portal leaves its placements in place, and Problems lists each one.
+A portal without an entry is an error: `No portal entry: the run ends when it enters this portal`. A portal placed nowhere gets a warning: `Never used: not placed on any graph`.
 :::
 
-## Nesting
+## Next
 
-Portals can be placed inside other portals, as deep as you like. Each return goes back one level, to the portal that called it.
-
-```js
-sequill.define("price", (item) => item.cost * 2);
-```
+- [Variables](/docs/state/variables/) let a portal remember what happened inside it.

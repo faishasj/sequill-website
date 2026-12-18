@@ -1,0 +1,195 @@
+{
+  "title": "The Gate",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [
+    {
+      "id": "v-gold",
+      "name": "gold",
+      "type": "NUMBER",
+      "initialValue": 3
+    }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You reach the city gate at dusk. The guard holds out a hand."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 190
+      },
+      "width": 260,
+      "data": {
+        "pathType": "CONDITION",
+        "isForkNode": true
+      }
+    },
+    {
+      "id": "bribe",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 60
+      },
+      "width": 260,
+      "height": 90,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "He pockets the gold and waves you through, smiling."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "toll",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 210
+      },
+      "width": 260,
+      "height": 90,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "He takes the toll and lets you pass."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "turned",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 360
+      },
+      "width": 260,
+      "height": 90,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "“No coin, no city.” The gate stays shut."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-gate",
+      "source": "start",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "to-bribe",
+      "source": "gate",
+      "target": "bribe",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c6",
+            "connective": "AND",
+            "variable": "v-gold",
+            "comparator": "GEQ_TO",
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-toll",
+      "source": "gate",
+      "target": "toll",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c7",
+            "connective": "AND",
+            "variable": "v-gold",
+            "comparator": "GEQ_TO",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-turned",
+      "source": "gate",
+      "target": "turned",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    }
+  ]
+}

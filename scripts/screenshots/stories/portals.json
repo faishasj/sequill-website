@@ -1,0 +1,260 @@
+{
+  "title": "The Market",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [
+    {
+      "id": "smithy",
+      "name": "The Smithy"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The market is loud with hawkers. Smoke rises from the smithy."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "smith",
+              "label": "Visit the smith"
+            },
+            {
+              "id": "go",
+              "label": "Move on"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "visit",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 190
+      },
+      "width": 260,
+      "data": {
+        "pathType": "CONDITION",
+        "isPortalRef": true,
+        "portalId": "smithy"
+      }
+    },
+    {
+      "id": "gate",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 330
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You leave the market by the east gate."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anvil",
+      "type": "GraphNode",
+      "position": {
+        "x": 600,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "portalMembership": "smithy",
+        "isPortalEntry": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The smith looks up from the anvil. “Buying?”"
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "buy",
+              "label": "Buy a sword"
+            },
+            {
+              "id": "leave",
+              "label": "Not today"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bought",
+      "type": "GraphNode",
+      "position": {
+        "x": 980,
+        "y": -60
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "portalMembership": "smithy",
+        "isPortalExit": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You leave with a sword at your belt."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "left",
+      "type": "GraphNode",
+      "position": {
+        "x": 980,
+        "y": 140
+      },
+      "width": 260,
+      "data": {
+        "pathType": "CONDITION",
+        "isForkNode": true,
+        "isPortalExit": true,
+        "portalMembership": "smithy"
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-visit",
+      "source": "start",
+      "target": "visit",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c10",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "smith"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-gate",
+      "source": "start",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c11",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "go"
+          }
+        ]
+      }
+    },
+    {
+      "id": "from-visit",
+      "source": "visit",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "to-bought",
+      "source": "anvil",
+      "target": "bought",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c8",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-left",
+      "source": "anvil",
+      "target": "left",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c9",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "leave"
+          }
+        ]
+      }
+    }
+  ]
+}

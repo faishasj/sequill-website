@@ -1,0 +1,69 @@
+---
+title: Maps
+description: A Map variable holds one value for each of many names, such as how much each character trusts the reader. Each named value is an entry, and you read or change one entry at a time.
+draft: true
+sidebar:
+  order: 2
+---
+
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Create a map
+
+1. In the Explorer's **Variables** pane, choose **+** (**New variable…**) and pick **Map** as the type.
+2. Name it, such as `trust`.
+3. In the menu on the second row, pick what every entry holds: **Text values**, **Number values**, **Boolean values** or **List values**.
+4. Fill in **Initial** with the entries the map starts with, as `key: value` separated by semicolons: `ada: 2; bram: 0`.
+5. Choose **Create**.
+
+<Shot id="maps-new" alt="The Variables pane creating a Map named trust, with a Number icon on the second row and Initial reading ada: 2; bram: 0." />
+
+Each entry's name is its **key**. The key is everything before the first colon, so it can hold spaces and commas. List values separate their items with commas: `ada: rope, bread; bram: lamp`.
+
+A map of numbers can have a **Min** and **Max**, which every entry keeps to.
+
+## Pick an entry
+
+A condition or action on a map works on one entry. After you pick the map, a **Key** field says which. The key can be:
+
+- **Written out:** type `ada`.
+- **Read from a variable:** pick a Text, Number or Node variable from the field's list. If `npc` holds `bram`, the action changes `bram`'s entry.
+- **Built from variables:** type names in double braces among other text, such as `{{x}},{{y}}` for a grid square.
+
+<Shot id="maps-actions" alt="The Actions tab's On enter section with two actions: trust, key ada, add 1, then trust, key npc picked as a variable, subtract 1." />
+
+On the canvas, an entry reads `trust.ada` for a written key, `trust[npc]` for a key from a variable, and `tiles["{{x}},{{y}}"]` for a built one.
+
+An entry takes the same operators as a variable of its type, plus three of its own:
+
+| Operator | Where | Does |
+| --- | --- | --- |
+| **exists** | Conditions | Holds when the entry has been set |
+| **missing** | Conditions | Holds when it hasn't |
+| **unset** | Actions | Removes the entry |
+
+An entry that was never set reads as an empty value: blank text, `0`, `false` or an empty list. There are no conditions or actions on a whole map.
+
+:::caution[Problems tab]
+A condition or action on a map needs a **Key**. The Problems tab reports one without: `Path condition has no key`.
+:::
+
+## Show an entry in the text
+
+Type the map's name, then the key:
+
+| Type | Shows |
+| --- | --- |
+| `{{trust.ada}}` | The entry `ada` |
+| `{{trust[npc]}}` | The entry named by the variable `npc` |
+| `{{trust}}` | Every entry, as `ada: 3, bram: 0` |
+
+<Shot id="maps-in-text" alt="The Content tab with the text You share your bread with Ada. Her trust in you is trust.ada, and npc's is trust[npc]. Each reference is boxed." />
+
+## Count visits
+
+The built-in **visits** works like a map of numbers with a key for every node. In a condition, pick **visits**, then the node, to test how many times the run has arrived there: `visits[Cave] ≥ 2`.
+
+## Next
+
+[Conditions and actions](/docs/state/conditions-and-actions/) covers the operators each type of entry can use.

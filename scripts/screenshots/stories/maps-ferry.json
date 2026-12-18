@@ -1,0 +1,39 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "harbour",
+  "errorMessages": ["Sorry, I didn't get that."],
+  "replaceNode": false,
+  "variables": [
+    { "id": "v-npc", "name": "npc", "type": "TEXT", "initialValue": "bram" },
+    { "id": "v-trust", "name": "trust", "type": "MAP", "valueType": "NUMBER", "initialValue": { "ada": 2, "bram": 0 }, "min": 0, "max": 10 }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "harbour",
+      "type": "GraphNode",
+      "position": { "x": 0, "y": 0 },
+      "width": 260,
+      "height": 120,
+      "data": {
+        "isStartNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [{ "text": "You share your bread with Ada. Her trust in you is {{trust.ada}}, and {{npc}}'s is {{trust[npc]}}." }]
+            }
+          ]
+        },
+        "onEnter": [
+          { "id": "a-ada", "actions": [{ "variable": "v-trust", "key": "ada", "action": "ADD", "value": "1" }] },
+          { "id": "a-npc", "actions": [{ "variable": "v-trust", "key": "{{v-npc}}", "action": "SUBTRACT", "value": "1" }] }
+        ]
+      }
+    }
+  ],
+  "paths": []
+}

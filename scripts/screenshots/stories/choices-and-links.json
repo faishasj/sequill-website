@@ -1,0 +1,204 @@
+{
+  "title": "The Clearing",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 320,
+      "height": 130,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Fresh footprints cross the clearing and vanish into the trees. You could "
+                },
+                {
+                  "type": "link",
+                  "id": "follow",
+                  "children": [
+                    {
+                      "text": "follow them"
+                    }
+                  ]
+                },
+                {
+                  "text": ", or "
+                },
+                {
+                  "type": "link",
+                  "id": "wait",
+                  "children": [
+                    {
+                      "text": "wait for nightfall"
+                    }
+                  ]
+                },
+                {
+                  "text": ". Or call out."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "ignoreCapitalisation": true,
+          "ignorePunctuation": true
+        }
+      }
+    },
+    {
+      "id": "woods",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": -80
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The prints lead to a cabin with a light in the window."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "night",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": 70
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The stars come out. Nobody comes back for you."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "call",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": 220
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Your voice echoes. Something in the trees goes quiet."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-woods",
+      "source": "start",
+      "target": "woods",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c3",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "follow",
+            "choice": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-night",
+      "source": "start",
+      "target": "night",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c4",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "wait",
+            "choice": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-call",
+      "source": "start",
+      "target": "call",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c5",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "CONTAINS",
+            "value": "hello"
+          }
+        ]
+      }
+    }
+  ]
+}

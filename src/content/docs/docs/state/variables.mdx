@@ -1,0 +1,77 @@
+---
+title: Variables
+description: A variable remembers something for the rest of the run, such as how many coins the reader has or whether they picked up the lantern. Paths, actions and text can all read it.
+draft: true
+sidebar:
+  order: 1
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Create a variable
+
+Variables live in the **Explorer** (<Keys k="Mod+Shift+E" />), in the **Variables** pane under the list of nodes.
+
+1. Choose **+** (**New variable…**) beside **Variables**.
+2. Pick a type from the menu on the left, and type a name.
+3. Fill in **Initial**, the value the variable holds when a run starts.
+4. Press <kbd>↵</kbd> or choose **Create**. <kbd>esc</kbd> cancels.
+
+<Shot id="variables-new" alt="The Variables pane with a new Number variable being created: the name coins, Initial 3, Min 0 and Max 10, over Cancel and Create buttons. Three variables are listed below it." />
+
+A name can't contain spaces, or any of `.` `[` `]` `{` `}`. It must be different from every other variable and from the built-in ones.
+
+Click a variable to edit it. Drag it to change the order of the list. Deleting a variable that a node still uses asks first, since those uses stop working.
+
+## Types
+
+| Type | Holds | Initial value |
+| --- | --- | --- |
+| **Text** | Words, such as a name | Anything you type, or nothing |
+| **Number** | A number, such as coins or health | A number |
+| **Boolean** | `true` or `false`, such as whether a door is open | **true** or **false** |
+| **List** | Several pieces of text, such as an inventory | Items separated by commas: `rope, bread` |
+| **Map** | Several named values of one type, such as each character's trust | See [Maps](/docs/state/maps/) |
+
+## Keep a number in range
+
+A Number variable can have a **Min** and a **Max**. Leave either one blank for no limit.
+
+Actions never push the variable past its limits: with **Max** at `10`, adding 5 to 8 gives 10. The initial value must be within them. The Explorer shows the range after the value, as `3 (0–10)`.
+
+## Show a value in the text
+
+Type the variable's name between double braces in a node's text: `You have {{coins}} coins.` You can also choose **Variable** in the Content tab's toolbar and pick one.
+
+<Shot id="variables-in-text" alt="The Content tab with the text Captain captain won't sail until the fog lifts. The crossing costs 2 coins, and you have coins. Both variable names are boxed." />
+
+The reader sees the value at the moment the node's text appears. A List shows its items separated by commas.
+
+:::caution[Problems tab]
+Braces around a name that isn't a variable show to the reader as typed, and the Problems tab warns: `{{coins}} isn't a variable: readers see the braces`. Renaming a variable doesn't change the names you've typed in text, so check for this after a rename.
+:::
+
+## Built-in variables
+
+Sequill keeps some variables up to date by itself. They're listed under **Built-in** in the Variables pane, and you can read them but not change them.
+
+<Shot id="variables-built-in" alt="The Variables pane with Built-in expanded: response, last response, last node, next node, visits and turns, then the story's own variables, with coins showing 3 (0–10)." />
+
+| Variable | Holds |
+| --- | --- |
+| **response** | The reader's reply at this node: what they typed, or the choice they picked |
+| **last response** | The last reply the reader gave, at any node |
+| **last node** | The node the run just left |
+| **next node** | The node the run is moving to. In a node's own On enter actions it reads **this node** |
+| **visits** | How many times the run has arrived at each node. Pick the node after it |
+| **turns** | How many replies have moved the run on. Replies that matched no path don't count |
+
+In text, `{{response}}` shows the last reply and `{{turns}}` the count of replies.
+
+To watch every variable change as you play, open the **Variables** pane in the [Run tab](/docs/run-and-export/run/).
+
+## Next
+
+- [Conditions and actions](/docs/state/conditions-and-actions/) change variables and choose paths by them.
+- [Maps](/docs/state/maps/) hold a value for each character, room or item.

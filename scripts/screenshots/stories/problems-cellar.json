@@ -1,0 +1,96 @@
+{
+  "title": "The Cellar",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": ["Sorry, I didn't get that."],
+  "replaceNode": false,
+  "variables": [{ "id": "lamp", "name": "lamp", "type": "BOOLEAN", "initialValue": false }],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": { "x": 0, "y": 0 },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [{ "type": "paragraph", "children": [{ "text": "The cellar door is locked." }] }]
+        },
+        "pathOptions": {
+          "buttons": [
+            { "id": "pick", "label": "Pick the lock" },
+            { "id": "knock", "label": "Knock" },
+            { "id": "leave", "label": "Leave" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lock",
+      "type": "GraphNode",
+      "position": { "x": 340, "y": -90 },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Lock",
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [{ "type": "paragraph", "children": [{ "text": "The lock clicks open." }] }]
+        }
+      }
+    },
+    {
+      "id": "knock",
+      "type": "GraphNode",
+      "position": { "x": 340, "y": 90 },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Knock",
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [{ "type": "paragraph", "children": [{ "text": "Nobody answers." }] }]
+        }
+      }
+    },
+    {
+      "id": "rat",
+      "type": "GraphNode",
+      "position": { "x": 0, "y": 230 },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Rat",
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [{ "type": "paragraph", "children": [{ "text": "A rat watches you from the shelf." }] }]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-lock",
+      "source": "start",
+      "target": "lock",
+      "type": "GraphPath",
+      "data": { "conditions": [{ "id": "c-pick", "connective": "AND", "variable": "response", "comparator": "EQUAL_TO", "value": "pick" }] }
+    },
+    {
+      "id": "to-knock",
+      "source": "start",
+      "target": "knock",
+      "type": "GraphPath",
+      "data": { "conditions": [{ "id": "c-knock", "connective": "AND", "variable": "response", "comparator": "EQUAL_TO", "value": "knock" }] }
+    }
+  ]
+}

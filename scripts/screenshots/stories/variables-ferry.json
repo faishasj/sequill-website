@@ -1,0 +1,36 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "dock",
+  "errorMessages": ["Sorry, I didn't get that."],
+  "replaceNode": false,
+  "variables": [
+    { "id": "v-captain", "name": "captain", "type": "TEXT", "initialValue": "Ada" },
+    { "id": "v-lantern", "name": "lantern", "type": "BOOLEAN", "initialValue": false },
+    { "id": "v-pack", "name": "pack", "type": "LIST", "initialValue": ["rope", "bread"] }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "dock",
+      "type": "GraphNode",
+      "position": { "x": 0, "y": 0 },
+      "width": 260,
+      "height": 120,
+      "data": {
+        "isStartNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [{ "text": "Captain {{captain}} won't sail until the fog lifts. The crossing costs 2 coins, and you have {{coins}}." }]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": []
+}

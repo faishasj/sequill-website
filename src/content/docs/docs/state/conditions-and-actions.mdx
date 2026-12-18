@@ -1,0 +1,106 @@
+---
+title: Conditions and actions
+description: Conditions decide which path the run takes, by testing variables. Actions change variables as the run enters or leaves a node. Together they let a story remember what the reader did.
+draft: true
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Clip from "../../../../components/docs/Clip.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Add a condition to a path
+
+1. Select the node the path leaves from, and open its **Paths** tab (<Keys k="Alt+P" />).
+2. On the path's card, choose **+ Condition**.
+3. Pick a variable, then an operator, then a value. The value can also be another variable, picked from the field's list.
+
+The path is followed only when its conditions hold. Add more with **+ Condition**: they're joined by **and**, so all of them must hold. Change **and** to **or** to start a second group. The path is then followed when every condition in either group holds.
+
+<Shot id="conditions-paths" alt="The Paths section of a Choice node with three paths. Path 1 has two conditions, response is Pay the fare and coins at least 2. Path 2 has response is Pay the fare. Path 3 has response is Wait." />
+
+The operators depend on the variable's type:
+
+| Type | Operators |
+| --- | --- |
+| Text | **is**, **is not**, **contains**, **lacks**, **has word**, **lacks word**, **starts**, **ends** |
+| Number | **is**, **is not**, **greater than**, **less than**, **at least**, **at most** |
+| Boolean | **is**, **is not** |
+| List | **is**, **is not**, **contains**, **lacks** |
+
+On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed.
+
+## How the run picks a path
+
+The run checks a node's paths from the top of the Paths tab down, and follows the first one whose conditions hold. In the example above, a reader with 3 coins who picks **Pay the fare** takes path 1. With 1 coin, path 1 fails and path 2 catches them.
+
+A path with no conditions always holds. It reads **always** when it's first and **otherwise** when it comes after others, so put it last as the fallback.
+
+Drag a card by its handle to change the order.
+
+<Clip id="conditions-reorder" alt="The pointer drags path 3's handle above path 1. The card moves to the top of the list, and the paths renumber 1 to 3." />
+
+On the canvas, the node's footer lists its paths in the same order, with their conditions.
+
+<Shot id="conditions-canvas" alt="The canvas: a start node whose footer reads [Pay the fare] and coins ≥ 2, then [Pay the fare], then [Wait], with a path from each row. The first leads to an Auto node whose footer lists three On enter actions." />
+
+When no path holds on a Text or Choice node, the reader sees an error message (`Sorry, I didn't get that.`) and can try again. On a [fork](/docs/structure/forks/) or an Auto node, the run ends.
+
+:::caution[Problems tab]
+Paths under one with no conditions can never be taken, and the Problems tab warns: `1 path below “otherwise” is never taken`.
+:::
+
+## Change variables with actions
+
+1. Select the node and open its **Actions** tab (<Keys k="Alt+A" />).
+2. Choose **+ Action** under **On enter** or **On exit**.
+3. Pick a variable, then what to do with it, then a value.
+
+<Shot id="conditions-actions" alt="An Auto node's On enter actions: coins subtract 2, then luck set to random from 1 to 6, then pack remove bread." />
+
+**On enter** runs when the run reaches the node, before its text shows, so the text can show the new values. **On exit** runs as the run leaves, after it has picked the next path. Actions run from the top down; drag a card to change the order. Choose **+ Condition** on an action to run it only when its conditions hold.
+
+What you can do depends on the type:
+
+| Type | Actions |
+| --- | --- |
+| Text | **set to**, **append** (adds text to the end), **set to random** (picks one of the items you list, as `heads, tails`) |
+| Number | **set to**, **add**, **subtract**, **multiply by**, **divide by**, **set to random** (a whole number from one value to another) |
+| Boolean | **set to**, **and**, **or**, **not** (sets it to the opposite of the value) |
+| List | **set to**, **append** (adds an item), **remove** (takes an item out), **shuffle** (puts the items in random order) |
+
+Every type also has **set by function**, which, like the **ƒ Function** row in a condition, runs a function from the story's script.
+
+## Write a number
+
+A Number value, in a condition or an action, can be a sum. Use `+`, `-`, `*`, `/` and brackets, and put variables in double braces: `{{coins}} * 2 + 1`. These work too:
+
+| Write | Gives |
+| --- | --- |
+| `random(1, 6)` | A whole number from 1 to 6 |
+| `min(…, …)`, `max(…, …)` | The smallest or largest of the numbers |
+| `round(…)`, `floor(…)`, `ceil(…)` | The number rounded to the nearest, down or up |
+| `abs(…)` | The number without its minus sign |
+
+A sum that can't be worked out, such as one that divides by zero, leaves the variable as it was, and a condition with one doesn't hold.
+
+## Match a reply by meaning
+
+On a Text node, a condition on **response** can use **means** instead of **is**. Its value is a phrase, such as `open the letter`, and it holds when the reader types something close in meaning: `break the seal`, `tear it open`.
+
+Each phrase gets a score in percent for how close the reply is. Among all of a node's **means** phrases, the closest one wins, as long as it scores at least **Match at**.
+
+Once a path has a **means** condition, the Paths tab's **Reply matching** section adds two rows:
+
+- **Match at** sets this node's minimum. Leave it blank to use the story's, set in **Story settings** under **Replies**.
+- **Test reply** scores whatever you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.
+
+<Shot id="conditions-meaning" alt="Reply matching with Match at 35% and Test reply look at the envelope, scoring five phrases. look closely at the envelope wins at 82%, examine the envelope gets 78%, open the letter 37%, and break the seal and tear it open are dimmed at 5% and 2%." />
+
+The **Replies** section also picks the **Meaning model**, which only understands English. The Last Light, under **Examples** on the welcome screen, matches its first reply by meaning.
+
+## Next
+
+- [Conditional text](/docs/state/conditional-text/) uses conditions to change what a node says.
+- [Run](/docs/run-and-export/run/) your story with the Variables pane open to watch values change.

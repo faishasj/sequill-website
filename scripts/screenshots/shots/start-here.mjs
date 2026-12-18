@@ -160,6 +160,10 @@ export default [
       await editor.run();
       await editor.panelHeight(340);
       await editor.fit();
+      // Fit stops at the smallest zoom, so the graph can still overflow: keep its start in view.
+      const canvas = await editor.canvas();
+      const start = await editor.node("inkwell-n1");
+      if (start.y < canvas.y + 16) await editor.pan(0, canvas.y + 16 - start.y);
       return null;
     },
   },

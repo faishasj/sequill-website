@@ -1,0 +1,87 @@
+---
+title: Nodes and paths
+description: Nodes hold what the reader sees, and paths lead from one node to the next. A node's path type sets what it waits for before the story moves on.
+draft: true
+sidebar:
+  order: 1
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Clip from "../../../../components/docs/Clip.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Nodes
+
+A node is one step of the story. Select it, and the inspector edits what it holds:
+
+- **Content:** the text the reader sees, with any images.
+- **Paths:** its path type, and the paths that leave it.
+- **Actions:** changes to variables as the story enters or leaves it. See [Conditions and actions](/docs/state/conditions-and-actions/).
+- **Properties:** its **Name**, its **Delay**, and its role, such as start or end node.
+
+A node's **Name** is only for you. It labels the node on the canvas and in the Explorer, and readers never see it. Without one, the node goes by the first line of its text.
+
+To add a node, right-click empty canvas and choose **Add node** (<Keys k="Mod+Alt+N" />).
+
+## Draw a path
+
+1. Point at a node. A **+ path** slot shows under its bottom-right corner.
+2. Drag from the slot to another node.
+
+   <Clip id="nodes-and-paths-draw" alt="The pointer moves onto the start node and a + path slot appears under it. The pointer drags from the slot to a second node, and a path joins them, labelled always." />
+
+Drop the path on empty canvas instead, and Sequill adds a node there. **Settings… › Canvas › Path drop** chooses whether that adds a node, a fork, or asks each time.
+
+Each path has a row in its node's footer. Drag the square port at the end of the row to another node to retarget the path. To delete a path, right-click it and choose **Delete path**.
+
+## Path types
+
+A node's path type says what the story waits for before it follows a path. Set it at the top of the **Paths** tab (<Keys k="Alt+P" />), under **Path type**.
+
+| Path type | Waits for |
+| --- | --- |
+| **Text** | The reader to type a reply |
+| **Choice** | The reader to pick a choice. See [Choices and links](/docs/structure/choices-and-links/). |
+| **Auto** | Nothing. The story moves on by itself once the text shows. |
+
+New nodes start as **Text**. To start them as something else, change **Path type** under **Settings… › New nodes**.
+
+The **Paths** tab lists a node's paths in the order the story checks them. The story follows the first path whose conditions hold, so drag a path by its handle to move it up or down. A path with no conditions always holds: the first one reads **always** and any later one **otherwise**. On an Auto node, it reads **continue**.
+
+## Match typed replies
+
+On a Text node, each path tests the reader's reply with a condition on **response**.
+
+1. Draw a path from the Text node to the node the reply should lead to.
+2. In the **Paths** tab, choose **+ Condition** on that path.
+3. Pick **response**, then how to compare it, such as **is** or **has word**.
+4. Type the reply to look for, such as `the island`.
+
+Under **Reply matching**, tick **Capitalization** and **Punctuation** beside **Ignore**, so `The island!` matches `the island`.
+
+<Shot id="nodes-and-paths-reply" alt="A Text node's Paths tab: Reply matching ignores capitalization and punctuation. Path 1 goes to the boat if response is the island; path 2 goes home if response has word home." />
+
+A path without conditions takes every reply that no path above it takes. When no path takes the reply, the story page shows a message that it didn't understand, and the reader can try again.
+
+<Shot id="nodes-and-paths-run" alt="The Run tab: the reader types Anywhere and the story answers Sorry, I didn't get that. Then they type The island! and the story moves on to the boat and the island." />
+
+A condition can also match a reply by what it means rather than its exact words. See [Conditions and actions](/docs/state/conditions-and-actions/).
+
+## Start and end
+
+Every story has one start node, tagged `START`, where the reader begins. To start somewhere else, right-click another node and choose **Mark as start**. The start node can't be deleted until another node takes its place.
+
+An end node finishes the story after its text, and the story page offers **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it.
+
+:::caution[Problems tab]
+A node that isn't an end node but has no paths out is an error: `Dead end: no paths out`.
+:::
+
+## Hold the text back
+
+To pause before a node's text appears, open its **Properties** tab and type a number of milliseconds in **Delay**: `1500` waits a second and a half. Until the text shows, the reader can't reply or pick a choice, and an Auto node waits too before it moves on.
+
+## Next
+
+- [Choices and links](/docs/structure/choices-and-links/) covers Choice nodes, and choices written in the text.
+- [Forks](/docs/structure/forks/) send the story one way or another without asking the reader.

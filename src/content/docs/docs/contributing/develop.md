@@ -1,8 +1,88 @@
 ---
-title: "Develop Sequill"
+title: Develop Sequill
+description: Sequill is an Electron app written in TypeScript and React. Run it from its code to try a change, run the tests, or build installers yourself.
 draft: true
 sidebar:
   order: 1
 ---
 
-A placeholder, so the docs theme has a page to show. Its content comes once the page list is agreed.
+## Before you start
+
+You need:
+
+- [Git](https://git-scm.com/downloads).
+- [Node.js](https://nodejs.org/en/download) 20.12 or later, with the npm that comes with it.
+- A [pixelarticons Pro](https://pixelarticons.com/) licence key. Some of the editor's icons come from the Pro set, which the install unlocks with the key.
+
+## Get the code
+
+1. Clone the repository and open its folder:
+
+   ```sh
+   git clone https://github.com/faishasj/sequill-desktop.git
+   cd sequill-desktop
+   ```
+
+2. Copy `.env.example` to `.env`, then set `PIXELARTICONS_LICENSE_KEY` in `.env` to your key. `.env` is ignored by git, so the key stays on your computer.
+
+   ```sh
+   cp .env.example .env
+   ```
+
+3. Install the dependencies:
+
+   ```sh
+   npm install
+   ```
+
+The install unlocks the Pro icons as its last step, reading the key from your shell first and from `.env` after. The unlock writes into `node_modules`, so every install has to run it again: keep the key in `.env`.
+
+Without a key, the install still finishes, with a warning that Pro icons are unavailable. The app won't build until you add the key and run `npm install` again.
+
+## Run it
+
+```sh
+npm start
+```
+
+This builds the app in development mode and opens it. Changes to the editor's code reach the open window as you save them. Changes to the main process (`src/index.ts`, `src/preload.ts`) need the app restarted: type `rs` in the terminal running `npm start` and press <kbd>Enter</kbd>.
+
+## Test and lint
+
+```sh
+npm test
+npm run lint
+```
+
+- `npm test` runs the Jest suite in `src/__tests__/`, which mirrors the folders under `src/`. To run some of it, add part of a file's path: `npm test -- engine`.
+- `npm run lint` runs ESLint over the TypeScript. It fails on English written straight into a component, since every label goes through a translation (see [Translate Sequill](/docs/contributing/translate/)).
+
+## Build installers
+
+```sh
+npm run make
+```
+
+This packages the app and builds installers for the system you run it on, into `out/make`: a `.zip` on macOS, a `Setup.exe` on Windows, and `.deb` and `.rpm` packages on Linux. `npm run package` stops after packaging, leaving the app itself in `out` without an installer.
+
+## Where things live
+
+Everything is under `src/`:
+
+| Folder or file | Holds |
+| --- | --- |
+| `index.ts`, `preload.ts` | The main process: windows, menus, files and dialogs. The preload script is the only bridge between it and the editor. |
+| `app.tsx`, `renderer.ts` | The editor's entry point. |
+| `features/story-editor/` | The editor itself: canvas, inspector, Explorer, Run tab, Problems, Export and Story settings. |
+| `features/main-menu/`, `features/settings/`, `features/commands/` | The welcome screen, the Settings dialog, and the commands, shortcuts and palette. |
+| `store/` | The app's state, in Zustand slices. Every change to a story goes through an undoable command. |
+| `models/` | The story's types: nodes, paths, variables, conditions and actions. |
+| `lib/` | What plays a story, shared by the Run tab and exports: the engine, expressions, the story page and the script API. |
+| `utils/` | Pure functions, from Problems' checks to the export compiler. |
+| `ui/` | Shared components and the pixel icons. |
+| `themes/`, `examples/` | The built-in themes and their example stories. |
+| `i18n/` | The editor's messages, in every language it ships in. |
+
+## Next
+
+- [Translate Sequill](/docs/contributing/translate/)

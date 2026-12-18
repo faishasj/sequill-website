@@ -1,0 +1,45 @@
+---
+title: Forks
+description: A fork is a node without text that sends the story down one path or another, by conditions or at random. The reader passes through it without stopping.
+draft: true
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Add a fork
+
+Right-click empty canvas and choose **Add fork** (<Keys k="Mod+Alt+F" />). It's tagged `FORK` on the canvas.
+
+To turn a node into a fork, right-click it and choose **Convert to fork**. Its text is deleted, so Sequill asks first if it has any. **Convert to node** turns a fork back.
+
+## Route by conditions
+
+Draw a path from the fork to each place the story could go, then give the paths conditions in the fork's **Paths** tab (<Keys k="Alt+P" />). [Conditions and actions](/docs/state/conditions-and-actions/) explains how to write them.
+
+The story checks the paths from the top and follows the first whose conditions hold. Put the narrowest conditions first, and finish with a path that has none, labelled **otherwise**, for everything else.
+
+<Shot id="forks-fork" alt="A start node leads to a fork with three paths: gold ≥ 10 to the guard waving you through, gold ≥ 1 to paying the toll, and otherwise to the gate staying shut." />
+
+Here a reader with 3 gold pays the toll. The first path's condition doesn't hold, so the story tries the second.
+
+If no path's conditions hold, the story ends at the fork.
+
+:::caution[Problems tab]
+A fork that can end the story this way gets a warning: `No otherwise path: the run ends when no condition matches`. Paths below a path with no conditions are never checked, and Problems says how many, such as `2 paths below “always” are never taken`.
+:::
+
+## Pick a path at random
+
+In the fork's **Paths** tab, under **Fork options**, tick **Pick a random path**. The fork is tagged `RANDOM`, and it picks one of the paths whose conditions hold, at random, each time the story passes through. A path without conditions reads **random**.
+
+To make one path likelier than another, give it a **Weight**. A path with weight `3` comes up three times as often as one with weight `1`, and a blank weight counts as `1`. Beside each weight, a percentage shows the path's chance when every path's conditions hold.
+
+<Shot id="forks-random" alt="A random fork's Paths tab: Pick a random path is ticked, and its two paths have weights 3 and 1, beside 75% and 25%." />
+
+## Next
+
+- [Portals](/docs/structure/portals/) turn a stretch of story into a piece you can place anywhere.
+- [Conditional text](/docs/state/conditional-text/) changes a node's text by conditions, without a fork.

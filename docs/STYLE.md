@@ -48,7 +48,8 @@ Use the editor's terms, exactly, and never a synonym. They're the messages in se
 
 - UI labels are bold, with their ellipsis when the app has one: **Add portal…**, **Export story…**.
 - Menu routes use `›`: **File › Open example…**.
-- Variables, tags, anchors and anything the reader types go in backticks: `hp`, `#clue`.
+- Variables the writer names, tags, anchors and anything the reader types go in backticks: `hp`, `#clue`, `{{hp}}`.
+- Built-in variables are labels the app gives them, picked from a menu, so they're bold like any label: **response**, **last response**, **visits**.
 
 ## Keys
 

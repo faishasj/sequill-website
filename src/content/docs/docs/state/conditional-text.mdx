@@ -1,0 +1,60 @@
+---
+title: Conditional text
+description: Conditional text shows part of a node's text only when conditions hold, so one node can read differently depending on what the reader has done.
+draft: true
+sidebar:
+  order: 4
+---
+
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Add a condition to text
+
+1. In the node's **Content** tab, put the cursor in the paragraph that should depend on something, or select several paragraphs.
+2. Choose **Condition** in the toolbar. The text moves into a frame, and the first branch's conditions open.
+3. Pick a variable, an operator and a value, as on a [path](/docs/state/conditions-and-actions/).
+
+   <Shot id="conditional-text-popover" alt="A branch labelled if lantern = true, with its conditions open below it: lantern is true, a Pick a random branch checkbox, and the buttons + Condition, + Branch and Delete branch." />
+
+Click a branch's label at any time to change its conditions.
+
+## Add branches
+
+Each part of the frame is a **branch**. Choose **+ Branch** under a branch's conditions to add another below it, then type its text.
+
+The run shows the first branch whose conditions hold, and none of the others. The labels read in that order:
+
+| Label | Shows when |
+| --- | --- |
+| **if …** | Its conditions hold |
+| **otherwise if …** | No branch above showed, and its conditions hold |
+| **otherwise** | No branch above showed |
+| **always** | Always: it's the first branch and has no conditions |
+
+A branch added at the end, after one with conditions, has none, so it's the **otherwise**. If no branch holds, that part of the text shows nothing.
+
+<Shot id="conditional-text-branches" alt="The Content tab: the line The ferry slides out into the fog, then a frame with two branches. if lantern = true holds Your lantern throws a ring of light on the water. otherwise holds You can't see past the rail." />
+
+To write below the frame again, press <kbd>↵</kbd> twice at the end of the last branch.
+
+:::caution[Problems tab]
+Branches under one with no conditions can never show, and the Problems tab warns: `1 branch below “otherwise” never shows`.
+:::
+
+## Remove a branch
+
+Choose **Delete branch** under a branch's conditions. It deletes the branch and its text. When only one branch is left, the button reads **Remove condition**: it takes the frame away and keeps the text.
+
+## Pick a random branch
+
+With two or more branches, tick **Pick a random branch** under any of them. The run then shows a random branch among those whose conditions hold, rather than the first. Branches read **random**, or **random if …** when they have conditions.
+
+The pick is made when the node's text appears, so the text stays the same on the page after that.
+
+## What the conditions can read
+
+The text appears after the node's **On enter** actions, so its conditions see the values those actions set. Besides the story's own variables, they can read **last response**, **last node**, **this node**, **visits** and **turns**, described in [Variables](/docs/state/variables/).
+
+## Next
+
+[Run](/docs/run-and-export/run/) the story to see which branch shows.
