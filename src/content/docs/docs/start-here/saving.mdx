@@ -1,0 +1,52 @@
+---
+title: Saving and managing stories
+description: Save your stories as files, let autosave keep them up to date, and find them again from the welcome screen.
+sidebar:
+  order: 4
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+
+Each story is one `.sequill` file that you keep wherever you like. Sequill remembers the stories you open, so you can return to them from the welcome screen.
+
+## Save a story
+
+Choose **File › Save** (<Keys k="Mod+S" />). The first time, Sequill asks where to save the story and what to call the file. After that, **Save** writes to the same file. To keep a copy under another name, choose **File › Save As…** (<Keys k="Mod+Shift+S" />), and Sequill carries on with the new file.
+
+A new story and an example story aren't saved anywhere until you save them.
+
+## Autosave
+
+Once a story has a file, Sequill saves it for you two seconds after you stop editing, and whenever you switch to another window. The status bar shows **Saving…**, then **Saved**.
+
+To save only when you choose to, open **Settings…** (<Keys k="Mod+," />) and set **Autosave** to **Off** under **General**.
+
+If a save fails, for example because the file was moved or the disk is full, Sequill shows why and the status bar reads **Save failed**. Choose **Save As…** to save the story somewhere else.
+
+## Recover unsaved changes
+
+Changes that haven't reached the story's file aren't lost when Sequill closes. Sequill keeps a copy of them, and the next time it opens, it asks **Restore unsaved story?**:
+
+- **Restore** opens the story with your changes, so you can save them.
+- **Discard** deletes the copy.
+
+This covers a story that was never saved, a story with autosave turned off, and a save that failed. Undo history isn't kept, so you can't undo changes made before Sequill closed.
+
+Before you open or start another story with unsaved changes, Sequill asks whether to discard them.
+
+## Open a story
+
+Choose **File › Open** (<Keys k="Mod+O" />) and pick a `.sequill` file, or pick a story on the welcome screen:
+
+- **Start** has **New story** and **Open…**.
+- **Recent** lists the stories you opened last.
+- **Examples** lists the example stories, one for each of several themes. They're also under **File › Open example…**.
+
+## Manage your stories
+
+On the welcome screen, **All stories** lists every story you've opened, and **Starred** only the ones you've starred. In the list:
+
+- Search for a story by its title or file name.
+- Sort by **Title**, **Modified** or **Created**.
+- Click the star beside a story to star or unstar it.
+- Choose **Remove from library** in a story's menu to take it off the list. The file itself stays where it is.

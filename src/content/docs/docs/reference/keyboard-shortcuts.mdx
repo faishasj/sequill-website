@@ -1,0 +1,103 @@
+---
+title: Keyboard shortcuts
+description: A reference for every keyboard shortcut in the editor.
+sidebar:
+  order: 1
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+
+Shortcuts are shown for your system: ⌘ on a Mac is Ctrl on Windows and Linux, and ⌥ is Alt. The command palette (<Keys k="Mod+K" />) lists every command with its shortcut, including commands that have none.
+
+## Files
+
+| Shortcut | Command |
+| --- | --- |
+| <Keys k="Mod+N" /> | **New story** |
+| <Keys k="Mod+O" /> | **Open story…** |
+| <Keys k="Mod+S" /> | **Save** |
+| <Keys k="Mod+Shift+S" /> | **Save as…** |
+| <Keys k="Mod+E" /> or <Keys k="F9" /> | Open the **Export** view |
+
+## General
+
+| Shortcut | Command |
+| --- | --- |
+| <Keys k="Mod+K" />, <Keys k="Mod+Shift+P" /> or <Keys k="F1" /> | **Show all commands** |
+| <Keys k="Mod+Z" /> | **Undo** |
+| <Keys k="Mod+Shift+Z" /> | **Redo** |
+| <Keys k="Mod+," /> | **Settings…** |
+
+## Layout
+
+| Shortcut | Command |
+| --- | --- |
+| <Keys k="Mod+B" /> | **Toggle sidebar** |
+| <Keys k="Mod+Shift+E" /> | Show the **Explorer** |
+| <Keys k="Mod+J" /> | **Toggle bottom panel** |
+| <Keys k="Alt+R" /> | Show the **Run** tab |
+| <Keys k="Alt+O" /> | Show the **Problems** tab |
+
+## Inspector
+
+These open a tab of the selected node's inspector. The tab's underlined letter is its shortcut.
+
+| Shortcut | Tab |
+| --- | --- |
+| <Keys k="Alt+C" /> | **Content** |
+| <Keys k="Alt+P" /> | **Paths** |
+| <Keys k="Alt+A" /> | **Actions** |
+| <Keys k="Alt+E" /> | **Properties** |
+
+## Canvas
+
+| Shortcut | Command |
+| --- | --- |
+| <Keys k="Mod+Alt+N" /> | **Add node** |
+| <Keys k="Mod+Alt+F" /> | **Add fork** |
+| <Keys k="Mod+Alt+C" /> | **Add comment** |
+| <Keys k="Mod+A" /> | **Select all** |
+| <Keys k="Mod+D" /> | **Duplicate** |
+| <Keys k="Mod+C" />, <Keys k="Mod+X" />, <Keys k="Mod+V" /> | Copy, cut and paste the selection |
+| <kbd>⌫</kbd> | Delete the selection |
+| <Keys k="Mod+=" /> | **Zoom in** |
+| <Keys k="Mod+-" /> | **Zoom out** |
+| <Keys k="Mod+0" /> | **Fit graph to view** |
+
+To move around the canvas with the keyboard:
+
+| Key | Does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Go to the nearest node in that direction |
+| <Keys k="Alt+↑" /> and the other arrows | Nudge the selection a little |
+| <Keys k="Alt+Shift+↑" /> and the other arrows | Nudge the selection further |
+| <kbd>↵</kbd> | Select the focused node. Press it again to move to the inspector |
+| <kbd>Esc</kbd> | Deselect |
+
+Hold <Keys k="Shift" /> and drag on empty canvas to draw a selection box. <Keys k="Shift" />-click or <Keys k="Mod" />-click a node to add it to the selection or take it out.
+
+## Run
+
+| Shortcut | Command |
+| --- | --- |
+| <Keys k="Mod+R" /> or <Keys k="F5" /> | **Run story**, or restart the run |
+
+## Text editor
+
+| Shortcut | Does |
+| --- | --- |
+| <Keys k="Mod+B" /> | Bold |
+| <Keys k="Mod+I" /> | Italic |
+| <Keys k="Mod+U" /> | Underline |
+| <Keys k="Mod+`" /> | Code |
+| <Keys k="Shift+↵" /> | Line break within a paragraph |
+
+In the text editor, <Keys k="Mod+B" /> makes text bold rather than toggling the sidebar.
+
+[Text formatting](/docs/reference/text-formatting/) covers the rest of the text editor.
+
+## Explorer
+
+| Key | Does |
+| --- | --- |
+| <Keys k="Shift+F10" /> or the context-menu key | Open the focused row's context menu |

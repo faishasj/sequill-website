@@ -1,0 +1,288 @@
+{
+  "title": "The Ferry",
+  "theme": "gloam",
+  "startNodeId": "dock",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [
+    {
+      "id": "v-coins",
+      "name": "coins",
+      "type": "NUMBER",
+      "initialValue": 3,
+      "min": 0,
+      "max": 10
+    },
+    {
+      "id": "v-luck",
+      "name": "luck",
+      "type": "NUMBER",
+      "initialValue": 0
+    },
+    {
+      "id": "v-pack",
+      "name": "pack",
+      "type": "LIST",
+      "initialValue": [
+        "rope",
+        "bread"
+      ]
+    }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "dock",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 100,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferryman holds out a hand. The crossing costs 2 coins."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "pay",
+              "label": "Pay the fare"
+            },
+            {
+              "id": "wait",
+              "label": "Wait"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "crossing",
+      "type": "GraphNode",
+      "position": {
+        "x": 400,
+        "y": -250
+      },
+      "width": 260,
+      "height": 100,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You step aboard, and the ferry pulls away from the dock."
+                }
+              ]
+            }
+          ]
+        },
+        "onEnter": [
+          {
+            "id": "a-fare",
+            "actions": [
+              {
+                "variable": "v-coins",
+                "action": "SUBTRACT",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "id": "a-luck",
+            "actions": [
+              {
+                "variable": "v-luck",
+                "action": "RANDOM",
+                "value": "1",
+                "to": "6"
+              }
+            ]
+          },
+          {
+            "id": "a-pack",
+            "actions": [
+              {
+                "variable": "v-pack",
+                "action": "REMOVE",
+                "value": [
+                  "bread"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "short",
+      "type": "GraphNode",
+      "position": {
+        "x": 400,
+        "y": 30
+      },
+      "width": 260,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You count your coins again. Still not enough."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "left",
+      "type": "GraphNode",
+      "position": {
+        "x": 400,
+        "y": 190
+      },
+      "width": 260,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferry leaves without you."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shore",
+      "type": "GraphNode",
+      "position": {
+        "x": 780,
+        "y": -250
+      },
+      "width": 260,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The far shore comes out of the fog."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-crossing",
+      "source": "dock",
+      "target": "crossing",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-pay",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "pay"
+          },
+          {
+            "id": "c-coins",
+            "connective": "AND",
+            "variable": "v-coins",
+            "comparator": "GEQ_TO",
+            "value": "2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-short",
+      "source": "dock",
+      "target": "short",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-pay-2",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "pay"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-left",
+      "source": "dock",
+      "target": "left",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-wait",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "wait"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-shore",
+      "source": "crossing",
+      "target": "shore",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    }
+  ],
+  "customCss": "/* Dim earlier passages so the latest stands out. */\n.node:not(.current) {\n  opacity: 0.6;\n}\n"
+}

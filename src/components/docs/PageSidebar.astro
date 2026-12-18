@@ -1,0 +1,52 @@
+---
+import MobileTableOfContents from "virtual:starlight/components/MobileTableOfContents";
+import TableOfContents from "virtual:starlight/components/TableOfContents";
+import EditLink from "virtual:starlight/components/EditLink";
+
+/** The right-hand column: On this page, then the link to edit the page, as in the Docs mockup. */
+---
+
+{
+  Astro.locals.starlightRoute.toc && (
+    <>
+      <div class="lg:sl-hidden">
+        <MobileTableOfContents />
+      </div>
+      <div class="right-sidebar-panel sl-hidden lg:sl-block">
+        <div class="sl-container">
+          <TableOfContents />
+          <div class="edit">
+            <EditLink />
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+<style>
+  .right-sidebar-panel {
+    padding: 40px var(--sl-sidebar-pad-x);
+  }
+
+  .sl-container {
+    width: calc(var(--sl-sidebar-width) - 2 * var(--sl-sidebar-pad-x));
+  }
+
+  .edit {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid var(--sq-border);
+    font-size: 12px;
+  }
+
+  .edit :global(a) {
+    color: var(--sq-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .edit :global(svg) {
+    display: none;
+  }
+</style>

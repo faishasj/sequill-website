@@ -1,0 +1,62 @@
+---
+title: Conditional text
+description: "Conditional text allows passages to display different content depending on the state of the story."
+sidebar:
+  order: 4
+---
+
+import Shot from "../../../../components/docs/Shot.astro";
+
+Use it for small differences, such as a line that only appears when the reader has a lantern. When the difference changes where the story goes next, use a [fork](/docs/structure/forks/) instead.
+
+## Create conditional text
+
+1. In the node's **Content** tab, put the cursor in the paragraph you want to make conditional, or select several paragraphs.
+2. Choose **Condition** in the toolbar. Sequill puts the text in a frame and opens its first branch's conditions.
+3. Pick a variable, an operator and a value, as on a [path](/docs/state/conditions-and-actions/).
+
+   <Shot id="conditional-text-popover" alt="A branch labelled if lantern = true, with its conditions open below it: lantern is true, a Pick a random branch checkbox, and the buttons + Condition, + Branch and Delete branch." />
+
+Click a branch's label at any time to change its conditions.
+
+## Add conditional branches
+
+Each alternative in the frame is a branch. Choose **+ Branch** under a branch's conditions to add another below it, then type its text.
+
+Sequill shows only the first branch whose conditions are met. The labels read in that order:
+
+| Label | Shows when |
+| --- | --- |
+| **if …** | Its conditions are met |
+| **otherwise if …** | No branch above was shown, and its conditions are met |
+| **otherwise** | No branch above was shown |
+| **always** | Always: it's the first branch and has no conditions |
+
+New branches have no conditions, so a branch added after one with conditions acts as the **otherwise** fallback. Branches below the fallback never show, and the Problems tab warns about them. If no branch's conditions are met and there's no fallback, that part of the text shows nothing.
+
+<Shot id="conditional-text-branches" alt="The Content tab: the line The ferry slides out into the fog, then a frame with two branches. if lantern = true holds Your lantern throws a ring of light on the water. otherwise holds You can't see past the rail." />
+
+When the story plays, the reader sees only the branch that was picked. When `lantern` is true, the first branch shows:
+
+<Shot id="conditional-text-run-lantern" alt="The Run tab with the Variables pane open, where lantern is true. The story shows The ferry slides out into the fog. then Your lantern throws a ring of light on the water." />
+
+When `lantern` is false, the **otherwise** branch shows instead:
+
+<Shot id="conditional-text-run" alt="The Run tab with the Variables pane open, where lantern is false. The story shows The ferry slides out into the fog. then You can't see past the rail." />
+
+To write below the frame again, press <kbd>↵</kbd> twice at the end of the last branch.
+
+
+## Remove a branch
+
+Choose **Delete branch** under a branch's conditions. It deletes the branch and its text. If only one branch is left, choose **Remove condition** to remove the frame and keep its text.
+
+## Random branches
+
+With two or more branches, tick **Pick a random branch** under any of them. Sequill then shows a random branch among those whose conditions are met, rather than the first. Branches read **random**, or **random if …** when they have conditions.
+
+The branch is picked when the node's text appears, and stays the same after that.
+
+## Variables in text conditions
+
+Conditional text is shown after the node's **On enter** actions, so its conditions use the values those actions set. Besides the story's own variables, they can read **last response**, **last node**, **this node**, **visits** and **turns**, described in [Variables](/docs/state/variables/).

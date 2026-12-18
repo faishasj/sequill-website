@@ -1,0 +1,143 @@
+---
+title: Style hooks
+description: "Style hooks allow you to target specific nodes, text and story states using custom CSS."
+sidebar:
+  order: 2
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+You give some hooks to nodes and text yourself, as anchors and tags. Sequill sets the rest as the story plays. The Style pane's **Hooks** list shows every hook in your story, as in [Custom CSS](/docs/advanced/custom-css/). Under **Custom CSS**, the Problems tab warns when your CSS names a hook your story doesn't have, such as a misspelled tag. A class that only your script adds gets a warning too.
+
+The examples on this page come from The Audition, under **Examples** on the welcome screen.
+
+## Node anchors and tags
+
+Select a node and open its **Properties** tab (<Keys k="Alt+E" />).
+
+- **Anchor** gives the node a unique name, so you can target it with CSS.
+- **Tags** group nodes, so you can style several nodes alike. A node can have any number. Type one and press <kbd>↵</kbd>.
+
+<Shot id="style-hooks-properties" alt="The Properties tab of an end node: Name, a Delay of 2000 ms, Role with End node ticked, then Anchor set to curtain over the line ID spotlight-n7, and Tags holding blackout." />
+
+Anchors and tags must begin with a letter, `_` or `-`, and can contain only letters, digits, `_` and `-`. A tag can't be one of the page's own classes, such as `node` or `current`.
+
+Each time the node's text shows, it's written as an entry like this:
+
+```html
+<div class="node blackout" id="spotlight-n7" data-anchor="curtain" data-tags="blackout">…</div>
+```
+
+`.node[data-anchor="curtain"]` selects that node's text, and `.blackout` selects the text of every node tagged `blackout`. To copy the first selector, right-click a node with an anchor and choose **Copy selector**.
+
+## Inline text tags
+
+You can also tag part of a node's text, such as a character's dialogue.
+
+1. In the **Content** tab, select the text, or put the cursor in a paragraph.
+2. Choose **Tag** in the toolbar.
+3. Choose **Selection** to tag the selected text, or **Paragraph** to tag the whole paragraph, then type the tag.
+
+<Shot id="style-hooks-tag" alt="The Content tab with a line of italic speech selected and the Tag popover open under the toolbar: Selection is picked, and the field holds the tag director." />
+
+In the editor, tagged text has a dotted underline and a tagged paragraph a dashed line down its left side. On the page, a tagged selection is wrapped in `<span class="director">`, and a tagged paragraph carries the class itself, as `<p class="cue">`. Select them as `.director` or `p.cue`.
+
+## Story state attributes
+
+Sequill updates attributes on the page's `<body>` as the story progresses. Use them to style a whole scene or state with one rule.
+
+- `data-anchor` and `data-tags` hold the current node's anchor and tags (node tags only, not tags on text). They're left off when it has none.
+- `data-state` gives the story's current state:
+
+| `data-state` | When |
+| --- | --- |
+| `text` | Waiting for a text reply |
+| `choice` | Waiting for a choice |
+| `auto` | Moving on by itself |
+| `delay` | Holding text for a delay |
+| `ended` | The story has ended |
+
+The most recent entry of the current node has the class `current`. During a delay, no entry has it, and `data-anchor` and `data-tags` already belong to the node that's about to show.
+
+```css
+/* Dim the stage in every scene tagged dim. */
+body[data-tags~="dim"] #stage { opacity: 0.6; }
+
+/* Fade the closing line out. */
+body[data-anchor="curtain"] .node.current { animation: fade-out 3s ease-in 2.5s forwards; }
+@keyframes fade-out { to { opacity: 0; } }
+```
+
+Use `~=` with `data-tags`, since it can hold several tags separated by spaces.
+
+## Variable attributes
+
+Sequill writes each story variable on `<body>` as an attribute named `data-var-` followed by the variable's name, holding its current value:
+
+- **Text** as it is: `data-var-delivery="whisper"`.
+- **Number** and **Boolean** as written: `data-var-confidence="2"`, `data-var-lantern="true"`.
+- **List** items separated by spaces, so `~=` finds one: `body[data-var-pack~="rope"]`.
+
+A Number is also set as the custom property `--var-` and its name, to use in `calc()`:
+
+```css
+/* A bar that fills as confidence rises from 0 to 3. */
+#title::after {
+  content: "";
+  display: block;
+  height: 4px;
+  width: calc(var(--var-confidence) * 33%);
+  background: currentColor;
+}
+```
+
+Maps, built-in variables, and variables whose names aren't valid in CSS (such as one starting with a digit) aren't on the page.
+
+## HTML structure
+
+Every theme uses the same page structure:
+
+```html
+<div id="container">
+  <div id="content">
+    <div id="title">…</div>
+    <div id="blurb">…</div>
+    <button id="restart">Restart</button>
+    <div id="stage">
+      <div id="output">…</div>
+      <div id="input">
+        <div id="textrow">
+          <div id="cursor"></div>
+          <input id="text">
+        </div>
+        <div id="buttons">…</div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+`#output` holds the story so far:
+
+| Selector | Selects |
+| --- | --- |
+| `.node` | A node's text, each time it shows |
+| `.node.current` | The current node's latest text |
+| `.previousResponse` | The reader's reply, as typed, in a `<p>` |
+| `.errorMessage` | The message after a reply no path matched |
+| `a.link` | A link in the text |
+| `a.link[href]` | A link the reader can click now |
+| `.typing` | Text still typing out, with **Typewriter** on |
+| `.caret` | An empty span where the typewriter types next |
+
+Each choice is a `<button>` in `#buttons`.
+
+### Style the input prompt
+
+`#cursor` is always empty, and replies show exactly as typed. To add a prompt before the reply field or earlier replies, use `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
+
+```css
+#cursor::before { content: "What now? "; }
+.previousResponse p::before { content: "— "; }
+```

@@ -1,0 +1,65 @@
+---
+/**
+ * A short looping clip of the app from scripts/screenshots (`npm run screenshots`), in the
+ * reader's light or dark setting. Readers who prefer reduced motion see its last frame instead.
+ * Clips are recorded at 2x, so they show at half their pixel size.
+ */
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** The clip's id in scripts/screenshots/shots/. */
+  id: string;
+  /** What the clip shows happening. */
+  alt: string;
+}
+
+const { id, alt } = Astro.props;
+// The animated WebP is linked as it is: Astro's image pipeline would keep only its first frame.
+const clips = import.meta.glob<string>("/src/assets/docs/clips/*.webp", { eager: true, query: "?url", import: "default" });
+const stills = import.meta.glob<{ default: ImageMetadata }>("/src/assets/docs/clips/*.png", { eager: true });
+const clip = (mode: "light" | "dark") => {
+  const base = `/src/assets/docs/clips/${id}-${mode}`;
+  const src = clips[`${base}.webp`];
+  const still = stills[`${base}.png`]?.default;
+  if (!src || !still) throw new Error(`No clip “${id}-${mode}”: add it to scripts/screenshots/shots/ and run npm run screenshots.`);
+  return { src, still };
+};
+const modes = [
+  ["light", clip("light")],
+  ["dark", clip("dark")],
+] as const;
+---
+
+<figure class="clip not-content">
+  {
+    modes.map(([mode, { src, still }]) => (
+      <picture class={mode}>
+        <source media="(prefers-reduced-motion: reduce)" srcset={still.src} />
+        <img src={src} alt={alt} width={still.width / 2} height={still.height / 2} loading="lazy" decoding="async" />
+      </picture>
+    ))
+  }
+</figure>
+
+<style>
+  .clip {
+    margin-block: 1.5rem;
+  }
+
+  picture {
+    display: block;
+  }
+
+  img {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+    border: 2px solid var(--sq-border);
+  }
+
+  :global(:root[data-theme="light"]) .dark,
+  :global(:root:not([data-theme="light"])) .light {
+    display: none;
+  }
+</style>

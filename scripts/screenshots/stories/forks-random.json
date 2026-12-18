@@ -1,0 +1,137 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferry pulls away from the quay. The sky is grey."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "weather",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 190
+      },
+      "width": 260,
+      "data": {
+        "pathType": "CONDITION",
+        "isForkNode": true,
+        "random": true
+      }
+    },
+    {
+      "id": "sun",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 120
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The fog lifts. It's going to be a calm crossing."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rain",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 290
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The first drops fall. Then the swell picks up."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-weather",
+      "source": "start",
+      "target": "weather",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    },
+    {
+      "id": "to-sun",
+      "source": "weather",
+      "target": "sun",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [],
+        "weight": 3
+      }
+    },
+    {
+      "id": "to-rain",
+      "source": "weather",
+      "target": "rain",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [],
+        "weight": 1
+      }
+    }
+  ]
+}

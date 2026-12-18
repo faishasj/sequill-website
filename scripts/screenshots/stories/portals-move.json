@@ -1,0 +1,222 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The quay is busy with passengers. A queue runs from the ticket office."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "smith",
+              "label": "Visit the ticket office"
+            },
+            {
+              "id": "go",
+              "label": "Move on"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anvil",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": -40
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The clerk looks up from behind the glass. “Ticket?”"
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "buy",
+              "label": "Buy a ticket"
+            },
+            {
+              "id": "leave",
+              "label": "Not today"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bought",
+      "type": "GraphNode",
+      "position": {
+        "x": 760,
+        "y": -100
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You leave with a ticket in your pocket."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gate",
+      "type": "GraphNode",
+      "position": {
+        "x": 380,
+        "y": 220
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You join the crowd at the gangway."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-anvil",
+      "source": "start",
+      "target": "anvil",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c12",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "smith"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-gate",
+      "source": "start",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c13",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "go"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-bought",
+      "source": "anvil",
+      "target": "bought",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c14",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "buy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "anvil-gate",
+      "source": "anvil",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c15",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "leave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bought-gate",
+      "source": "bought",
+      "target": "gate",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    }
+  ]
+}

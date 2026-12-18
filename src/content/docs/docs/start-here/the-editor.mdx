@@ -1,0 +1,76 @@
+---
+title: Editor overview
+description: The editor puts writing, organising and testing a story in one window, so you can play each change as soon as you make it.
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Editor layout
+
+<Shot id="editor-window" alt="The editor with The Last Light open, its areas numbered: 1 the activity bar on the far left, 2 the Explorer beside it, 3 the graph in the middle, 4 the Run tab under it, 5 the inspector on the right, and 6 the status bar along the bottom." />
+
+1. **Activity bar.** Switch between sidebar views: **Explorer**, **Export** and **Story settings**. Click the open view's icon again to close the sidebar.
+2. **[Sidebar](#sidebar).** Shows the view you picked.
+3. **[Canvas](#canvas).** View and edit your story's graph.
+4. **[Bottom panel](#bottom-panel).** Play your story in the **Run** tab, or check the **Problems** tab.
+5. **[Inspector](#inspector).** Appears when you select a single node, to edit it.
+6. **Status bar.** Shows problem counts, story statistics, save status and the file's location.
+
+Drag the dividers between areas to resize them.
+
+## Sidebar
+
+<Shot id="editor-sidebar" alt="The activity bar's three icons beside the Explorer, which lists the main graph's nodes and the story's portals." />
+
+- **Explorer** (<Keys k="Mod+Shift+E" />) lists every node, portal and comment in the story, with its variables in a pane underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
+- **Export** (<Keys k="Mod+E" />) creates a web page from your story.
+- **Story settings** holds the title, theme, custom CSS, reader options, script, and advanced options such as how lists read.
+
+## Canvas
+
+Each node shows its name and type at the top, its text in the middle, and its paths and actions at the bottom. Paths are the lines between nodes.
+
+<Shot id="editor-canvas" alt="Four nodes on the canvas: a start node, an Auto node, a Text node and a fork, each with a title strip, text and a footer of paths and actions, joined by paths." />
+
+- **Add a node:** right-click empty canvas and choose **Add node**, or drag a path from a node's footer to empty space.
+- **Select:** click a node or path. Shift-click adds to the selection, and Shift-drag selects everything in a box.
+- **Navigate:** drag the canvas to pan, or scroll to zoom. You can also use the strip in the bottom-left corner, where **Fit** shows the whole graph.
+- **Keyboard:** the arrow keys step between nodes, and <kbd>↵</kbd> opens the selected one in the inspector.
+
+## Inspector
+
+<Shot id="editor-inspector" alt="The inspector showing the start node's Content tab: tabs for Content, Paths, Actions and Properties, a formatting toolbar, and the node's text." />
+
+The inspector edits the selected node, in four tabs:
+
+| Tab | Shortcut | Holds |
+| --- | --- | --- |
+| **Content** | <Keys k="Alt+C" /> | The text the reader sees |
+| **Paths** | <Keys k="Alt+P" /> | The path type, choices, and where each path leads |
+| **Actions** | <Keys k="Alt+A" /> | Changes to variables as the story enters or leaves the node |
+| **Properties** | <Keys k="Alt+E" /> | Its name, delay, role, and hooks for custom CSS |
+
+## Bottom panel
+
+<Keys k="Mod+J" /> shows or hides it.
+
+<Shot id="editor-problems" alt="The bottom panel's Problems tab, listing one error under a node: Dead end: no paths out." />
+
+- **Run** (<Keys k="Alt+R" />) plays the story as a reader will see it. Press <Keys k="Mod+R" /> to start it from the top.
+- **Problems** (<Keys k="Alt+O" />) highlights errors and likely mistakes in your story.
+
+## Command palette
+
+Press <Keys k="Mod+K" /> and start typing to search for a command or jump straight to a node by name.
+
+<Shot id="editor-palette" alt="The command palette: a field reading Type a command or node, over a list of commands with their shortcuts." />
+
+## Settings
+
+Open **Settings…** (<Keys k="Mod+," />) to set the editor's language, autosave, appearance and canvas behaviour. Its **Defaults** tab sets what new stories and new nodes start with.
+
+<Shot id="editor-settings" alt="The Settings dialog on its Defaults tab, beside General, Appearance and Canvas. New stories sets the meaning model, Export format and the Reader options; New nodes sets the path type, size and reply matching." />
+

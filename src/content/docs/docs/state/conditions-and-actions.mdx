@@ -1,0 +1,100 @@
+---
+title: Conditions and actions
+description: Conditions decide which paths the story follows, and actions change variables as the reader moves through it. Together they let a story remember and respond to what the reader has done.
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Clip from "../../../../components/docs/Clip.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+Conditions test variables and the reader's reply. Actions run as the story enters or leaves a node. In The Ferry, a condition checks that the reader has 2 coins before they can board, and an action takes the fare.
+
+## Path conditions
+
+1. Select the node the path leaves from, and open its **Paths** tab (<Keys k="Alt+P" />).
+2. On the path's card, choose **+ Condition**.
+3. Pick a variable, then an operator, then a value. You can also compare against another variable by picking it from the field's list.
+
+The path is followed only when its conditions are met. Add more conditions with **+ Condition**. Conditions joined by `and` must all be met. Change `and` to `or` to start a second group. The path is then followed when all the conditions in either group are met.
+
+<Shot id="conditions-paths" alt="The Paths section of a Choice node with three paths. Path 1 has two conditions, response is Pay the fare and coins at least 2. Path 2 has response is Pay the fare. Path 3 has response is Wait." />
+
+The operators depend on the variable's type:
+
+| Type | Operators |
+| --- | --- |
+| Text | `is`, `is not`, `contains`, `lacks`, `has word`, `lacks word`, `starts`, `ends` |
+| Number | `is`, `is not`, `greater than`, `less than`, `at least`, `at most` |
+| Boolean | `is`, `is not` |
+| List | `is`, `is not`, `contains`, `lacks` |
+
+On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed.
+
+## Path evaluation
+
+Sequill checks a node's paths in the order they appear in the Paths tab, and follows the first path whose conditions are met. In the example above, a reader with 3 coins who picks **Pay the fare** follows path 1. With only 1 coin, the reader follows path 2 instead.
+
+A path without conditions always matches. Put one at the end of the list as a fallback, labelled **otherwise**. As the first path, it reads **always**.
+
+Drag a card by its handle to change the order.
+
+<Clip id="conditions-reorder" alt="The pointer drags path 3's handle above path 1. The card moves to the top of the list, and the paths renumber 1 to 3." />
+
+On the canvas, the node's footer lists its paths in the same order, with their conditions.
+
+<Shot id="conditions-canvas" alt="The canvas: a start node whose footer reads [Pay the fare] and coins ≥ 2, then [Pay the fare], then [Wait], with a path from each row. The first leads to an Auto node whose footer lists three On enter actions." />
+
+When no path matches on a Text or Choice node, the reader sees an error message (`Sorry, I didn't get that.`) and can try again. On a [fork](/docs/structure/forks/) or an Auto node, the story ends.
+
+Paths below one with no conditions are never taken, and the Problems tab warns about them.
+
+## Variable actions
+
+1. Select the node and open its **Actions** tab (<Keys k="Alt+A" />).
+2. Choose **+ Action** under **On enter** or **On exit**.
+3. Pick a variable, then what to do with it, then a value.
+
+<Shot id="conditions-actions" alt="An Auto node's On enter actions: coins subtract 2, then luck set to random from 1 to 6, then pack remove bread." />
+
+**On enter** actions run before the node's text appears, so the text can show the updated values. **On exit** actions run as the story leaves the node, after the next path has been picked. Actions run from the top down. Drag a card to change the order. Choose **+ Condition** on an action to run it only when its conditions are met.
+
+What you can do depends on the type:
+
+| Type | Actions |
+| --- | --- |
+| Text | `set to`, `append` (adds text to the end), `set to random` (picks one of the items you list, as `heads, tails`) |
+| Number | `set to`, `add`, `subtract`, `multiply by`, `divide by`, `set to random` (a whole number from one value to another) |
+| Boolean | `set to`, `and`, `or`, `not` (sets it to the opposite of the value) |
+| List | `set to`, `append` (adds an item), `remove` (takes an item out), `shuffle` (puts the items in random order) |
+
+Every type also has `set by function`, which, like the **ƒ Function** row in a condition, runs a function from the story's script. See [Scripts](/docs/advanced/scripts/).
+
+## Mathematical expressions
+
+A Number value in a condition or action can be an expression. Use `+`, `-`, `*`, `/` and brackets, and put variable names in double braces: `{{coins}} * 2 + 1`. You can also use these functions:
+
+| Write | Gives |
+| --- | --- |
+| `random(1, 6)` | A whole number from 1 to 6 |
+| `min(…, …)`, `max(…, …)` | The smallest or largest of the numbers |
+| `round(…)`, `floor(…)`, `ceil(…)` | The number rounded to the nearest, down or up |
+| `abs(…)` | The number without its minus sign |
+
+An action with an expression that can't be calculated, such as one that divides by zero, doesn't change its variable. A condition with such an expression is never met.
+
+## Meaning-based reply matching
+
+On a Text node, a condition on **response** can use `means` instead of `is`. Enter a phrase, such as `take me to the island`. The condition also matches replies with a similar meaning, such as `row me across to the island`.
+
+Sequill gives each phrase a percentage score for how close it is to the reader's reply. The node's closest `means` phrase matches, as long as its score is at least **Match at**.
+
+Once a path has a `means` condition, the Paths tab's **Reply matching** section adds two rows:
+
+- **Match at** sets this node's minimum. Leave it blank to use the story's, set in **Story settings** under **Replies**.
+- **Test reply** scores a reply you type against each phrase. The phrase that would win is highlighted, and those under the minimum are dimmed.
+
+<Shot id="conditions-meaning" alt="Reply matching with Match at 35% and Test reply row me across to the island, scoring three phrases. take me to the island wins at 54%, and take me home and how much is it are dimmed at 19% and 9%." />
+
+Choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English only. The Last Light, under **Examples** on the welcome screen, matches its first reply by meaning.

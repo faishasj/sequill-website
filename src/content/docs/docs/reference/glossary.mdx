@@ -1,0 +1,46 @@
+---
+title: Glossary
+description: Definitions of the terms used in Sequill and these docs.
+sidebar:
+  order: 4
+---
+
+| Term | Meaning |
+| --- | --- |
+| **Action** | A change to a variable that runs as the story enters or leaves a node, such as adding 1 to `coins`. See [Conditions and actions](/docs/state/conditions-and-actions/). |
+| **Anchor** | A node's name for custom CSS, unique in the story. Different from its **Name**, which only the editor shows. See [Style hooks](/docs/advanced/style-hooks/). |
+| **Auto** | The path type that moves on by itself once the node's text shows. |
+| **Branch** | One of the alternatives in conditional text. The first branch whose conditions are met shows. |
+| **Built-in variable** | A variable every story has, such as **response** or **visits**. It can be read but not deleted. |
+| **Canvas** | The editor's middle area, where you lay out a graph's nodes and draw its paths. |
+| **Choice** | An option the reader picks to move on, shown as a button under the text. Also the path type of nodes that wait for one. |
+| **Comment** | A note on the canvas for yourself. Readers never see it. |
+| **Condition** | A test, such as `coins ≥ 2`, that decides whether a path is followed, an action runs or a branch shows. |
+| **Conditional text** | Text in a node that shows only when its conditions are met. See [Conditional text](/docs/state/conditional-text/). |
+| **End node** | A node that ends the story after showing its text. |
+| **Explorer** | The sidebar view that lists the story's nodes, portals and variables. |
+| **Export** | A copy of the story as a web page readers play in their browser. See [Exporting your story](/docs/run-and-export/export/). |
+| **Fork** | A node with no text that sends the story down one of its paths by itself, by conditions or at random. See [Forks](/docs/structure/forks/). |
+| **Graph** | A set of nodes and the paths between them. Every story has a main graph, and each portal has a graph of its own. |
+| **Hook** | Anything on the story page that custom CSS can select, such as an anchor, a tag or the story's state. See [Style hooks](/docs/advanced/style-hooks/). |
+| **Inspector** | The panel on the right where you edit the selected node, in its **Content**, **Paths**, **Actions** and **Properties** tabs. |
+| **Link** | A choice written into a node's text, typed as `[[label]]`. See [Choices and links](/docs/structure/choices-and-links/). |
+| **Map** | A variable that holds several values, each under its own key. See [Maps](/docs/state/maps/). |
+| **Means** | A condition that matches a typed reply by its meaning rather than its exact words. |
+| **Node** | One part of a story: its text, with the paths that lead on from it. See [Nodes and paths](/docs/structure/nodes-and-paths/). |
+| **Path** | A connection from one node to another. The story follows the first path whose conditions are met. |
+| **Path type** | What a node waits for before it follows a path: **Text**, **Choice** or **Auto**. |
+| **Portal** | A section of a story in its own graph, which you can place on any graph. See [Portals](/docs/structure/portals/). |
+| **Portal entry** | The node where the story begins inside a portal. |
+| **Portal exit** | A node that returns the story from a portal to the graph that called it. |
+| **Problems** | The tab that lists errors and likely mistakes in your story. See [Problems](/docs/run-and-export/problems/). |
+| **Response** | The built-in variable holding the reader's last reply or choice. |
+| **Run** | The tab where you play your story as you write it. See [Testing your story](/docs/run-and-export/run/). |
+| **Script** | JavaScript that runs on the story page. See [Scripts](/docs/advanced/scripts/). |
+| **Start node** | The node where the story begins. |
+| **Tag** | A name you give to a node or to some of its text, so custom CSS can style it. |
+| **Text** | The path type that waits for the reader to type a reply. |
+| **Theme** | The look of a story's page, such as **Inkwell** or **Gloam**. Custom CSS loads after it. |
+| **Typewriter** | A story setting that types new text out on the page instead of showing it at once. |
+| **Variable** | A named value the story keeps track of, such as `coins`. See [Variables](/docs/state/variables/). |
+| **Weight** | How likely a random fork's path is to be picked, compared with its other paths. |

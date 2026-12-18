@@ -1,0 +1,46 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "fog",
+  "errorMessages": ["Sorry, I didn't get that."],
+  "replaceNode": false,
+  "variables": [
+    { "id": "v-lantern", "name": "lantern", "type": "BOOLEAN", "initialValue": false }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "fog",
+      "type": "GraphNode",
+      "position": { "x": 0, "y": 0 },
+      "width": 300,
+      "height": 200,
+      "data": {
+        "isStartNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            { "type": "paragraph", "children": [{ "text": "The ferry slides out into the fog." }] },
+            {
+              "type": "conditional",
+              "children": [
+                {
+                  "type": "branch",
+                  "conditions": [{ "id": "c-lantern", "connective": "AND", "variable": "v-lantern", "comparator": "EQUAL_TO", "value": true }],
+                  "children": [{ "type": "paragraph", "children": [{ "text": "Your lantern throws a ring of light on the water." }] }]
+                },
+                {
+                  "type": "branch",
+                  "conditions": [],
+                  "children": [{ "type": "paragraph", "children": [{ "text": "You can't see past the rail." }] }]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": []
+}

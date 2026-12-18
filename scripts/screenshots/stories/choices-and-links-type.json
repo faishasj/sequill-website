@@ -1,0 +1,41 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 320,
+      "height": 130,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferry's horn sounds across the quay."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": []
+}

@@ -1,0 +1,141 @@
+{
+  "title": "The Door",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "A door stands at the end of the corridor. Light shows under it."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "open",
+              "label": "Open the door"
+            },
+            {
+              "id": "walk",
+              "label": "Walk away"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "room",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": -70
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The room beyond is full of candles, all lit."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "away",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": 110
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You leave the light behind you."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-room",
+      "source": "start",
+      "target": "room",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-open",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "open"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-away",
+      "source": "start",
+      "target": "away",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-walk",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "walk"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+---
+title: Scripts
+description: "Scripts extend Sequill's built-in functionality with custom JavaScript."
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+Use a script when the built-in conditions and actions can't express what you need, such as a dice roll with its own rules or a health bar drawn on the page. Most stories don't need one.
+
+## Edit the script
+
+1. Start a run (<Keys k="Mod+R" />).
+2. Choose **Script** in the Run tab's strip.
+
+**Edit script** in **Story settings**, under **Script**, opens the same pane.
+
+<Shot id="scripts-pane" alt="The Run tab playing Dungeon of DOOM.EXE in the Bitquest theme, with the Script pane beside it. The script defines roll, isWounded and rankHero. On the page, under the title, the script has drawn an HP bar reading 10/10 and two buttons, TAKE SWORD and PROCEED." />
+
+The script runs once on the story page, before the story starts. At that point the page's elements, such as `#title` and `#output`, exist, but no node's text is on it yet. Scripts work with the story through the `sequill` object.
+
+When you stop typing for a second, or leave the script editor, the Run tab reloads with the new script and keeps your place in the story. **Restart run** and **Go to node…** run the script again too.
+
+Dungeon of DOOM.EXE, under **Examples** on the welcome screen, shows everything on this page in use. The [Scripting API reference](/docs/reference/scripting-api/) lists every function, event and value in detail.
+
+## Define custom functions
+
+Use `sequill.define(name, fn)` to add a function your story can call. For example, `roll(2, 3)` below rolls two three-sided dice and returns their total.
+
+1. In the **Script** pane, type:
+
+   ```js
+   sequill.define("roll", (count, sides) => {
+     let total = 0;
+     for (let i = 0; i < count; i++) total += Math.floor(sequill.random() * sides) + 1;
+     return total;
+   });
+   ```
+
+2. Select the node where the reader gets hit, and open its **Actions** tab (<Keys k="Alt+A" />).
+3. Choose **+ Action** under **On enter**.
+4. Pick the Number variable `hp`, then `subtract`, and type `roll(2, 3)` as the value.
+
+Each time the story reaches the node, `hp` goes down by a new roll.
+
+Function names can contain letters, digits and `_`, but can't begin with a digit. Don't reuse a name the app already has (`min`, `max`, `round`, `floor`, `ceil`, `abs`, `random`): the app's own function wins.
+
+## Use functions in conditions and actions
+
+| Used in | Gets | Must return |
+| --- | --- | --- |
+| A Number value, such as `roll(2, 3)` or `{{gold}} + bonus({{level}})` | The numbers written between its brackets | A number |
+| The `set by function` action | The variable's current value | A value of the variable's type: text, a number, `true` or `false`, or a list of text |
+| A condition's **ƒ Function** row | Nothing | `true` for the condition to be met |
+
+For `set by function`, pick the action, then the function. For a condition, choose **ƒ Function** at the end of the variable menu, then the function. Function conditions work wherever [conditions](/docs/state/conditions-and-actions/) do: on paths, on actions and on conditional text.
+
+<Shot id="scripts-condition" alt="Conditional text in the Content tab: a branch labelled if ƒ isWounded showing You limp in, clutching your side, then an otherwise branch showing You stride in without a scratch." />
+
+The function pickers and the Problems tab only recognise functions defined with a quoted name, as in `sequill.define("roll", …)`, so don't build names while the script runs.
+
+Functions get copies of their arguments, and the story keeps a copy of what they return. Changing an argument inside a function doesn't change the story.
+
+## Story events
+
+Use `sequill.on(event, fn)` to run `fn` when the page changes:
+
+- `"render"` runs after every change to the page, with one argument: `{ nodeId, anchor, tags, state }` for the current node. `state` is the page's `data-state`, such as `"text"` or `"ended"`.
+- `"entry"` runs as each node's text is added to the page, with the entry's element and `{ nodeId, anchor, tags }`. It runs before **Typewriter** starts typing, so anything you add to the element types out with the text.
+
+`anchor` and `tags` are what the node's **Properties** tab sets (see [Style hooks](/docs/advanced/style-hooks/)), so a script can pick out a scene the same way CSS does:
+
+```js
+// A line under every node tagged clue.
+sequill.on("entry", (element, node) => {
+  if (!node.tags.includes("clue")) return;
+  const note = document.createElement("p");
+  note.textContent = "You note this down.";
+  element.append(note);
+});
+```
+
+`"render"` can run before the typewriter has finished. Redrawing the page, as **Step back** does, runs `"entry"` again for every entry on the page.
+
+## Read and update variables
+
+- `sequill.get(name)` returns a copy of a variable's value, by the name you'd write in `{{…}}`: a story variable, or **response**, **last node**, **next node**, **visits** or **turns** as `response`, `lastNode`, `nextNode`, `visits` and `turns`. At the top of the script, before the story starts, it returns `undefined`.
+- `sequill.set(name, value)` changes a story [variable](/docs/state/variables/), as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
+- `sequill.reply(text)` replies as the reader: on a Choice node, it picks the choice whose label is `text`.
+- `sequill.restart()` starts the story over, as the page's **Restart** button does.
+- `sequill.random()` returns a number from 0 up to 1, like `Math.random()`.
+
+Dungeon of DOOM.EXE uses these to draw a health bar (`"render"` and `get`), heal the hero with a potion (`set`) and add buttons that type a command (`reply`).
+
+**Step back** restores the story's variables, but not values the script keeps in its own JavaScript variables.
+
+## Error handling
+
+- Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply` and `restart` throw an error inside one: return the value and use `set by function` instead.
+- If a function is missing, throws an error or returns the wrong type, its action changes nothing and its condition isn't met.
+- In the Run tab, errors are counted on **Script** and listed in the pane under **Errors**, as in `roll(): sides is not defined`. In an export they go to the browser's console.
+- A syntax error stops the script from running, but the story still plays without its functions.
+- The Problems tab lists syntax errors under **Script**, and warns about functions that nodes call but the script doesn't define.

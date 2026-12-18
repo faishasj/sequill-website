@@ -1,5 +1,538 @@
-/* Starlight theming. Fleshed out to match the Docs mockup later. */
-:root {
-  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
-  --sl-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+/*
+ * Starlight, drawn as the Docs mockup: the app's colours (tokens.css, light or
+ * dark by the reader's setting), square corners, IBM Plex Mono for the chrome
+ * and headings and Plex Sans for prose. Starlight's own styles sit in cascade
+ * layers, so these plain rules win over them.
+ */
+@import "./tokens.css";
+
+:root,
+:root[data-theme="light"] {
+  --sl-font: var(--sq-font-sans);
+  --sl-font-mono: var(--sq-font-mono);
+
+  --sl-color-white: var(--sq-text);
+  --sl-color-gray-1: var(--sq-text);
+  --sl-color-gray-2: var(--sq-text-body);
+  --sl-color-gray-3: var(--sq-text-muted);
+  --sl-color-gray-4: var(--sq-text-muted);
+  --sl-color-gray-5: var(--sq-border-strong);
+  --sl-color-gray-6: var(--sq-raised);
+  --sl-color-gray-7: var(--sq-panel);
+  --sl-color-black: var(--sq-panel);
+
+  --sl-color-accent-low: var(--sq-raised);
+  --sl-color-accent: var(--sq-link);
+  --sl-color-accent-high: var(--sq-link);
+  --sl-color-text: var(--sq-text-body);
+  --sl-color-text-accent: var(--sq-link);
+  --sl-color-text-invert: var(--sq-on-selection);
+  --sl-color-bg: var(--sq-canvas);
+  --sl-color-bg-nav: var(--sq-chrome);
+  --sl-color-bg-sidebar: var(--sq-canvas);
+  --sl-color-bg-inline-code: var(--sq-raised);
+  --sl-color-bg-accent: var(--sq-selection);
+  --sl-color-hairline-light: var(--sq-border);
+  --sl-color-hairline: var(--sq-border);
+  --sl-color-hairline-shade: var(--sq-border);
+  --sl-color-backdrop-overlay: var(--sq-canvas);
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
+
+  --sl-nav-height: 3.75rem;
+  --sl-nav-pad-x: 1.5rem;
+  --sl-sidebar-width: 17.5rem;
+  --sl-sidebar-pad-x: 1.25rem;
+  --sl-content-width: 48rem;
+  --sl-content-pad-x: 1.5rem;
+  --sl-text-code: 0.875rem;
+  --sl-line-height: 1.7;
+}
+
+body {
+  background: var(--sq-canvas);
+}
+
+/* Header: the window's chrome, ruled off by a 2px line. */
+header.header {
+  border-bottom: 2px solid var(--sq-border);
+}
+
+site-search {
+  width: 100%;
+}
+
+site-search button[data-open-modal] {
+  font-family: var(--sq-font-mono);
+}
+
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    max-width: none;
+    height: 36px;
+    gap: 10px;
+    padding: 0 12px;
+    background: var(--sq-panel);
+    border: 2px solid var(--sq-border-strong);
+    border-radius: 0;
+    color: var(--sq-text-muted);
+    font-size: 13px;
+  }
+
+  site-search button[data-open-modal]:hover {
+    border-color: var(--sq-text-muted);
+    color: var(--sq-text);
+  }
+
+  site-search button > kbd {
+    border-radius: 0;
+    background: var(--sq-raised);
+    color: var(--sq-text-muted);
+    font-family: var(--sq-font-mono);
+  }
+}
+
+site-search dialog {
+  border-radius: 0;
+  border: 2px solid var(--sq-border-strong);
+  background: var(--sq-panel);
+}
+
+/* Sidebar: caps group labels with ▾ / ▸, 28px rows, the current page in the app's selection colour. */
+.sidebar-pane {
+  border-inline-end: 0;
+  font-family: var(--sq-font-mono);
+}
+
+.sidebar-content {
+  padding-top: 28px;
+}
+
+/* Room under the last link. A spacer rather than padding: Safari leaves a scroll box's end
+   padding out of what it scrolls when the content overflows it, as the sidebar's does. */
+.sidebar-content::after {
+  content: "";
+  flex-shrink: 0;
+  height: 160px;
+  padding-bottom: 0;
+}
+
+.sidebar-content ul.top-level > li + li {
+  margin-top: 22px;
+}
+
+.sidebar-content summary {
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 10px 8px;
+}
+
+.sidebar-content summary .caret {
+  display: none;
+}
+
+.sidebar-content summary::before {
+  content: "▸";
+  color: var(--sq-text-muted);
+  font-size: 11px;
+}
+
+.sidebar-content [open] > summary::before {
+  content: "▾";
+}
+
+.sidebar-content .group-label .large {
+  color: var(--sq-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sidebar-content ul ul li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sidebar-content a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 0;
+  color: var(--sq-text);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sidebar-content a:hover {
+  background: var(--sq-hover);
+  color: var(--sq-text);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background: var(--sq-selection);
+  color: var(--sq-on-selection);
+  font-weight: 600;
+}
+
+/* The article: Plex Sans prose, mono headings. */
+.sl-markdown-content {
+  color: var(--sq-text-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.sl-markdown-content :is(h2, h3, h4, h5, h6) {
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content h2 {
+  margin-top: 2.25em;
+  font-size: 24px;
+}
+
+.sl-markdown-content h3 {
+  font-size: 19px;
+}
+
+.sl-markdown-content :is(strong, b) {
+  color: var(--sq-text);
+  font-weight: 600;
+}
+
+.sl-markdown-content a {
+  color: var(--sq-link);
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:hover {
+  color: var(--sq-link-hover);
+}
+
+.sl-markdown-content :not(pre) > code {
+  padding: 1px 5px;
+  border: 1px solid var(--sq-border);
+  border-radius: 0;
+  background: var(--sq-raised);
+  color: var(--sq-text);
+}
+
+/* Keys, as the app draws them: a 2px box around each. */
+.sl-markdown-content kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border: 2px solid var(--sq-border-strong);
+  border-radius: 0;
+  background: var(--sq-panel);
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sl-markdown-content :is(table, th, td) {
+  border-color: var(--sq-border);
+}
+
+/* Starlight drops the outer cells' side padding, which only suits a table without a header fill. */
+.sl-markdown-content :is(th, td):first-child {
+  padding-inline-start: 12px;
+}
+
+.sl-markdown-content :is(th, td):last-child {
+  padding-inline-end: 12px;
+}
+
+.sl-markdown-content th {
+  background: var(--sq-raised);
+  font-family: var(--sq-font-mono);
+  font-size: 13px;
+}
+
+.sl-markdown-content blockquote {
+  border-inline-start: 4px solid var(--sq-border-strong);
+}
+
+/* Code blocks: square, ruled like the app's panels. */
+.expressive-code {
+  --ec-brdRad: 0;
+  --ec-brdWd: 2px;
+  --ec-brdCol: var(--sq-border-strong);
+  --ec-frm-edBg: var(--sq-panel);
+  --ec-frm-trmBg: var(--sq-panel);
+  --ec-frm-edActTabBg: var(--sq-panel);
+  --ec-frm-edTabBarBg: var(--sq-raised);
+  --ec-frm-edTabBarBrdBtmCol: var(--sq-border-strong);
+  --ec-frm-trmTtbBg: var(--sq-raised);
+  --ec-frm-frameBoxShdCssVal: none;
+  --ec-codeFontFml: var(--sq-font-mono);
+  --ec-uiFontFml: var(--sq-font-mono);
+}
+
+/* Asides: a tip is a plain box; a caution is amber with the warning diamond. */
+.starlight-aside {
+  padding: 14px 16px;
+  border: 2px solid var(--sq-border);
+  border-radius: 0;
+  background: var(--sq-panel);
+  color: var(--sq-text-body);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.starlight-aside__title {
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.starlight-aside__icon {
+  display: none;
+}
+
+/* A tip reads as one line: a bulb and its title, then the text. */
+.starlight-aside--tip {
+  --aside-colour: var(--sq-magenta);
+  border-color: var(--aside-colour);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+/* Block, not Starlight's flex: a flex title takes its baseline from the bulb, so "Tip" would sit above the text. */
+.starlight-aside--tip .starlight-aside__title {
+  display: block;
+  margin: 0;
+}
+
+.starlight-aside--tip .starlight-aside__content {
+  margin: 0;
+  flex: 1 1 20em;
+}
+
+.starlight-aside--note .starlight-aside__title {
+  color: var(--sq-link);
+}
+
+.starlight-aside--caution,
+.starlight-aside--danger {
+  --aside-colour: var(--sq-amber);
+  border-color: var(--aside-colour);
+  background: var(--sq-panel);
+}
+
+.starlight-aside--danger {
+  --aside-colour: var(--sq-red);
+}
+
+.starlight-aside--tip .starlight-aside__title::before {
+  content: "";
+  display: inline-block;
+  /* pixelarticons' solid lightbulb, at 18px so its pixels stay whole on a 2x screen. */
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  vertical-align: -4px;
+  background: var(--aside-colour);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 22H9v-4h6v4Zm0-16h2v2h2v6h-2v2H7v-2H5V8h2V6h2V4h6v2ZM3 12H0v-2h3v2Zm21 0h-3v-2h3v2ZM5 6H3V4h2v2Zm16 0h-2V4h2v2ZM3 4H1V2h2v2Zm20 0h-2V2h2v2ZM13 3h-2V0h2v3Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Keys sit inline: Starlight's spacing between neighbouring elements would lift a line that has two. */
+.sl-markdown-content kbd {
+  margin: 0 0.15em;
+  white-space: nowrap;
+}
+
+.starlight-aside--caution .starlight-aside__title::before,
+.starlight-aside--danger .starlight-aside__title::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 8px;
+  vertical-align: -2px;
+  background: var(--aside-colour);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+:root[data-theme="light"] .starlight-aside--caution {
+  background: #fff8dc;
+}
+
+:root[data-theme="light"] .starlight-aside--tip {
+  background: #fbeefa;
+}
+
+/* On this page: a 2px rule beside each link, dark beside the current one. */
+starlight-toc h2,
+mobile-starlight-toc summary {
+  font-family: var(--sq-font-mono);
+}
+
+.right-sidebar-panel starlight-toc h2 {
+  margin-bottom: 12px;
+  color: var(--sq-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.right-sidebar-panel starlight-toc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.right-sidebar-panel starlight-toc a {
+  border-radius: 0;
+  padding: 0 0 0 10px !important;
+  text-decoration: none;
+  border-left: 2px solid var(--sq-border);
+  color: var(--sq-text-muted);
+  font-family: var(--sq-font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.right-sidebar-panel starlight-toc a:hover {
+  color: var(--sq-text);
+}
+
+.right-sidebar-panel starlight-toc a[aria-current="true"] {
+  border-left-color: var(--sq-text);
+  color: var(--sq-text);
+  font-weight: 600;
+}
+
+/* No rules between the title and the article, or beside On this page. */
+.content-panel + .content-panel {
+  border-top: 0;
+}
+
+.right-sidebar {
+  border-inline-start: 0;
+}
+
+/* Phones and tablets: the menu button and the page's contents bar. */
+.sl-menu-button,
+:root[data-theme="light"] .sl-menu-button {
+  border: 2px solid var(--sq-border-strong);
+  border-radius: 0;
+  background: var(--sq-panel);
+  box-shadow: none;
+  color: var(--sq-text);
+}
+
+.sl-menu-button:has(~ :popover-open),
+:root[data-theme="light"] .sl-menu-button:has(~ :popover-open) {
+  background: var(--sq-selection);
+  color: var(--sq-on-selection);
+}
+
+mobile-starlight-toc nav {
+  border-bottom: 2px solid var(--sq-border);
+  background: var(--sq-chrome);
+}
+
+mobile-starlight-toc .toggle {
+  border-radius: 0;
+}
+
+mobile-starlight-toc .dropdown {
+  border-radius: 0;
+  border: 2px solid var(--sq-border-strong);
+}
+
+/* Expressive Code's copy button, square like everything else. */
+.expressive-code .copy button,
+.expressive-code .copy button div {
+  border-radius: 0;
+}
+
+/* A heading's link icon sits a space after it, not against its last letter. */
+.sl-markdown-content .sl-heading-wrapper {
+  --sl-anchor-icon-space: 0;
+}
+
+.sl-markdown-content .sl-anchor-link {
+  margin-inline-start: 0.5em;
+}
+
+/* Docs home: Getting started rows, split by rules. */
+.link-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sq-border);
+}
+
+.link-row:last-child {
+  border-bottom: none;
+}
+
+.link-row svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  fill: var(--sq-text-muted);
+}
+
+.link-row a {
+  color: var(--sq-link);
+  font-size: 17px;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.link-row a:hover {
+  color: var(--sq-link-hover);
+}
+
+.link-row p {
+  margin: 2px 0 0;
+  color: var(--sq-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Docs home: Explore Sequill cards. */
+.sl-markdown-content .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.sl-markdown-content .card-grid > .card {
+  margin: 0;
+  padding: 16px 18px;
+  border: 2px solid var(--sq-border);
+  background: var(--sq-panel);
+}
+
+.sl-markdown-content .card > * {
+  margin: 0;
+}
+
+.sl-markdown-content .card > .card-title {
+  margin-bottom: 6px;
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+  font-weight: 600;
 }

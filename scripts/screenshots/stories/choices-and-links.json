@@ -1,0 +1,204 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 320,
+      "height": 130,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferry's horn sounds across the quay. You could "
+                },
+                {
+                  "type": "link",
+                  "id": "follow",
+                  "children": [
+                    {
+                      "text": "board now"
+                    }
+                  ]
+                },
+                {
+                  "text": ", or "
+                },
+                {
+                  "type": "link",
+                  "id": "wait",
+                  "children": [
+                    {
+                      "text": "wait for the next one"
+                    }
+                  ]
+                },
+                {
+                  "text": ". Or call out."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "ignoreCapitalisation": true,
+          "ignorePunctuation": true
+        }
+      }
+    },
+    {
+      "id": "woods",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": -80
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You hurry up the gangway as the ropes come in."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "night",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": 70
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferry pulls away. The quay goes quiet."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "call",
+      "type": "GraphNode",
+      "position": {
+        "x": 440,
+        "y": 220
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferryman waves from the deck."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-woods",
+      "source": "start",
+      "target": "woods",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c3",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "follow",
+            "choice": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-night",
+      "source": "start",
+      "target": "night",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c4",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "wait",
+            "choice": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-call",
+      "source": "start",
+      "target": "call",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c5",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "CONTAINS",
+            "value": "hello"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+---
+title: Exporting your story
+description: Exporting turns your story into a web page that readers play in their browser, without installing Sequill. Share it as one HTML file, or upload it to any web host.
+sidebar:
+  order: 3
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+## Export your story
+
+1. Open the **Export** view from the activity bar, or press <Keys k="Mod+E" />.
+
+   <Shot id="export-view" alt="The Export view for The Ferry: Format set to HTML file, then Contains listing the theme Gloam, 4 lines of custom CSS, no script, Typewriter off and Progress remembered, above the Export story… button." />
+
+2. Choose a **Format**: **HTML file** or **ZIP**.
+3. Choose **Export story…**, then where to save it. The file is named after the story's title.
+
+After an export, the Export view shows when it happened and where the file is. Choose **Reveal in Finder** (**Show in folder** on Windows and Linux) to open its folder. The next export suggests the same folder.
+
+## Export formats
+
+| Format | Creates | Choose it to |
+| --- | --- | --- |
+| **HTML file** | One self-contained page with the story, its theme, fonts, pictures, custom CSS and script | Share a single file |
+| **ZIP** | The same story as separate files, listed in the Export view | Edit the [custom CSS](/docs/advanced/custom-css/) or [script](/docs/advanced/scripts/) after exporting |
+
+<Shot id="export-zip" alt="The Format field set to ZIP, listing The Ferry.zip with index.html, css/theme.css, css/style.css and js/index.js." />
+
+- `index.html` is the page readers open.
+- `css/theme.css` is the theme, and `css/style.css` your custom CSS, when the story has some.
+- `js/index.js` plays the story, and `js/script.js` is your script, when the story has one.
+- `js/meaning.js` is the model that matches typed replies by meaning, when a path uses it.
+
+Sequill remembers the format for each saved story. Set the default format for new stories with **Export format** under **Settings…** (<Keys k="Mod+," />) › **Defaults**.
+
+## Export settings
+
+**Contains** shows which settings the export includes: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning. Click a row to change that setting in **Story settings**.
+
+If the **Problems** tab has errors, a line above the button says how many, as in `2 errors can stop the run.` Choose **Show problems** to see them. You can still export a story with errors, but they may stop readers from getting through it. See [Problems](/docs/run-and-export/problems/).
+
+## Reader experience
+
+An exported story plays in the reader's browser just as it does in the Run tab.
+
+<Shot id="export-page" alt="The Ferry exported as an HTML file and open in a browser window, in the Gloam theme: the ferryman's line and the choice Pay the fare dimmed, the crossing, then The far shore comes out of the fog. and Restart." />
+- **Progress.** The story saves the reader's place in their browser after every step, unless you turn off **Remember progress**. When readers open it again in the same browser, they continue from where they left off. If you export a new version, a reader's save carries over as long as the node they stopped at still exists; otherwise they start from the beginning.
+- **Restart.** The story's **Restart** button clears the saved place and starts the story over.
+- **Typewriter.** With **Typewriter** on, new text types out, and a click or key shows it all at once. Readers who turn on reduced motion in their system settings see the text at once.
+
+**Remember progress** and **Typewriter** are under **Reader** in **Story settings**.
+
+## Share and publish
+
+Exported stories play without an internet connection or a server of their own. Open one in a browser to play it, send the HTML file to someone, or upload it to any web host. For a ZIP, unzip it and upload its contents with the folder structure unchanged, keeping `index.html` beside the `css` and `js` folders.

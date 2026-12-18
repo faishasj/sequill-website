@@ -1,0 +1,170 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 300,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isStartNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The ferryman holds out a hand for the coin. “Where to?”"
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "ignoreCapitalisation": true,
+          "ignorePunctuation": true
+        }
+      }
+    },
+    {
+      "id": "island",
+      "type": "GraphNode",
+      "position": {
+        "x": 420,
+        "y": -60
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "AUTO",
+        "picture": "",
+        "delay": 1500,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The boat slides out into the fog. Nobody speaks."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shore",
+      "type": "GraphNode",
+      "position": {
+        "x": 800,
+        "y": -60
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The island rises out of the water, black and silent."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "home",
+      "type": "GraphNode",
+      "position": {
+        "x": 420,
+        "y": 160
+      },
+      "width": 260,
+      "height": 110,
+      "data": {
+        "pathType": "TEXT",
+        "picture": "",
+        "isEndNode": true,
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "He shrugs, and rows you back to the quay."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-island",
+      "source": "start",
+      "target": "island",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c1",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "the island"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-home",
+      "source": "start",
+      "target": "home",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c2",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "CONTAINS_WORD",
+            "value": "home"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-shore",
+      "source": "island",
+      "target": "shore",
+      "type": "GraphPath",
+      "data": {
+        "conditions": []
+      }
+    }
+  ]
+}

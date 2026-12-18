@@ -1,0 +1,103 @@
+---
+import Search from "virtual:starlight/components/Search";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Wordmark from "../Wordmark.astro";
+import { LINKS } from "../../data/links";
+import { toLocale, useTranslations } from "../../i18n";
+
+/**
+ * The docs header: the wordmark with a DOCS tag, the search field, then Home,
+ * GitHub and Download. Phones keep the wordmark and search; Starlight's menu
+ * button sits beside them.
+ */
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const home = getRelativeLocaleUrl(locale, "");
+const docs = getRelativeLocaleUrl(locale, "docs/");
+---
+
+<div class="header">
+  <a class="title" href={docs}>
+    <Wordmark scale={2} />
+    <span class="tag">{t("docs.tag")}</span>
+  </a>
+  <div class="search print:hidden"><Search /></div>
+  <nav class="links sl-hidden md:sl-flex print:hidden" aria-label={t("nav.label")}>
+    <a href={home}>{t("docs.home")}</a>
+    <a href={LINKS.github}>{t("nav.github")}</a>
+    <a class="download" href={LINKS.download}>{t("nav.download")}</a>
+  </nav>
+</div>
+
+<style>
+  .header {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .title {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--sq-text);
+    text-decoration: none;
+  }
+
+  .title svg {
+    width: 103px;
+    height: 18px;
+  }
+
+  .tag {
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
+    background: var(--sq-text);
+    color: var(--sq-chrome);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .search {
+    flex: 1 1 280px;
+    max-width: 460px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .links {
+    margin-left: auto;
+    gap: 20px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .links a {
+    color: var(--sq-text);
+    text-decoration: none;
+  }
+
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .download {
+    padding: 2px 8px;
+    background: var(--sq-selection);
+    color: var(--sq-on-selection) !important;
+  }
+
+  @media (min-width: 50rem) {
+    .search {
+      justify-content: flex-start;
+    }
+  }
+</style>

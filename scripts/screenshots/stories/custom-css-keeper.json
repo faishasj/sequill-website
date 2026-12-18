@@ -1,0 +1,163 @@
+{
+  "title": "The Keeper",
+  "blurb": "",
+  "theme": "inkwell",
+  "customCss": "/* A plain sans-serif face for the whole page. */\nbody {\n  font-family: system-ui, sans-serif;\n}\n\n/* Choices side by side, as solid boxes. */\n#buttons {\n  flex-direction: row;\n  flex-wrap: wrap;\n}\n\n#buttons button {\n  border: none;\n  border-radius: 6px;\n  background: #1a1a1a;\n  color: #ffffff;\n}\n\n#buttons button:hover {\n  background: #444444;\n}",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [
+    {
+      "id": "v-oil",
+      "name": "oil",
+      "type": "NUMBER",
+      "initialValue": 3
+    }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 260,
+      "height": 120,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "anchor": "stairs",
+        "tags": [
+          "dark"
+        ],
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The lamp at the top of the lighthouse has gone out. A ship's lights are moving closer."
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You have {{oil}} flasks of oil."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "climb",
+              "label": "Climb the stairs"
+            },
+            {
+              "id": "wait",
+              "label": "Wait for morning"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "climb",
+      "type": "GraphNode",
+      "position": {
+        "x": 360,
+        "y": -80
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The lamp catches, and the ship turns away from the rocks."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "type": "GraphNode",
+      "position": {
+        "x": 360,
+        "y": 110
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "Morning comes grey and quiet."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-climb",
+      "source": "start",
+      "target": "climb",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-climb",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "climb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-wait",
+      "source": "start",
+      "target": "wait",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-wait",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "wait"
+          }
+        ]
+      }
+    }
+  ]
+}
