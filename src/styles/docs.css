@@ -292,7 +292,9 @@ site-search dialog {
   gap: 4px 10px;
 }
 
+/* Block, not Starlight's flex: a flex title takes its baseline from the bulb, so "Tip" would sit above the text. */
 .starlight-aside--tip .starlight-aside__title {
+  display: block;
   margin: 0;
 }
 
