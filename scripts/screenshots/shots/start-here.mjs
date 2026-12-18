@@ -164,6 +164,15 @@ export default [
       const canvas = await editor.canvas();
       const start = await editor.node("inkwell-n1");
       if (start.y < canvas.y + 16) await editor.pan(0, canvas.y + 16 - start.y);
+      // Numbered as the page's list under the shot reads.
+      await editor.annotate([
+        { selector: 'nav[aria-label="Activity"]', n: 1, at: "bl" },
+        { selector: 'aside[aria-label="Explorer"]', n: 2, at: "br" },
+        { selector: ".react-flow", n: 3, at: "tr" },
+        { selector: 'section[aria-label="Panel"]', n: 4, at: "br" },
+        { selector: "aside[data-inspector]", n: 5, at: "br" },
+        { selector: "footer", n: 6, at: "c" },
+      ]);
       return null;
     },
   },

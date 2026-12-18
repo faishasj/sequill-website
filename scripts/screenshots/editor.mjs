@@ -58,6 +58,13 @@ function stubBridge(userData) {
     {
       get: (_, key) => {
         if (key === "openStory") return async () => window.__openStory ?? null;
+        // Keeps what Export story… would write, so a shot can show the exported page.
+        if (key === "exportStory") {
+          return async (files, title) => {
+            window.__exported = files;
+            return { filePath: `/Stories/${title}.html` };
+          };
+        }
         if (key in results) return async () => results[key];
         // Calls Electron sends without waiting: React effects return them, so a Promise would break unmounting.
         if (/^(set|update)[A-Z]|^autosaveStoryOnClose$/.test(key)) return () => undefined;

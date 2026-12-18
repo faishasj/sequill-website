@@ -71,6 +71,36 @@ export default [
     },
   },
   {
+    id: "export-page",
+    async take(editor) {
+      const { page } = editor;
+      await editor.openExample("bitquest");
+      await exportView(editor);
+      await page.getByRole("button", { name: "Export story…" }).click();
+      await page.waitForFunction(() => window.__exported);
+      const { html } = await page.evaluate(() => window.__exported);
+      const dark = await page.evaluate(() => matchMedia("(prefers-color-scheme: dark)").matches);
+      const chrome = dark
+        ? { bar: "#2b2b2b", field: "#1c1c1c", text: "#b8b8b2", dot: "#4a4a4a", edge: "#454545" }
+        : { bar: "#e8e6e1", field: "#ffffff", text: "#55554f", dot: "#c4c1b9", edge: "#b9b5ab" };
+      // The exported file in a plain browser window, as a reader opens it.
+      await page.setContent(`<!doctype html><html><body style="margin:0;background:transparent">
+        <div id="window" style="width:1000px;border:1px solid ${chrome.edge};background:${chrome.bar};font:13px system-ui,sans-serif">
+          <div style="height:40px;display:flex;align-items:center;gap:8px;padding:0 14px">
+            <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
+            <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
+            <span style="margin-left:16px;flex:1;height:24px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:${chrome.field};color:${chrome.text}">Dungeon of DOOM.EXE.html</span>
+          </div>
+          <iframe id="story" style="display:block;width:1000px;height:520px;border:0;background:#fff"></iframe>
+        </div></body></html>`);
+      await page.evaluate((html) => { document.getElementById("story").srcdoc = html; }, html);
+      // Let the opening type out.
+      await page.waitForTimeout(6000);
+      return editor.around("#window", 0);
+    },
+  },
+  {
     id: "export-zip",
     async take(editor) {
       await editor.openExample("bitquest");

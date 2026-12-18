@@ -148,6 +148,39 @@ function editorSteps(page) {
         addEventListener("mousemove", (e) => Object.assign(pointer.style, { left: `${e.clientX - 1}px`, top: `${e.clientY - 1}px` }), true);
       });
     },
+    /**
+     * Numbers parts of the window for a shot whose text lists them: each mark puts a numbered badge
+     * inside the first element matching `selector`, at a corner (`tl`, `tr`, `bl`, `br`), the
+     * middle of its left (`l`) or right (`r`) edge, or its centre (`c`).
+     */
+    async annotate(marks) {
+      await page.evaluate((marks) => {
+        for (const { selector, n, at } of marks) {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          const size = Math.min(26, box.height - 4);
+          const inset = Math.min(10, (box.width - size) / 2, (box.height - size) / 2);
+          const left = at.includes("r")
+            ? box.right - size - inset
+            : at === "c"
+              ? box.left + (box.width - size) / 2
+              : box.left + inset;
+          const top = at.includes("t")
+            ? box.top + inset
+            : at.includes("b")
+              ? box.bottom - size - inset
+              : box.top + (box.height - size) / 2;
+          const badge = document.createElement("div");
+          badge.textContent = String(n);
+          Object.assign(badge.style, {
+            position: "fixed", left: `${left}px`, top: `${top}px`, width: `${size}px`, height: `${size}px`,
+            display: "grid", placeItems: "center", boxSizing: "border-box", zIndex: 99999, pointerEvents: "none",
+            background: "#f5d547", color: "#141414", border: "2px solid #141414",
+            font: `700 ${Math.round(size * 0.55)}px "IBM Plex Mono", monospace`,
+          });
+          document.body.append(badge);
+        }
+      }, marks);
+    },
     /** The inspector, down to the end of what it shows. */
     async inspector() {
       return page.evaluate(() => {
