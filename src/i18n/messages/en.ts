@@ -38,7 +38,7 @@ const en = {
     "A single engine for choice-driven adventures, branching narratives, chat fiction, and visual novels. Build the story you want without committing to a particular format. It remembers every choice, action, and variable, so the story can respond to everything that came before.",
   "engine.link": "How stories work →",
   "engine.label":
-    "Four stories made in Sequill: a choice-based story, a text adventure, a chat story and a visual novel",
+    "Four stories made in Sequill, each in one of its themes: a choice-based story in Inkwell, a text adventure in Phosphor, a chat story in Bubble and a visual novel in Spotlight",
   "engine.choice.title": "Choice-based story",
   "engine.choice.text": "The baby monitor crackles. Someone upstairs is singing to the child.",
   "engine.choice.option1": "Go upstairs",
@@ -52,8 +52,9 @@ const en = {
   "engine.chat.message2": "i think someone’s in the house",
   "engine.chat.reply": "who is this?",
   "engine.novel.title": "Visual novel",
-  "engine.novel.speaker": "Mara",
-  "engine.novel.line": "You came back. I didn’t think you would.",
+  "engine.novel.line": "“You came back,” Mara says. “I didn’t think you would.”",
+  "engine.novel.storyTitle": "The Return",
+  "engine.novel.restart": "Restart",
 
   "play.heading": "See how it plays as you build.",
   "play.body":

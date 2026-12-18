@@ -1,9 +1,12 @@
 ---
+import "@fontsource/vt323/latin-400.css";
+import "@fontsource/noto-sans/latin-500.css";
 import { toLocale, useTranslations } from "../i18n";
 
 /**
- * Four stories in four story-page themes. The windows around them follow
- * the site's colours; what's inside keeps each theme's own.
+ * Four stories, each in one of the app's themes: Inkwell, Phosphor, Bubble
+ * and Spotlight. The windows around them follow the site's colours; what's
+ * inside keeps each theme's own.
  */
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
@@ -11,9 +14,9 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 <div class="kinds" role="img" aria-label={t("engine.label")} data-story-kinds>
   <div class="window">
     <div class="title">{t("engine.choice.title")}</div>
-    <div class="choice">
-      <span data-part="choice-text">{t("engine.choice.text")}</span>
-      <span class="options" data-part="choice-options">
+    <div class="inkwell">
+      <span>{t("engine.choice.text")}</span>
+      <span class="buttons" data-part="choice-options">
         <span data-part="choice-pick">{t("engine.choice.option1")}</span>
         <span>{t("engine.choice.option2")}</span>
       </span>
@@ -22,38 +25,40 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 
   <div class="window">
     <div class="title">{t("engine.adventure.title")}</div>
-    <div class="adventure">
+    <div class="phosphor">
       <span class="command">&gt; <span data-part="command1">{t("engine.adventure.command1")}</span></span>
-      <span data-part="reply">{t("engine.adventure.reply")}</span>
-      <span class="command" data-part="prompt2"
-        >&gt; <span data-part="command2">{t("engine.adventure.command2")}</span></span
-      >
-      <span data-part="prompt3">&gt; <span class="cursor"></span></span>
+      <span class="is-dim" data-part="reply">{t("engine.adventure.reply")}</span>
+      <span class="command" data-part="prompt2">&gt; <span data-part="command2">{t("engine.adventure.command2")}</span></span>
+      <span class="command" data-part="prompt3">&gt; <span class="cursor"></span></span>
+      <span class="scanlines"></span>
     </div>
   </div>
 
   <div class="window">
     <div class="title">{t("engine.chat.title")}</div>
-    <div class="chat" data-part="chat">
+    <div class="bubble" data-part="chat">
       <span class="them" data-part="message1">{t("engine.chat.message1")}</span>
       <span class="them" data-part="message2">{t("engine.chat.message2")}</span>
-      <span class="you" data-part="chat-reply">{t("engine.chat.reply")}</span>
-      <span class="them typing" data-part="chat-typing">•••</span>
+      <span class="me" data-part="chat-reply">{t("engine.chat.reply")}</span>
+      <span class="them typing" data-part="chat-typing">•  •  •</span>
     </div>
   </div>
 
   <div class="window novel-window">
     <div class="title">{t("engine.novel.title")}</div>
-    <div class="novel">
+    <div class="spotlight">
       <span class="moon"></span>
       <span class="moon-shadow"></span>
       <span class="ground"></span>
       <span class="house"></span>
       <span class="tower"></span>
-      <div class="textbox" data-part="textbox">
-        <span class="speaker">{t("engine.novel.speaker")}</span>
-        <span data-part="line">{t("engine.novel.line")}</span>
-      </div>
+      <span class="band"></span>
+      <span class="line" data-part="line">{t("engine.novel.line")}</span>
+      <span class="menu"
+        ><span>{t("engine.novel.storyTitle")}</span><span>·</span><span class="restart"
+          >{t("engine.novel.restart")}</span
+        ></span
+      >
     </div>
   </div>
 </div>
@@ -61,16 +66,18 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 <script>
   import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
 
-  // Each story plays its first moments, a little after the one before.
+  // Each story plays its first moments, a little after the one before. The
+  // text adventure and chat arrive bit by bit; the choice-based story and
+  // visual novel show their text whole, as Inkwell and Spotlight do.
   const root = document.querySelector<HTMLElement>("[data-story-kinds]");
   if (root) {
     const part = parts(root);
     const reset = () => {
-      clear(part("choice-text"));
       hide(part("choice-options"));
       part("choice-pick").classList.remove("is-picked");
       clear(part("command1"));
       clear(part("reply"));
+      part("reply").classList.remove("is-dim");
       clear(part("command2"));
       hide(part("prompt2"), part("prompt3"));
       // Messages stack as they arrive, so keep the room they'll fill.
@@ -78,15 +85,13 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       chat.style.minHeight = "";
       chat.style.minHeight = `${chat.offsetHeight}px`;
       for (const name of ["message1", "message2", "chat-reply", "chat-typing"]) part(name).hidden = true;
-      hide(part("textbox"));
-      clear(part("line"));
+      part("line").classList.add("is-out");
     };
 
     const choice = async (clock: Clock) => {
-      await type(part("choice-text"), clock, 28);
-      await clock.wait(400);
+      await clock.wait(900);
       show(part("choice-options"));
-      await clock.wait(1400);
+      await clock.wait(1800);
       part("choice-pick").classList.add("is-picked");
     };
 
@@ -96,6 +101,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       await clock.wait(300);
       await type(part("reply"), clock, 18);
       await clock.wait(700);
+      part("reply").classList.add("is-dim");
       show(part("prompt2"));
       await type(part("command2"), clock, 55);
       show(part("prompt3"));
@@ -118,8 +124,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 
     const novel = async (clock: Clock) => {
       await clock.wait(1500);
-      show(part("textbox"));
-      await type(part("line"), clock, 40);
+      part("line").classList.remove("is-out");
     };
 
     startScene(root, async (clock) => {
@@ -161,112 +166,150 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-weight: 600;
   }
 
-  /* Inkwell */
-  .choice {
+  /* Inkwell: serif on white, choices as outlined buttons. */
+  .inkwell {
     flex: 1;
-    padding: 18px 22px;
+    padding: 16px 22px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    background: #fafaf7;
-    color: #1b1b1b;
-    font-family: var(--sq-font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    gap: 10px;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
-  .options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 18px;
-  }
-
-  .options span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .options .is-picked {
-    background: #1b1b1b;
-    color: #fafaf7;
-  }
-
-  /* Phosphor-style terminal */
-  .adventure {
-    flex: 1;
-    padding: 16px 18px;
+  .buttons {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    background: #0b0f0b;
-    color: #5fd068;
-    font-family: var(--sq-font-mono);
+    gap: 6px;
     font-size: 13px;
-    line-height: 1.5;
+  }
+
+  .buttons span {
+    padding: 4px 12px;
+    border: 1px solid #1a1a1a;
+    border-radius: 2px;
+  }
+
+  /* As the theme shows a choice under the pointer or keyboard focus. */
+  .buttons .is-picked {
+    background: #f5f5f5;
+    outline: 2px solid #1a1a1a;
+    outline-offset: 2px;
+  }
+
+  /* Phosphor: amber CRT, the newest reply bright and earlier text dimmed. */
+  .phosphor {
+    position: relative;
+    flex: 1;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: radial-gradient(ellipse at 50% 40%, #0d0801 0%, #080500 65%, #000000 100%);
+    color: #ffb000;
+    font-family: "VT323", var(--sq-font-mono);
+    font-size: 20px;
+    line-height: 1.2;
+    text-shadow: 0 0 1px rgba(255, 176, 0, 0.3);
   }
 
   .command {
-    color: #3f8f46;
+    color: #ffe2a8;
+  }
+
+  .is-dim {
+    color: #b97f00;
+  }
+
+  .phosphor :global(.caret),
+  .cursor {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.9em;
+    vertical-align: -0.05em;
+    background: #ffb000;
   }
 
   .cursor {
-    display: inline-block;
     animation: caret-blink 1s steps(1) infinite;
-    width: 8px;
-    height: 14px;
-    vertical-align: -2px;
-    background: #5fd068;
   }
 
-  /* Bubble */
-  .chat {
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, 0.28) 2px,
+      rgba(0, 0, 0, 0.28) 3px
+    );
+  }
+
+  /* Bubble: the story's grey bubbles join up; the reader's are indigo. */
+  .bubble {
     flex: 1;
     padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    background: #f2f2f6;
-    font-family: var(--sq-font-sans);
-    font-size: 13px;
+    gap: 4px;
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
     line-height: 1.4;
   }
 
-  .chat span {
-    max-width: 78%;
-    padding: 7px 11px;
+  .bubble span {
+    max-width: 80%;
+    padding: 7px 13px;
   }
 
   .them {
     align-self: flex-start;
-    background: #ffffff;
-    color: #1b1b1b;
-    border: 1px solid #d8d8de;
+    border-radius: 16px 16px 16px 5px;
+    background: #e8eaef;
+    color: #16181d;
   }
 
-  .you {
+  .them + .them {
+    border-top-left-radius: 5px;
+  }
+
+  .me {
     align-self: flex-end;
-    background: #2f4bc4;
+    margin: 6px 0;
+    border-radius: 16px 16px 5px 16px;
+    background: #4338ca;
     color: #ffffff;
   }
 
-  .chat [hidden] {
+  .bubble [hidden] {
     display: none;
   }
 
-  .them.typing {
-    color: #62625c;
-    letter-spacing: 0.2em;
+  .bubble .typing {
+    padding: 6px 13px;
+    border-radius: 16px 16px 16px 5px;
+    color: #5d6370;
+    letter-spacing: 1px;
+    white-space: pre;
   }
 
-  /* Spotlight */
-  .novel {
+  /* Spotlight: the scene under a dark band, outlined white text over it. */
+  .spotlight {
     position: relative;
     flex: 1;
     overflow: hidden;
     background: #1f2f8f;
+    font-family: "Noto Sans", var(--sq-font-sans);
+    font-weight: 500;
   }
 
-  .novel > span {
+  .spotlight > span {
     position: absolute;
   }
 
@@ -310,26 +353,48 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     background: #111a55;
   }
 
-  .textbox {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 10px 12px;
-    background: #141414;
-    border: 2px solid #e4e4e0;
-    color: #e4e4e0;
-    font-family: var(--sq-font-sans);
-    font-size: 13px;
-    line-height: 1.4;
+  .band {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 112px;
+    background: linear-gradient(to bottom, rgba(8, 10, 22, 0), rgba(8, 10, 22, 0.82) 22%, rgba(8, 10, 22, 0.9));
   }
 
-  .speaker {
-    display: block;
-    font-family: var(--sq-font-mono);
-    font-size: 12px;
-    font-weight: 600;
-    color: #f5d547;
+  .line {
+    left: 18px;
+    right: 18px;
+    bottom: 28px;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.6;
+    text-shadow:
+      1px 1px 0 #000000,
+      -1px -1px 0 #000000,
+      1px -1px 0 #000000,
+      -1px 1px 0 #000000;
+    transition: opacity 0.3s ease-out;
+  }
+
+  .line.is-out {
+    opacity: 0;
+    transition: none;
+  }
+
+  .menu {
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    color: #7d88a6;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .restart {
+    color: #a9b4cf;
   }
 
   @media (prefers-reduced-motion: reduce) {
