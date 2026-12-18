@@ -31,19 +31,7 @@ async function sidePane(editor) {
 /** Advanced: custom CSS, style hooks, scripts. */
 export default [
   // Advanced › Custom CSS
-  {
-    id: "custom-css-group-chat-before",
-    async take(editor) {
-      // The same story and size as the next shot, without its custom CSS.
-      const { customCss, ...plain } = story("custom-css-group-chat");
-      await editor.open(plain, "The lake");
-      await runWithPane(editor, "Style", 600, 520);
-      await editor.page.frameLocator("iframe").getByRole("button", { name: "I'll pick you up" }).click();
-      await editor.page.mouse.move(0, 450);
-      await editor.page.waitForTimeout(800);
-      return editor.around('section[aria-label="Panel"] iframe', 0);
-    },
-  },
+
   {
     id: "custom-css-group-chat",
     async take(editor) {
