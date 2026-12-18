@@ -19,14 +19,14 @@ Select a node and open its **Properties** tab (<Keys k="Alt+E" />).
 - **Anchor** gives the node a unique name, so you can target it with CSS.
 - **Tags** group nodes, so you can style several nodes alike. A node can have any number. Type one and press <kbd>↵</kbd>.
 
-<Shot id="style-hooks-properties" alt="The Properties tab of an end node: Name, a Delay of 2000 ms, Role with End node ticked, then Anchor set to curtain over the line ID spotlight-n7, and Tags holding blackout." />
+<Shot id="style-hooks-properties" alt="The Properties tab of The casting decision, an end node with the anchor curtain and the tag blackout." />
 
-Anchors and tags must begin with a letter, `_` or `-`, and can contain only letters, digits, `_` and `-`. A tag can't be one of the page's own classes, such as `node` or `current`.
+Anchors and tags can contain only A–Z, a–z, digits, `_` and `-`. They must start with a letter or `_`, optionally preceded by one `-`. A tag can't be one of the page's own classes, such as `node` or `current`.
 
 Each time the node's text shows, it's written as an entry like this:
 
 ```html
-<div class="node blackout" id="spotlight-n7" data-anchor="curtain" data-tags="blackout">…</div>
+<div class="node blackout" id="a9cf14b9-d8d8-4735-bf3d-1afe708b9352" data-anchor="curtain" data-tags="blackout">…</div>
 ```
 
 `.node[data-anchor="curtain"]` selects that node's text, and `.blackout` selects the text of every node tagged `blackout`. To copy the first selector, right-click a node with an anchor and choose **Copy selector**.
@@ -39,7 +39,7 @@ You can also tag part of a node's text, such as a character's dialogue.
 2. Choose **Tag** in the toolbar.
 3. Choose **Selection** to tag the selected text, or **Paragraph** to tag the whole paragraph, then type the tag.
 
-<Shot id="style-hooks-tag" alt="The Content tab with a line of italic speech selected and the Tag popover open under the toolbar: Selection is picked, and the field holds the tag director." />
+<Shot id="style-hooks-tag" alt="The Content tab with the director’s speech selected and the Tag popover open. Selection is picked, and the field holds the tag director." />
 
 In the editor, tagged text has a dotted underline and a tagged paragraph a dashed line down its left side. On the page, a tagged selection is wrapped in `<span class="director">`, and a tagged paragraph carries the class itself, as `<p class="cue">`. Select them as `.director` or `p.cue`.
 
@@ -52,11 +52,11 @@ Sequill updates attributes on the page's `<body>` as the story progresses. Use t
 
 | `data-state` | When |
 | --- | --- |
-| `text` | Waiting for a text reply |
-| `choice` | Waiting for a choice |
-| `auto` | Moving on by itself |
-| `delay` | Holding text for a delay |
-| `ended` | The story has ended |
+| `text` | Waiting for a typed reply or link click |
+| `choice` | Waiting for a choice or link click |
+| `auto` | Continuing automatically |
+| `delay` | Waiting to show node content |
+| `ended` | Run ended |
 
 The most recent entry of the current node has the class `current`. During a delay, no entry has it, and `data-anchor` and `data-tags` already belong to the node that's about to show.
 
@@ -122,20 +122,20 @@ Every theme uses the same page structure:
 
 | Selector | Selects |
 | --- | --- |
-| `.node` | A node's text, each time it shows |
-| `.node.current` | The current node's latest text |
-| `.previousResponse` | The reader's reply, as typed, in a `<p>` |
-| `.errorMessage` | The message after a reply no path matched |
-| `a.link` | A link in the text |
-| `a.link[href]` | A link the reader can click now |
-| `.typing` | Text still typing out, with **Typewriter** on |
-| `.caret` | An empty span where the typewriter types next |
+| `.node` | Node content and error messages |
+| `.node.current` | Latest content of the current node |
+| `.previousResponse` | Each echoed reply (text, choice or link) |
+| `.errorMessage` | Error shown when no path matches a reply |
+| `a.link` | Any link in the story text |
+| `a.link[href]` | Links that are clickable now |
+| `.typing` | Entries still being typed out |
+| `.caret` | Empty span before the next character |
 
 Each choice is a `<button>` in `#buttons`.
 
 ### Style the input prompt
 
-`#cursor` is always empty, and replies show exactly as typed. To add a prompt before the reply field or earlier replies, use `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
+`#cursor` is always empty. Earlier replies appear as text, without a separate prompt. To add a prompt before the reply field or earlier replies, use `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
 
 ```css
 #cursor::before { content: "What now? "; }
