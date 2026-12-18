@@ -12,7 +12,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 Press <Keys k="Alt+O" />, or click the problem counts at the left of the status bar. The **Problems** tab opens in the bottom panel and shows the number of problems on its label.
 
-<Shot id="problems-tab" alt="The Problems tab listing four problems, each under the node or variable it belongs to: Choice [Leave] has no path under the start node, Dead end: no paths out under Seat, Unreachable from the start node under Gull, and Never used under the variable lantern." />
+<Shot id="problems-tab" alt="The Problems tab listing four problems, each under the node or variable it belongs to: Choice [Leave] has no path under the start node, Dead end: no outgoing paths under Seat, Unreachable from the start node under Gull, and Never used under the variable lantern." />
 
 Problems are grouped by the part of the story they affect, such as a node, a portal, a variable, the custom CSS or the script.
 
@@ -40,8 +40,8 @@ The list updates as you edit. Problems you fix disappear from it.
 
 | Problem | What it means | Fix |
 | --- | --- | --- |
-| `Dead end: no paths out` | The story reaches this node and has nowhere to go. | Add a path out, or right-click the node and choose **Mark as end**. |
-| `No choices or links: the run gets stuck here` | A Choice node with nothing to pick. | Add a choice with **+ Choice** in the **Paths** tab, or write a link as `[[label]]` in its text. |
+| `Dead end: no outgoing paths` | The story reaches this node and has nowhere to go. | Add a path out, or right-click the node and choose **Mark as end**. |
+| `No choices or links: the reader can't continue` | A Choice node with nothing to pick. | Add a choice with **+ Choice** in the **Paths** tab, or write a link as `[[label]]` in its text. |
 | `No start node` | The story has nowhere to begin. | Right-click a node and choose **Mark as start**. |
 | `No portal entry: the run ends when it enters this portal` | The portal has no node to start from. | Inside the portal, right-click a node and choose **Mark as portal entry**. |
 | `Calls a deleted portal` | A portal placed on the graph whose portal no longer exists. | Delete it, or place a portal that exists. |
@@ -55,7 +55,7 @@ The list updates as you edit. Problems you fix disappear from it.
 | `Choice [Leave] has no path` | The choice isn't connected to another node. | Drag a path from the choice's port to the node it leads to. |
 | `No otherwise path: the run ends when no condition matches` | A fork, Auto node or portal where every path has a condition. If none is met, the story stops. | Add a path with no condition after the others. |
 | `1 path below “always” is never taken` | A path with no condition always matches, so the paths after it never run. | Give it a condition, or drag it to the end of the list in the **Paths** tab. |
-| `{{lantern}} isn't a variable: readers see the braces` | The text names a variable that doesn't exist, often a typo. | Fix the name, or create the variable. |
+| `{{lantern}} doesn't name a variable: the reader sees it as written` | The text names a variable that doesn't exist, often a typo. | Fix the name, or create the variable. |
 | `Never used` | The variable isn't used in any text, condition or action. | Use it in a condition, action or text, or delete it. |
 
 Messages about conditions and actions start with where they are: `Path`, `Content`, `On enter` or `On exit`.

@@ -25,7 +25,7 @@ export default [
     async take(editor) {
       await pseudoLocale(editor.page);
       await editor.openExample("inkwell");
-      await editor.select("inkwell-n1");
+      await editor.select("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       await editor.page.keyboard.press("Alt+E");
       await editor.page.waitForTimeout(400);
       const box = await editor.inspector();

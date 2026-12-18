@@ -156,13 +156,13 @@ export default [
     id: "editor-window",
     async take(editor) {
       await editor.openExample("inkwell");
-      await editor.select("inkwell-n1");
+      await editor.select("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       await editor.run();
       await editor.panelHeight(340);
       await editor.fit();
       // Fit stops at the smallest zoom, so the graph can still overflow: keep its start in view.
       const canvas = await editor.canvas();
-      const start = await editor.node("inkwell-n1");
+      const start = await editor.node("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       if (start.y < canvas.y + 16) await editor.pan(0, canvas.y + 16 - start.y);
       // Numbered as the page's list under the shot reads.
       await editor.annotate([
@@ -192,7 +192,7 @@ export default [
       // Deselect first, so the inspector closes and the canvas takes its room.
       await editor.deselect();
       const canvas = await editor.canvas();
-      const nodes = ["inkwell-n1", "inkwell-n11", "inkwell-n2", "inkwell-n3"].map((id) => `.react-flow__node[data-id="${id}"]`).join(", ");
+      const nodes = ["86ebb305-e0fe-4bb3-9c67-90ceb44842bb", "ea1ccfdd-ca53-4fc7-872c-985ec7a72eea", "4e580d91-ee3a-45c5-a598-3c4aa6db89a8", "fcbd2102-34e2-42fe-812e-f6dcdd4ec03d"].map((id) => `.react-flow__node[data-id="${id}"]`).join(", ");
       const box = await editor.around(nodes, 0);
       await editor.pan(canvas.x + canvas.width / 2 - (box.x + box.width / 2), canvas.y + canvas.height / 2 - (box.y + box.height / 2));
       return editor.around(nodes, 40);
@@ -202,7 +202,7 @@ export default [
     id: "editor-inspector",
     async take(editor) {
       await editor.openExample("inkwell");
-      await editor.select("inkwell-n1");
+      await editor.select("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       const box = await editor.inspector();
       return { ...box, height: Math.min(box.height, 320) };
     },

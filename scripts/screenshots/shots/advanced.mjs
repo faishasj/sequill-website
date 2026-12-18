@@ -59,7 +59,8 @@ export default [
     id: "style-hooks-properties",
     async take(editor) {
       await editor.openExample("spotlight");
-      await editor.select("spotlight-n7");
+      await editor.fit();
+      await editor.select("a9cf14b9-d8d8-4735-bf3d-1afe708b9352");
       await editor.inspectorTab("Properties");
       return editor.inspector();
     },
@@ -68,10 +69,10 @@ export default [
     id: "style-hooks-tag",
     async take(editor) {
       await editor.openExample("spotlight");
-      await editor.select("spotlight-n1");
+      await editor.select("c3bf4ea7-502d-40b6-90bf-46637fe69062");
       await editor.inspectorTab("Content");
       const { page } = editor;
-      const line = page.locator("aside[data-inspector] [contenteditable=true]").getByText("State your character");
+      const line = page.locator("aside[data-inspector] [contenteditable=true]").getByText("The role is the keeper of a ferry");
       await line.click({ clickCount: 3 });
       await page.getByRole("button", { name: "Tag", exact: true }).click();
       await page.waitForTimeout(500);
@@ -99,10 +100,10 @@ export default [
       await editor.openExample("bitquest");
       // The node is off screen at first: fit the graph so it can be clicked.
       await editor.fit();
-      await editor.select("bitquest-n7");
+      await editor.select("786f9003-edfb-4cd8-b023-7d35255a9008");
       await editor.inspectorTab("Content");
       await editor.page.mouse.move(0, 450);
-      // The first conditional: its two branches and their text.
+      // The first conditional: its three branches and their text.
       const box = await editor.page.locator("aside[data-inspector] .sq-conditional").first().boundingBox();
       return { x: box.x - 16, y: box.y - 16, width: box.width + 32, height: box.height + 32 };
     },

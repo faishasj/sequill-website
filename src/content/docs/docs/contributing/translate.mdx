@@ -23,7 +23,7 @@ To add a message, add it to the US English file for its area. A new file also ne
 
 - **Placeholders** use single braces: `"Undo {action}"`, filled by `t("menu.undoAction", { action })`. Double braces are left as they are, so messages can mention story placeholders such as `{{name}}`.
 - **Plurals** take i18next's suffixes, chosen by `count`: `lines_one` reads `{count} line`, `lines_other` reads `{count} lines`. Every plural needs an `_other` form.
-- **Markup**, such as a link inside a sentence, uses `Trans` with named tags: `"The run is open in its own window. <dock>Dock it here</dock>."`. A translation keeps the same tags and placeholders, wherever its word order puts them.
+- **Markup**, such as a link inside a sentence, uses `Trans` with named tags: `"The run is in a separate window. <dock>Dock it here</dock>."`. A translation keeps the same tags and placeholders, wherever its word order puts them.
 
 Keep each sentence in a single message, with placeholders for the parts that change. Never build a sentence from separate messages, since another language may need a different word order.
 
