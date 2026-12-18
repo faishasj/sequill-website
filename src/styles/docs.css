@@ -234,6 +234,15 @@ site-search dialog {
   border-color: var(--sq-border);
 }
 
+/* Starlight drops the outer cells' side padding, which only suits a table without a header fill. */
+.sl-markdown-content :is(th, td):first-child {
+  padding-inline-start: 12px;
+}
+
+.sl-markdown-content :is(th, td):last-child {
+  padding-inline-end: 12px;
+}
+
 .sl-markdown-content th {
   background: var(--sq-raised);
   font-family: var(--sq-font-mono);
