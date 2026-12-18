@@ -1,0 +1,13 @@
+---
+import Landing from "../../components/Landing.astro";
+import { DEFAULT_LOCALE, LOCALES } from "../../i18n";
+
+/** The landing page in every locale but the default, at /<locale>/. */
+export function getStaticPaths() {
+  return Object.keys(LOCALES)
+    .filter((locale) => locale !== DEFAULT_LOCALE)
+    .map((locale) => ({ params: { locale } }));
+}
+---
+
+<Landing />

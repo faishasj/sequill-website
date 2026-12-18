@@ -1,0 +1,106 @@
+@import "./tokens.css";
+@import "./canvas.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--sq-canvas);
+  color: var(--sq-text);
+  font-family: var(--sq-font-mono);
+}
+
+a {
+  color: var(--sq-link);
+}
+
+a:hover {
+  color: var(--sq-link-hover);
+}
+
+/* The canvas's dot grid. */
+.sq-grid {
+  background-color: var(--sq-canvas);
+  background-image: radial-gradient(circle, var(--sq-grid-dot) 1px, transparent 1.5px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+}
+
+/* Buttons: a filled primary and an outlined secondary, square as in the app. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid;
+  text-decoration: none;
+  font-family: var(--sq-font-mono);
+  font-weight: 500;
+}
+
+.button.primary {
+  background: var(--button-primary);
+  border-color: var(--button-primary-border);
+  color: var(--button-on-primary);
+  font-weight: 600;
+}
+
+.button.secondary {
+  background: var(--button-secondary);
+  border-color: var(--button-secondary-border);
+  color: var(--sq-text);
+}
+
+.button.primary:hover {
+  color: var(--button-on-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.button.secondary:hover {
+  color: var(--sq-text);
+  border-color: var(--sq-text-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sq-link);
+  outline-offset: 2px;
+}
+
+/* Animations in the landing page's pictures (scripts/scene.ts). */
+.caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.18em;
+  background: currentColor;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.is-hidden {
+  visibility: hidden;
+}
+
+[data-animated] {
+  transition: opacity 0.4s ease;
+}
+
+[data-animated].is-fading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

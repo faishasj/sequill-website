@@ -1,0 +1,139 @@
+/*
+ * Nodes and paths as the editor's canvas draws them: each node a window
+ * with a title strip and its role's tag, its rows, and square ports. Shared
+ * by the hero's story graph and the editor preview.
+ */
+.sq-node {
+  background: var(--node-bg);
+  border: 2px solid var(--node-border);
+  color: var(--sq-text);
+  text-align: left;
+}
+
+.sq-node-strip {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 10px;
+  background: var(--node-strip);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sq-node-tag {
+  letter-spacing: 0.08em;
+}
+
+.sq-node.text .sq-node-tag {
+  color: var(--sq-text-muted);
+}
+
+.sq-node.start {
+  border-color: var(--node-start);
+}
+
+.sq-node.start .sq-node-strip {
+  background: var(--node-start);
+  color: var(--node-on-role);
+}
+
+.sq-node.end {
+  border-color: var(--node-end);
+}
+
+.sq-node.end .sq-node-strip {
+  background: var(--node-end);
+  color: var(--node-on-role);
+}
+
+.sq-node.choice {
+  border: 4px double var(--node-selected);
+}
+
+.sq-node.choice .sq-node-strip {
+  background: var(--node-selected-strip);
+  color: var(--node-on-selected);
+}
+
+.sq-node-body {
+  padding: 10px;
+  font-family: var(--sq-font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.sq-node-divider {
+  height: 2px;
+  background: var(--node-divider);
+}
+
+.sq-node-row {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.sq-node-row.muted {
+  color: var(--sq-text-muted);
+}
+
+/* A smaller node, for the editor preview. */
+.sq-node.small .sq-node-strip {
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.sq-node.small .sq-node-body {
+  padding: 7px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sq-node.small .sq-node-row {
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.sq-port {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--edge);
+}
+
+.sq-port.selected {
+  background: var(--edge-selected);
+}
+
+.sq-port.hollow {
+  width: 6px;
+  height: 6px;
+  background: none;
+  border: 2px solid var(--edge);
+}
+
+.sq-path {
+  position: absolute;
+  background: var(--edge);
+}
+
+.sq-path.selected {
+  background: var(--edge-selected);
+}
+
+.sq-arrow {
+  position: absolute;
+  fill: var(--edge);
+}
+
+.sq-arrow.selected {
+  fill: var(--edge-selected);
+}

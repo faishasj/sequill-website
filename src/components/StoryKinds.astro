@@ -1,0 +1,430 @@
+---
+import "@fontsource/vt323/latin-400.css";
+import "@fontsource/noto-sans/latin-500.css";
+import { toLocale, useTranslations } from "../i18n";
+import night from "../assets/lit-window.png";
+
+/**
+ * Four stories, each in one of the app's themes: Inkwell, Phosphor, Bubble
+ * and Spotlight. The windows around them follow the site's colours; what's
+ * inside keeps each theme's own.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<div class="kinds" role="img" aria-label={t("engine.label")} data-story-kinds>
+  <div class="window">
+    <div class="title">{t("engine.choice.title")}</div>
+    <div class="inkwell">
+      <span>{t("engine.choice.text")}</span>
+      <span class="buttons" data-part="choice-options">
+        <span data-part="choice-pick">{t("engine.choice.option1")}</span>
+        <span>{t("engine.choice.option2")}</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="title">{t("engine.adventure.title")}</div>
+    <div class="phosphor">
+      <span class="command">&gt; <span data-part="command1">{t("engine.adventure.command1")}</span></span>
+      <span class="is-dim" data-part="reply">{t("engine.adventure.reply")}</span>
+      <span class="command" data-part="prompt2">&gt; <span data-part="command2">{t("engine.adventure.command2")}</span></span>
+      <span data-part="reply2">{t("engine.adventure.reply2")}</span>
+      <span class="scanlines"></span>
+    </div>
+  </div>
+
+  <div class="window">
+    <div class="title">{t("engine.chat.title")}</div>
+    <div class="bubble" data-part="chat">
+      <span class="them" data-part="message1">{t("engine.chat.message1")}</span>
+      <span class="them" data-part="message2">{t("engine.chat.message2")}</span>
+      <span class="me typing" data-part="chat-me-typing" hidden><span></span><span></span><span></span></span>
+      <span class="me" data-part="chat-reply">{t("engine.chat.reply")}</span>
+      <span class="them typing" data-part="chat-typing"><span></span><span></span><span></span></span>
+    </div>
+  </div>
+
+  <div class="window novel-window">
+    <div class="title">{t("engine.novel.title")}</div>
+    <div class="spotlight">
+      <img class="scene" src={night.src} width={night.width} height={night.height} alt="" />
+      <span class="band"></span>
+      <span class="line" data-part="line">{t("engine.novel.line")}</span>
+      <span class="menu"
+        ><span>{t("engine.novel.storyTitle")}</span><span>·</span><span class="continue"
+          >{t("engine.novel.continue")}</span
+        ></span
+      >
+    </div>
+  </div>
+</div>
+
+<script>
+  import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
+
+  // Each story plays its first moments, a little after the one before. The
+  // text adventure and chat arrive bit by bit; the choice-based story and
+  // visual novel show their text whole, as Inkwell and Spotlight do.
+  const root = document.querySelector<HTMLElement>("[data-story-kinds]");
+  if (root) {
+    const part = parts(root);
+    const reset = () => {
+      hide(part("choice-options"));
+      part("choice-pick").classList.remove("is-picked");
+      clear(part("command1"));
+      clear(part("reply"));
+      part("reply").classList.remove("is-dim");
+      clear(part("command2"));
+      clear(part("reply2"));
+      hide(part("prompt2"));
+      // Messages stack as they arrive, so keep the room they'll fill.
+      const chat = part("chat");
+      chat.style.minHeight = "";
+      chat.style.minHeight = `${chat.offsetHeight}px`;
+      for (const name of ["message1", "message2", "chat-me-typing", "chat-reply", "chat-typing"]) part(name).hidden = true;
+      part("line").classList.add("is-out");
+    };
+
+    const choice = async (clock: Clock) => {
+      await clock.wait(900);
+      show(part("choice-options"));
+      await clock.wait(1800);
+      part("choice-pick").classList.add("is-picked");
+    };
+
+    const adventure = async (clock: Clock) => {
+      await clock.wait(500);
+      await type(part("command1"), clock, 55);
+      await clock.wait(300);
+      await type(part("reply"), clock, 18);
+      await clock.wait(700);
+      part("reply").classList.add("is-dim");
+      show(part("prompt2"));
+      await type(part("command2"), clock, 55);
+      await clock.wait(300);
+      await type(part("reply2"), clock, 18);
+    };
+
+    const chat = async (clock: Clock) => {
+      const typing = part("chat-typing");
+      for (const message of ["message1", "message2"]) {
+        await clock.wait(500);
+        typing.hidden = false;
+        await clock.wait(900);
+        typing.hidden = true;
+        part(message).hidden = false;
+      }
+      // The reader types back on their own side.
+      await clock.wait(600);
+      part("chat-me-typing").hidden = false;
+      await clock.wait(1000);
+      part("chat-me-typing").hidden = true;
+      part("chat-reply").hidden = false;
+      await clock.wait(700);
+      typing.hidden = false;
+    };
+
+    const novel = async (clock: Clock) => {
+      await clock.wait(1500);
+      part("line").classList.remove("is-out");
+    };
+
+    startScene(root, async (clock) => {
+      reset();
+      for (;;) {
+        await Promise.all([choice(clock), adventure(clock), chat(clock), novel(clock)]);
+        await clock.wait(5000);
+        await fadeReset(root, clock, reset);
+        await clock.wait(400);
+      }
+    });
+  }
+</script>
+
+<style>
+  .kinds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .window {
+    height: 210px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+  }
+
+  .title {
+    height: 26px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: var(--node-strip);
+    color: var(--sq-text);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Inkwell: serif on white, choices as outlined buttons. */
+  .inkwell {
+    flex: 1;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #ffffff;
+    color: #1a1a1a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .buttons span {
+    padding: 4px 12px;
+    border: 1px solid #1a1a1a;
+    border-radius: 2px;
+  }
+
+  /* As the theme shows a choice under the pointer. */
+  .buttons .is-picked {
+    background: #f5f5f5;
+  }
+
+  /* Phosphor: amber CRT, the newest reply bright and earlier text dimmed. */
+  .phosphor {
+    position: relative;
+    flex: 1;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: radial-gradient(ellipse at 50% 40%, #0d0801 0%, #080500 65%, #000000 100%);
+    color: #ffb000;
+    font-family: "VT323", var(--sq-font-mono);
+    font-size: 18px;
+    line-height: 1.2;
+    text-shadow: 0 0 1px rgba(255, 176, 0, 0.3);
+    white-space: pre-line;
+  }
+
+  .command {
+    color: #ffe2a8;
+  }
+
+  .is-dim {
+    color: #b97f00;
+  }
+
+  .phosphor :global(.caret) {
+    display: inline-block;
+    width: 0.5em;
+    height: 0.9em;
+    vertical-align: -0.05em;
+    background: #ffb000;
+  }
+
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, 0.28) 2px,
+      rgba(0, 0, 0, 0.28) 3px
+    );
+  }
+
+  /* Bubble: the story's grey bubbles join up; the reader's are indigo. */
+  .bubble {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #f4f5f7;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .bubble span {
+    max-width: 80%;
+    padding: 7px 13px;
+  }
+
+  .them {
+    align-self: flex-start;
+    border-radius: 16px 16px 16px 5px;
+    background: #e8eaef;
+    color: #16181d;
+  }
+
+  .them + .them {
+    border-top-left-radius: 5px;
+  }
+
+  .me {
+    align-self: flex-end;
+    margin: 6px 0;
+    border-radius: 16px 16px 5px 16px;
+    background: #4338ca;
+    color: #ffffff;
+  }
+
+  .bubble [hidden] {
+    display: none !important;
+  }
+
+  /* Typing dots that rise and fall in turn, as in a messaging app. */
+  .bubble .typing {
+    display: flex;
+    gap: 5px;
+    padding: 12px 14px;
+  }
+
+  .bubble .me.typing {
+    background: rgba(67, 56, 202, 0.1);
+  }
+
+  .bubble .me.typing span {
+    background: #4338ca;
+  }
+
+  .bubble .typing span {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border-radius: 50%;
+    background: #5d6370;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bubble .typing span {
+      animation: typing-dot 1.2s ease-in-out infinite;
+    }
+
+    .bubble .typing span:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+
+    .bubble .typing span:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+  }
+
+  @keyframes typing-dot {
+    0%,
+    60%,
+    100% {
+      transform: translateY(0);
+      opacity: 0.45;
+    }
+
+    30% {
+      transform: translateY(-4px);
+      opacity: 1;
+    }
+  }
+
+  /* Spotlight: the scene under a dark band, outlined white text over it. */
+  .spotlight {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #1f2f8f;
+    font-family: "Noto Sans", var(--sq-font-sans);
+    font-weight: 500;
+  }
+
+  .spotlight > span {
+    position: absolute;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    image-rendering: pixelated;
+  }
+
+  .band {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 112px;
+    background: linear-gradient(to bottom, rgba(8, 10, 22, 0), rgba(8, 10, 22, 0.82) 22%, rgba(8, 10, 22, 0.9));
+  }
+
+  .line {
+    left: 18px;
+    right: 18px;
+    bottom: 28px;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.6;
+    text-shadow:
+      1px 1px 0 #000000,
+      -1px -1px 0 #000000,
+      1px -1px 0 #000000,
+      -1px 1px 0 #000000;
+    transition: opacity 0.3s ease-out;
+  }
+
+  .line.is-out {
+    opacity: 0;
+    transition: none;
+  }
+
+  .menu {
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    color: #7d88a6;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .continue {
+    color: #a9b4cf;
+  }
+
+  @media (max-width: 999px) {
+    .kinds {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .window {
+      height: auto;
+    }
+
+    .novel-window {
+      height: 168px;
+    }
+
+    /* The wider frame crops the sky, so the lit window stays above the text. */
+    .scene {
+      object-position: center 45%;
+    }
+  }
+</style>

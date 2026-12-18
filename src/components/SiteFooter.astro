@@ -1,0 +1,88 @@
+---
+import Message from "./Message.astro";
+import { LINKS } from "../data/links";
+import { toLocale, useTranslations } from "../i18n";
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <p class="about">
+    <span>
+      <Message text={t("footer.about")}>
+        <a slot="licence" class="quiet" href={LINKS.licence}>{t("footer.licence")}</a>
+      </Message>
+    </span><span class="separator" aria-hidden="true"> · </span><span class="copyright"
+      >{t("footer.copyright", { year })}</span
+    >
+  </p>
+  <nav class="links" aria-label={t("footer.label")}>
+    <a class="quiet" href={LINKS.changelog}>{t("footer.changelog")}</a>
+    <a class="quiet" href={LINKS.bug}>{t("footer.bug")}</a>
+    <a class="quiet" href={LINKS.github}>{t("footer.contribute")}</a>
+  </nav>
+</footer>
+
+<style>
+  footer {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 32px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 32px;
+    font-size: 13px;
+    color: var(--sq-text-muted);
+  }
+
+  .about {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .quiet {
+    color: var(--sq-text-muted);
+    text-decoration: none;
+  }
+
+  .quiet:hover {
+    color: var(--sq-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 719px) {
+    footer {
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px 32px;
+      text-align: center;
+    }
+
+    .links {
+      justify-content: center;
+      gap: 4px 20px;
+    }
+
+    .about {
+      font-size: 12px;
+    }
+
+    .separator {
+      display: none;
+    }
+
+    .copyright {
+      display: block;
+    }
+  }
+</style>

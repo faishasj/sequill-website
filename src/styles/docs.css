@@ -1,0 +1,5 @@
+/* Starlight theming. Fleshed out to match the Docs mockup later. */
+:root {
+  --sl-font: "IBM Plex Sans", system-ui, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}

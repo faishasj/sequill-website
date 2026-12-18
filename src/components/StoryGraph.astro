@@ -1,0 +1,232 @@
+---
+import type { Slot } from "../data/story-slots";
+import { getStories, toLocale, useTranslations } from "../i18n";
+
+/**
+ * The hero's story graph, drawn like the editor's canvas: nodes as windows,
+ * square-cornered paths. Wide screens get the graph laid out across the
+ * canvas; narrow ones a column, top to bottom. The page holds the first
+ * story, for readers without scripts; the script types each story in.
+ */
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const stories = getStories(locale);
+const first = stories[0];
+const text = (slot: Slot) => first[slot];
+
+/** Path segments on the wide graph: left, top, width, height, selected. */
+type Segment = [number, number, number, number, boolean];
+const SEGMENTS: Segment[] = [
+  // Doormat › Open it → The letter
+  [270, 147, 165, 2, true],
+  [434, 147, 2, 58, true],
+  // Doormat › Burn it → Ash
+  [270, 171, 18, 2, false],
+  [286, 171, 2, 210, false],
+  [124, 379, 164, 2, false],
+  [124, 379, 2, 16, false],
+  // The letter › Read on → Page two
+  [560, 331, 28, 2, true],
+  [586, 331, 2, 119, true],
+  [444, 448, 144, 2, true],
+  [444, 448, 2, 16, true],
+  // The letter › Look behind you, off the canvas
+  [560, 355, 14, 2, true],
+  [572, 355, 2, 52, true],
+  [572, 409, 2, 8, true],
+  [572, 419, 2, 5, true],
+  [572, 427, 2, 3, true],
+  [572, 433, 2, 2, true],
+  // Page two › always, off the canvas
+  [560, 577, 14, 2, false],
+  [572, 577, 2, 37, false],
+  [572, 616, 2, 7, false],
+  [572, 625, 2, 5, false],
+  [572, 633, 2, 3, false],
+  [572, 638, 2, 2, false],
+];
+
+/** Arrowheads: left, top, selected. */
+const ARROWS: [number, number, boolean][] = [
+  [429, 200, true],
+  [119, 390, false],
+  [439, 460, true],
+];
+---
+
+<div
+  class="story-graph"
+  role="img"
+  aria-label={t("graph.label")}
+  data-story-graph={JSON.stringify(stories)}
+>
+  <div class="wide">
+    {
+      SEGMENTS.map(([left, top, width, height, selected]) => (
+        <span
+          class:list={["sq-path", { selected }]}
+          style={`left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`}
+        />
+      ))
+    }
+    {
+      ARROWS.map(([left, top, selected]) => (
+        <svg
+          class:list={["sq-arrow", { selected }]}
+          style={`left: ${left}px; top: ${top}px`}
+          width="12"
+          height="10"
+          viewBox="0 0 12 10"
+        >
+          <path d="M0 0h12L6 10z" />
+        </svg>
+      ))
+    }
+
+    <div class="sq-node start" style="left: 0; top: 20px; width: 270px">
+      <div class="sq-node-strip"><span data-slot="aT">{text("aT")}</span><span class="sq-node-tag">{t("graph.start")}</span></div>
+      <div class="sq-node-body" style="height: 84px"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="a1">{text("a1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="a2">{text("a2")}</span><span class="sq-port"></span></div>
+    </div>
+
+    <div class="sq-node choice" style="left: 310px; top: 210px; width: 250px">
+      <div class="sq-node-strip"><span data-slot="bT">{text("bT")}</span><span class="sq-node-tag">{t("graph.choice")}</span></div>
+      <div class="sq-node-body" style="height: 76px"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="b1">{text("b1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="b2">{text("b2")}</span><span class="sq-port selected"></span></div>
+    </div>
+
+    <div class="sq-node end" style="left: 0; top: 400px; width: 250px">
+      <div class="sq-node-strip"><span data-slot="cT">{text("cT")}</span><span class="sq-node-tag">{t("graph.end")}</span></div>
+      <div class="sq-node-body" style="height: 64px"><span data-slot="cB">{text("cB")}</span></div>
+    </div>
+
+    <div class="sq-node text" style="left: 330px; top: 470px; width: 230px">
+      <div class="sq-node-strip"><span data-slot="dT">{text("dT")}</span><span class="sq-node-tag">{t("graph.text")}</span></div>
+      <div class="sq-node-body" style="height: 64px"><span data-slot="dB">{text("dB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row muted">{t("graph.always")}<span class="sq-port"></span></div>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="sq-node start">
+      <div class="sq-node-strip"><span data-slot="aT">{text("aT")}</span><span class="sq-node-tag">{t("graph.start")}</span></div>
+      <div class="sq-node-body"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="a1">{text("a1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="a2">{text("a2")}</span><span class="sq-port"></span></div>
+    </div>
+    <div class="link"></div>
+    <div class="sq-node choice">
+      <div class="sq-node-strip"><span data-slot="bT">{text("bT")}</span><span class="sq-node-tag">{t("graph.choice")}</span></div>
+      <div class="sq-node-body"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="sq-node-divider"></div>
+      <div class="sq-node-row"><span data-slot="b1">{text("b1")}</span><span class="sq-port selected"></span></div>
+      <div class="sq-node-row"><span data-slot="b2">{text("b2")}</span><span class="sq-port hollow"></span></div>
+    </div>
+    <div class="link"></div>
+    <div class="sq-node text">
+      <div class="sq-node-strip"><span data-slot="dT">{text("dT")}</span><span class="sq-node-tag">{t("graph.text")}</span></div>
+      <div class="sq-node-body"><span data-slot="dB">{text("dB")}</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startStoryGraph } from "../scripts/story-graph";
+
+  const graph = document.querySelector<HTMLElement>("[data-story-graph]");
+  if (graph) startStoryGraph(graph, JSON.parse(graph.dataset.storyGraph ?? "[]"));
+</script>
+
+<style>
+  /* Wide: the graph across the canvas. */
+  .wide {
+    position: relative;
+    width: 600px;
+    height: 640px;
+    overflow: hidden;
+  }
+
+  .wide .sq-node {
+    position: absolute;
+  }
+
+  .wide .sq-port {
+    position: absolute;
+    right: -6px;
+    top: 7px;
+  }
+
+  .wide .choice .sq-port {
+    right: -8px;
+  }
+
+  /* Narrow: a column, top to bottom. */
+  .column {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .column .sq-node-body {
+    height: 62px;
+  }
+
+  .column .sq-node-row {
+    height: 26px;
+    justify-content: space-between;
+  }
+
+  .link {
+    align-self: center;
+    width: 2px;
+    height: 36px;
+    background: var(--edge-selected);
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    bottom: -10px;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid var(--edge-selected);
+  }
+
+  @media (max-width: 1099px) {
+    .wide {
+      display: none;
+    }
+
+    .column {
+      display: flex;
+    }
+  }
+
+  [data-slot] {
+    transition: opacity 0.6s ease;
+  }
+
+  /* With scripts, the first story types in, so hide its text until they start. */
+  :global(html[data-js]) .story-graph:not([data-started]) [data-slot] {
+    visibility: hidden;
+  }
+
+  [data-slot].is-faded {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot] {
+      transition: none;
+    }
+  }
+</style>

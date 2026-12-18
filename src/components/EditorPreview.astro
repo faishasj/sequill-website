@@ -1,0 +1,857 @@
+---
+import "@fontsource/press-start-2p/latin-400.css";
+import { toLocale, useTranslations } from "../i18n";
+import Message from "./Message.astro";
+import scene from "../assets/watchtower.png";
+
+/**
+ * The editor, drawn small and as close to the app as it can be: the story
+ * graph over the bottom panel, where the Run tab plays the watchtower story in
+ * Pioneer beside its Variables pane and the Problems tab lists a dead end, then the
+ * status bar. Wide canvases lay the graph out in a row; narrow ones in two
+ * columns.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+
+/** Pixelarticons (MIT), as the app's run controls draw them. */
+const ICONS = {
+  reload:
+    "M16 4h2v6h-2zm-2-2h2v2h-2zm0 2h2v8h-2zM4 8H2v5h2zM4 6h16v2H4zm4 14H6v-6h2zm2 2H8v-2h2zm0-2H8v-8h2zm10-4h2v-5h-2zM20 18H4v-2h16z",
+  undo: "M18 20h-6v-2h6v2Zm2-2h-2v-8h2v8Zm-10-4H8v-2H6v-2H4V8h2V6h2V4h2v4h8v2h-8v4Z",
+  sliders:
+    "M17 18h5v2h-5v2h-2v-6h2v2Zm-4 2H2v-2h11v2Zm-4-5H7v-2H2v-2h5V9h2v6Zm13-2H11v-2h11v2Zm-7-9h7v2h-7v2h-2V2h2v2Zm-4 2H2V4h9v2Z",
+  code: "M11 18H9v-4h2v4Zm-4-1H5v-2h2v2Zm12-2v2h-2v-2h2ZM5 15H3v-2h2v2Zm16 0h-2v-2h2v2Zm-8-1h-2v-4h2v4ZM3 13H1v-2h2v2Zm20 0h-2v-2h2v2ZM5 11H3V9h2v2Zm16 0h-2V9h2v2Zm-6-1h-2V6h2v4ZM7 9H5V7h2v2Zm12 0h-2V7h2v2Z",
+  braces:
+    "M6 4h4v2H6zm12 0h-4v2h4zM6 20h4v-2H6zm12 0h-4v-2h4zM4 6h2v5H4zm16 0h-2v5h2zM4 18h2v-5H4zm16 0h-2v-5h2zM2 11h2v2H2zm20 0h-2v2h2z",
+  external:
+    "M11 5H5v2h6V5ZM5 7H3v12h2V7Zm12 12H5v2h12v-2Zm2-6h-2v6h2v-6Zm-8 0H9v2h2v-2Zm2-2h-2v2h2v-2Zm2-2h-2v2h2V9Zm2-2h-2v2h2V7Zm2-2h-2v2h2V5Zm2-2h-2v8h2V3ZM21 3h-8v2h8V3Z",
+  close:
+    "M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z",
+};
+
+/** The problem severities: a red circle for errors, an amber diamond for warnings. */
+const ERROR = "M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2z";
+const WARNING = "M5 1h2v1h1v1h1v1h1v1h1v2h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V5h1V4h1V3h1V2h1z";
+
+/** A tab label with its mnemonic letter, as the app underlines it. */
+const mnemonic = (label: string, index: number) => [
+  label.slice(0, index),
+  label.slice(index, index + 1),
+  label.slice(index + 1),
+];
+const [runBefore, runLetter, runAfter] = mnemonic(t("play.run"), 0);
+const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problems"), 2);
+const lookRow = t("play.pathRow", { reply: t("publish.command") });
+const takeRow = t("play.pathRow", { reply: t("play.take") });
+---
+
+<div
+  class="editor"
+  role="img"
+  aria-label={t("play.label")}
+  data-editor-preview
+  data-start={t("play.node1.title")}
+  data-next={t("play.node2.title")}
+>
+  <div class="window-title">{t("play.window")}</div>
+
+  <div class="canvas sq-grid">
+    <div class="graph">
+      <div class="sq-node small doormat">
+        <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span class="tag-start">{t("graph.start")}</span></div>
+        <div class="sq-node-body"><span class="clamp"><Message text={t("publish.text")}><Fragment slot="raven">{t("publish.raven")}</Fragment></Message></span></div>
+        <div class="sq-node-divider"></div>
+        <div class="sq-node-row"><span class="row-label">{lookRow}</span><span class="sq-port selected"></span></div>
+      </div>
+      <span class="sq-path selected open-path"></span>
+      <svg class="sq-arrow selected open-arrow" width="10" height="12" viewBox="0 0 10 12">
+        <path d="M0 0v12l10-6z"></path>
+      </svg>
+      <div class="sq-node small text letter">
+        <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.text")}</span></div>
+        <div class="sq-node-body"><span class="clamp"><Message text={t("publish.reply")}><Fragment slot="key">{t("publish.key")}</Fragment></Message></span></div>
+        <div class="sq-node-divider"></div>
+        <div class="sq-node-row"><span class="row-label">{takeRow}</span><span class="sq-port selected"></span></div>
+      </div>
+      <span class="sq-path selected read-1"></span>
+      <span class="sq-path selected read-2"></span>
+      <span class="sq-path selected read-3"></span>
+      <span class="sq-path selected read-4"></span>
+      <svg class="sq-arrow selected read-arrow-right" width="10" height="12" viewBox="0 0 10 12">
+        <path d="M0 0v12l10-6z"></path>
+      </svg>
+      <svg class="sq-arrow selected read-arrow-down" width="12" height="10" viewBox="0 0 12 10">
+        <path d="M0 0h12L6 10z"></path>
+      </svg>
+      <div class="sq-node small text page-two">
+        <div class="sq-node-strip">
+          <span>{t("play.node3.title")}</span><span class="sq-node-tag">{t("graph.text")}</span>
+        </div>
+        <div class="sq-node-body">{t("play.node3.text")}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="strip">
+      <span class="tab is-selected" data-part="tab-run"
+        ><span>{runBefore}<span class="mnemonic">{runLetter}</span>{runAfter}</span></span
+      >
+      <span class="tab" data-part="tab-problems"
+        ><span>{problemsBefore}<span class="mnemonic">{problemsLetter}</span>{problemsAfter}</span><span class="badge"
+          >1</span
+        ></span
+      >
+      <span class="controls" data-part="run-controls">
+        <span class="icon-button wide-only roomy-only" title={t("play.restart")}
+          ><svg viewBox="0 0 24 24"><path d={ICONS.reload}></path></svg></span
+        >
+        <span class="icon-button" data-part="step-back" title={t("play.stepBack")}
+          ><svg viewBox="0 0 24 24"><path d={ICONS.undo}></path></svg></span
+        >
+        <span class="goto wide-only"><span data-part="goto">{t("play.node2.title")}</span><span>▾</span></span>
+        <span class="divider wide-only"></span>
+        <span class="toggle is-pressed"
+          ><svg viewBox="0 0 24 24"><path d={ICONS.sliders}></path></svg><span class="wide-only">{t("play.variables")}</span></span
+        >
+        <span class="toggle wide-only"
+          ><svg viewBox="0 0 24 24"><path d={ICONS.code}></path></svg>{t("play.style")}</span
+        >
+        <span class="toggle wide-only"
+          ><svg viewBox="0 0 24 24"><path d={ICONS.braces}></path></svg>{t("play.script")}</span
+        >
+        <span class="icon-button wide-only roomy-only" title={t("play.popOut")}
+          ><svg viewBox="0 0 24 24"><path d={ICONS.external}></path></svg></span
+        >
+      </span>
+      <span class="controls" data-part="problem-filters" hidden>
+        <span class="toggle is-pressed"
+          ><svg class="error" viewBox="0 0 12 12"><path d={ERROR}></path></svg>1</span
+        >
+        <span class="toggle is-pressed"
+          ><svg class="warning" viewBox="0 0 12 12"><path d={WARNING}></path></svg>0</span
+        >
+      </span>
+      <span class="icon-button close" title={t("play.hidePanel")}
+        ><svg viewBox="0 0 24 24"><path d={ICONS.close}></path></svg></span
+      >
+    </div>
+
+    <div class="run" data-part="run">
+      <div class="output" data-part="output">
+        <img class="picture" src={scene.src} width={scene.width} height={scene.height} alt="" />
+        <div class="page-strip">
+          <span class="page-title">{t("publish.title")}</span><span>{t("publish.restart")}</span>
+        </div>
+        <div class="log" data-part="log">
+          <p class="past" data-part="entry1">
+            <Message text={t("publish.text")}><strong slot="raven">{t("publish.raven")}</strong></Message>
+          </p>
+          <p class="echo" data-part="echo">{t("publish.command")}</p>
+          <p data-part="entry2">
+            <Message text={t("publish.reply")}><strong slot="key">{t("publish.key")}</strong></Message>
+          </p>
+          <p class="prompt"><span data-part="typed" data-text={t("publish.command")}></span><span class="caret"></span></p>
+        </div>
+      </div>
+      <div class="variables">
+        <span class="heading">{t("play.story")}</span>
+        <span class="variable number"
+          ><span class="type">#</span><span class="name">hp</span><span class="value">10</span></span
+        >
+        <span class="variable boolean"
+          ><span class="type">?</span><span class="name">metRaven</span><span class="value" data-part="met">true</span></span
+        >
+        <span class="heading">{t("play.builtIn")}</span>
+        <span class="variable number"
+          ><span class="type">#</span><span class="name">turns</span><span class="value" data-part="turns">1</span></span
+        >
+      </div>
+    </div>
+
+    <div class="problems" data-part="problems" hidden>
+      <div class="group">
+        <span class="chevron">▾</span><span class="group-name">{t("play.node3.title")}</span><span class="badge">1</span>
+      </div>
+      <div class="problem">
+        <svg class="error" viewBox="0 0 12 12"><path d={ERROR}></path></svg><span>{t("play.deadEnd")}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <span class="count"><svg class="error" viewBox="0 0 12 12"><path d={ERROR}></path></svg>1</span>
+    <span class="count"><svg class="warning" viewBox="0 0 12 12"><path d={WARNING}></path></svg>0</span>
+    <span>{t("play.nodes")}</span>
+    <span class="wide-only">{t("play.paths")}</span>
+    <span class="wide-only">{t("play.variableCount")}</span>
+  </div>
+</div>
+
+<script>
+  import { parts, startScene, type Clock } from "../scripts/scene";
+
+  // A run: the reader enters LOOK RAVEN, steps back, then looks at the
+  // Problems tab. The page holds the state after the reply, for readers
+  // without scripts or motion.
+  const root = document.querySelector<HTMLElement>("[data-editor-preview]");
+  if (root) {
+    const part = parts(root);
+    const log = part("log");
+    const typed = part("typed");
+    const toBottom = () => (log.scrollTop = log.scrollHeight);
+
+    const atStart = (start: boolean) => {
+      part("entry1").classList.toggle("past", !start);
+      part("echo").hidden = start;
+      part("entry2").hidden = start;
+      typed.textContent = "";
+      part("met").textContent = start ? "false" : "true";
+      part("turns").textContent = start ? "0" : "1";
+      part("goto").textContent = (start ? root.dataset.start : root.dataset.next) ?? "";
+      toBottom();
+    };
+    const onProblems = (problems: boolean) => {
+      part("tab-run").classList.toggle("is-selected", !problems);
+      part("tab-problems").classList.toggle("is-selected", problems);
+      part("run-controls").hidden = problems;
+      part("problem-filters").hidden = !problems;
+      part("run").hidden = problems;
+      part("problems").hidden = !problems;
+    };
+    const press = async (el: HTMLElement, clock: Clock) => {
+      el.classList.add("is-pressed");
+      await clock.wait(300);
+      el.classList.remove("is-pressed");
+    };
+
+    toBottom();
+    void document.fonts.ready.then(toBottom);
+    startScene(root, async (clock) => {
+      atStart(true);
+      for (;;) {
+        await clock.wait(1800);
+        // The reply shows whole, then is entered.
+        typed.textContent = typed.dataset.text ?? "";
+        await clock.wait(900);
+        atStart(false);
+        await clock.wait(2800);
+        await press(part("step-back"), clock);
+        atStart(true);
+        await clock.wait(1400);
+        onProblems(true);
+        await clock.wait(3000);
+        onProblems(false);
+      }
+    });
+  }
+</script>
+
+<style>
+  .editor {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+    background: var(--sq-panel);
+    color: var(--sq-text);
+    container-type: inline-size;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  svg {
+    flex: none;
+    fill: currentColor;
+  }
+
+  .window-title {
+    height: 28px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sq-chrome);
+    border-bottom: 1px solid var(--sq-border);
+    font-size: 12px;
+    color: var(--sq-text-muted);
+  }
+
+  /* Canvas */
+  .canvas {
+    position: relative;
+    height: 229px;
+    flex: none;
+    overflow: hidden;
+  }
+
+  /*
+   * The graph, centred on the canvas, in a row: Doormat, The letter, Page
+   * two. --w is a node's width and --gap the space between them. On a narrow
+   * canvas Page two moves under Doormat and Read on's path runs down the right
+   * of The letter, 14px out, then back to it. Positions are for a node's
+   * selected, 4px double border; an unselected node's 2px border sits 2px
+   * inside, so the text lines up.
+   */
+  .graph {
+    --w: 184px;
+    --gap: 40px;
+    --left: calc(var(--w) + var(--gap));
+    --right: calc(var(--left) + var(--w));
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--right) + var(--gap) + var(--w));
+    height: 189px;
+    transform: translate(-50%, -50%);
+  }
+
+  .graph .sq-node {
+    position: absolute;
+    width: var(--w);
+  }
+
+  .graph .doormat,
+  .graph .page-two {
+    margin: 2px;
+    width: calc(var(--w) - 4px);
+  }
+
+  /* An unselected node with a role keeps a plain strip; its tag takes the role's colour. */
+  .tag-start {
+    color: var(--sq-green);
+    letter-spacing: 0.08em;
+  }
+
+  .doormat {
+    left: 0;
+    top: 0;
+  }
+
+  .page-two .sq-node-body {
+    height: 45px;
+  }
+
+  /* Bodies show their first three lines, as the canvas clips them. */
+  .clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .letter {
+    left: var(--left);
+    top: 56px;
+  }
+
+  .doormat .sq-node-body,
+  .letter .sq-node-body {
+    height: 60px;
+  }
+
+  .page-two {
+    left: calc(var(--right) + var(--gap));
+    top: 112px;
+  }
+
+  .row-label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .sq-node-row .sq-port {
+    position: absolute;
+    right: -8px;
+    top: 5px;
+  }
+
+  .open-path {
+    left: calc(var(--w) + 4px);
+    top: 97px;
+    width: calc(var(--gap) - 14px);
+    height: 2px;
+  }
+
+  .open-arrow {
+    left: calc(var(--left) - 10px);
+    top: 92px;
+  }
+
+  .read-1 {
+    left: calc(var(--right) + 4px);
+    top: 153px;
+    width: calc(var(--gap) - 14px);
+    height: 2px;
+  }
+
+  .read-arrow-right {
+    left: calc(var(--right) + var(--gap) - 10px);
+    top: 148px;
+  }
+
+  .read-2,
+  .read-3,
+  .read-4,
+  .read-arrow-down {
+    display: none;
+  }
+
+  @container (max-width: 680px) {
+    .graph {
+      --w: 178px;
+      --gap: 26px;
+    }
+
+    .roomy-only {
+      display: none !important;
+    }
+  }
+
+  @container (max-width: 560px) {
+    .graph {
+      --w: 146px;
+      --gap: 24px;
+      width: calc(var(--right) + 14px);
+      height: 293px;
+    }
+
+    .page-two {
+      left: 0;
+      top: 218px;
+    }
+
+    .read-1 {
+      width: 10px;
+    }
+
+    .read-arrow-right {
+      display: none;
+    }
+
+    .read-2,
+    .read-3,
+    .read-4,
+    .read-arrow-down {
+      display: block;
+    }
+
+    .read-2 {
+      left: calc(var(--right) + 12px);
+      top: 153px;
+      width: 2px;
+      height: 53px;
+    }
+
+    .read-3 {
+      left: calc(var(--w) / 2 - 1px);
+      top: 204px;
+      width: calc(var(--right) + 15px - var(--w) / 2);
+      height: 2px;
+    }
+
+    .read-4 {
+      left: calc(var(--w) / 2 - 1px);
+      top: 204px;
+      width: 2px;
+      height: 6px;
+    }
+
+    .read-arrow-down {
+      left: calc(var(--w) / 2 - 6px);
+      top: 210px;
+    }
+  }
+
+  /* Bottom panel: the tab strip, then the Run tab or the Problems tab. */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--sq-border);
+    background: var(--sq-panel);
+  }
+
+  .strip {
+    height: 30px;
+    flex: none;
+    display: flex;
+    align-items: stretch;
+    background: var(--sq-raised);
+    border-bottom: 1px solid var(--sq-border);
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-top: 2px solid transparent;
+    border-right: 1px solid var(--sq-border);
+    color: var(--sq-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tab.is-selected {
+    border-top-color: var(--sq-accent);
+    background: var(--sq-panel);
+    color: var(--sq-text);
+  }
+
+  .mnemonic {
+    color: var(--sq-amber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .tab.is-selected .mnemonic {
+    color: var(--sq-amber);
+  }
+
+  .badge {
+    min-width: 16px;
+    padding: 0 4px;
+    border: 1px solid var(--sq-border-strong);
+    color: var(--sq-text-muted);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 14px;
+    text-align: center;
+  }
+
+  .controls {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+    padding-left: 8px;
+  }
+
+  .icon-button {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sq-text-muted);
+  }
+
+  .icon-button svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .icon-button.is-pressed {
+    background: var(--sq-hover);
+    color: var(--sq-text);
+  }
+
+  .close {
+    margin: auto 4px auto 6px;
+  }
+
+  .goto {
+    width: 112px;
+    height: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 8px;
+    border: 1px solid var(--sq-border);
+    background: var(--sq-canvas);
+    font-size: 11px;
+  }
+
+  .goto span:first-child {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .goto span:last-child {
+    color: var(--sq-text-muted);
+  }
+
+  .divider {
+    width: 1px;
+    height: 18px;
+    flex: none;
+    background: var(--sq-border);
+  }
+
+  .toggle {
+    height: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    border: 1px solid var(--sq-border);
+    color: var(--sq-text-muted);
+    font-size: 11px;
+  }
+
+  .toggle.is-pressed {
+    border-color: var(--sq-border-strong);
+    background: var(--sq-panel);
+    color: var(--sq-text);
+  }
+
+  .toggle svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  svg.error {
+    color: var(--sq-red);
+  }
+
+  svg.warning {
+    color: var(--sq-amber);
+  }
+
+  .run {
+    height: 196px;
+    display: flex;
+    min-height: 0;
+  }
+
+  /* The Run output: the story in Pioneer, whatever the site's colours. */
+  .output {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 12px 0;
+    background: #000000;
+    color: #bfbfbf;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    line-height: 1.9;
+    text-transform: uppercase;
+    -webkit-font-smoothing: none;
+  }
+
+  .picture {
+    flex: none;
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    image-rendering: pixelated;
+    outline: 2px solid #8a8a8a;
+    outline-offset: -2px;
+  }
+
+  .page-strip {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    height: 2em;
+    margin-top: 8px;
+    padding: 0 0.7em;
+    line-height: 2em;
+    background: #bfbfbf;
+    color: #000000;
+    white-space: nowrap;
+  }
+
+  .page-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Earlier text scrolls away under the strip, as on the page. */
+  .log {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 8px 0;
+  }
+
+  .log p {
+    margin: 0 0 1em;
+  }
+
+  .log strong {
+    font-weight: normal;
+    color: #ffffff;
+  }
+
+  .log .past,
+  .log .past strong {
+    color: #8a8a8a;
+  }
+
+  .echo,
+  .prompt {
+    color: #ffffff;
+  }
+
+  .log .prompt {
+    margin: 0;
+  }
+
+  .echo::before,
+  .prompt::before {
+    content: "> ";
+    white-space: pre;
+  }
+
+  .prompt .caret {
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.12em;
+  }
+
+  .variables {
+    width: 196px;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 8px;
+    border-left: 1px solid var(--sq-border);
+    background: var(--sq-panel);
+    font-size: 12px;
+  }
+
+  .heading {
+    padding: 8px 12px 4px;
+    color: var(--sq-text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .variable {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  .number {
+    --type: var(--sq-green);
+  }
+
+  .boolean {
+    --type: var(--sq-magenta);
+  }
+
+  .type {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--type);
+    color: var(--type);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .name {
+    color: var(--type);
+  }
+
+  .value {
+    color: var(--sq-text-muted);
+  }
+
+  .problems {
+    height: 196px;
+    padding-top: 4px;
+    font-size: 12px;
+  }
+
+  .group,
+  .problem {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .group {
+    padding: 0 12px;
+  }
+
+  .chevron {
+    color: var(--sq-text-muted);
+    font-size: 10px;
+  }
+
+  .group-name {
+    flex: 1;
+  }
+
+  .problem {
+    padding-left: 44px;
+  }
+
+  .problem svg,
+  .count svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .status {
+    height: 24px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 10px;
+    border-top: 1px solid var(--sq-border);
+    background: var(--sq-chrome);
+    color: var(--sq-text-muted);
+    font-size: 11px;
+  }
+
+  .count {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: -6px;
+  }
+
+  @container (max-width: 560px) {
+    .canvas {
+      height: 325px;
+    }
+
+    .wide-only {
+      display: none !important;
+    }
+
+    .variables {
+      width: 150px;
+    }
+
+    .output {
+      padding: 8px 8px 0;
+      font-size: 8px;
+    }
+
+    .picture {
+      height: 56px;
+    }
+  }
+</style>

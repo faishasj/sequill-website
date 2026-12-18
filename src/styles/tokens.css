@@ -1,0 +1,135 @@
+/*
+ * Site colours, from sequill-desktop's COLOR_TOKENS (src/color-mode.ts).
+ * Dark is the default; light applies when the reader's setting asks for it
+ * (see the theme script in layouts/Base.astro). Opaque colours only.
+ */
+:root {
+  --sq-canvas: #141414;
+  --sq-panel: #1c1c1c;
+  --sq-raised: #242424;
+  --sq-border: #2e2e2e;
+  --sq-border-strong: #454545;
+  --sq-text: #e4e4e0;
+  --sq-text-body: #b8b8b2;
+  --sq-text-muted: #9a9a94;
+  --sq-selection: #f5d547;
+  --sq-on-selection: #141414;
+  --sq-link: #f5d547;
+  --sq-link-hover: #fff4bf;
+  --sq-grid-dot: #2c2c2c;
+  --sq-chrome: #181818;
+
+  /* The story graph: canvas nodes and paths, as in the editor. */
+  --node-bg: #1c1c1c;
+  --node-border: #454545;
+  --node-strip: #242424;
+  --node-divider: #2e2e2e;
+  --node-start: #5fd068;
+  --node-end: #f0645a;
+  --node-on-role: #1c1c1c;
+  --node-selected: #f5d547;
+  --node-selected-strip: #f5d547;
+  --node-on-selected: #141414;
+  --edge: #7a7a74;
+  --edge-selected: #f5d547;
+
+  /* Previews of the editor and a browser */
+  --preview-pane: #141414;
+  --preview-pane-header: #1c1c1c;
+  /* The editor's accent, hover and type colours, for the editor preview. */
+  --sq-hover: #2a2a2a;
+  --sq-accent: #3b5bdb;
+  --sq-accent-text: #7c94f2;
+  --sq-amber: #f5d547;
+  --sq-cyan: #4fd1d9;
+  --sq-magenta: #e06ad8;
+  --sq-green: #5fd068;
+  --sq-red: #f0645a;
+
+  /* Buttons */
+  --button-primary: #f5d547;
+  --button-primary-border: #f5d547;
+  --button-on-primary: #141414;
+  --button-secondary: #1c1c1c;
+  --button-secondary-border: #454545;
+
+  --mark-bg: #1c1c1c;
+  --mark-edge: #1c1c1c;
+  --mark-outline: #1c1c1c;
+  --mark-wall: #e4e4e0;
+  --mark-lip: #e4e4e0;
+  --mark-nib: #e4e4e0;
+  --mark-bevel: #9a9a94;
+  --mark-ink: #1f2f8f;
+  --mark-glint: #7c94f2;
+  --mark-shade: #111a55;
+  --mark-vane: #f5d547;
+  --mark-rachis: #fff4bf;
+
+  --sq-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --sq-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --sq-canvas: #f5f4f0;
+  --sq-panel: #ffffff;
+  --sq-raised: #f0eee8;
+  --sq-border: #dddad2;
+  --sq-border-strong: #b9b5ab;
+  --sq-text: #1b1b1b;
+  --sq-text-body: #3a3a36;
+  --sq-text-muted: #62625c;
+  --sq-selection: #ffe066;
+  --sq-on-selection: #1b1b1b;
+  --sq-link: #2f4bc4;
+  --sq-link-hover: #1b1b1b;
+  --sq-grid-dot: #d6d3ca;
+  --sq-chrome: #faf9f6;
+
+  --node-bg: #ffffff;
+  --node-border: #b9b5ab;
+  --node-strip: #f0eee8;
+  --node-divider: #dddad2;
+  --node-start: #257a2c;
+  --node-end: #b42318;
+  --node-on-role: #ffffff;
+  --node-selected: #8a5a00;
+  --node-selected-strip: #ffe066;
+  --node-on-selected: #1b1b1b;
+  --edge: #86827a;
+  --edge-selected: #8a5a00;
+
+  --preview-pane: #ffffff;
+  --preview-pane-header: #faf9f6;
+  --sq-hover: #e9e7e0;
+  --sq-accent: #2f4bc4;
+  --sq-accent-text: #2f4bc4;
+  --sq-amber: #8a5a00;
+  --sq-cyan: #0a727a;
+  --sq-magenta: #a8279f;
+  --sq-green: #257a2c;
+  --sq-red: #b42318;
+
+  --button-primary: #ffe066;
+  --button-primary-border: #1b1b1b;
+  --button-on-primary: #1b1b1b;
+  --button-secondary: #ffffff;
+  --button-secondary-border: #b9b5ab;
+
+  --mark-bg: #f5f4f0;
+  --mark-edge: #1b1b1b;
+  --mark-outline: #1b1b1b;
+  --mark-wall: #1b1b1b;
+  --mark-lip: #1b1b1b;
+  --mark-nib: #ffffff;
+  --mark-bevel: #62625c;
+  --mark-ink: #2f4bc4;
+  --mark-glint: #ffffff;
+  --mark-shade: #1b1b1b;
+  --mark-vane: #ffe066;
+  --mark-rachis: #8a5a00;
+
+  color-scheme: light;
+}

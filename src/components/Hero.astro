@@ -1,0 +1,190 @@
+---
+import Mark from "./Mark.astro";
+import Wordmark from "./Wordmark.astro";
+import StoryGraph from "./StoryGraph.astro";
+import Message from "./Message.astro";
+import { LINKS } from "../data/links";
+import { toLocale, useTranslations } from "../i18n";
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<section class="hero sq-grid">
+  <div class="inner">
+    <div class="intro">
+      <h1>
+        <Mark size={128} class="logo" />
+        <span data-hero-logo class="logo-sentinel"></span>
+        <Wordmark scale={11} class="wordmark" />
+      </h1>
+      <p class="tagline">{t("hero.tagline")}</p>
+      <div class="actions">
+        <a class="button primary" href={LINKS.download}>
+          <span class="wide-only">
+            <Message text={t("hero.download")}><span slot="os" data-os>macOS</span></Message>
+          </span>
+          <span class="narrow-only">{t("hero.downloadNarrow")}</span>
+        </a>
+        <a class="button secondary" href={LINKS.webApp}>{t("hero.webApp")}</a>
+      </div>
+      <p class="note">
+        <span class="wide-only">
+          <Message text={t("hero.note")}>
+            <a slot="first" href={LINKS.download} data-os-other>Windows</a>
+            <a slot="second" href={LINKS.download} data-os-other>Linux</a>
+          </Message>
+        </span>
+        <span class="narrow-only">{t("hero.noteNarrow")}</span>
+      </p>
+    </div>
+    <StoryGraph />
+  </div>
+</section>
+
+<script>
+  // Offer the download for the reader's own system, and the other two after it.
+  const OSES = ["macOS", "Windows", "Linux"] as const;
+  const nav = navigator as Navigator & { userAgentData?: { platform: string } };
+  const platform = nav.userAgentData?.platform || navigator.userAgent;
+  const os = /win/i.test(platform)
+    ? "Windows"
+    : /linux|x11/i.test(platform) && !/android/i.test(platform)
+      ? "Linux"
+      : "macOS";
+  const others = OSES.filter((name) => name !== os);
+  document.querySelectorAll("[data-os]").forEach((el) => (el.textContent = os));
+  document.querySelectorAll("[data-os-other]").forEach((el, i) => (el.textContent = others[i]));
+</script>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-top: 66px;
+  }
+
+  .inner {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 600px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+    color: var(--sq-text);
+  }
+
+  h1 :global(.wordmark) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* The nav's bar shows once this point, the logo's bottom, scrolls away. */
+  .logo-sentinel {
+    display: block;
+    height: 1px;
+    margin-top: -33px;
+  }
+
+  .tagline {
+    margin: 0;
+    max-width: 30em;
+    font-family: var(--sq-font-sans);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--sq-text-body);
+    text-wrap: balance;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .actions .button {
+    min-height: 52px;
+    padding: 0 26px;
+    font-size: 15px;
+  }
+
+  .note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--sq-text-muted);
+    text-wrap: balance;
+  }
+
+  .narrow-only {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .hero {
+      min-height: 0;
+    }
+
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 560px;
+      padding: 64px 16px 72px;
+      gap: 56px;
+    }
+
+    .intro {
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 4px;
+    }
+
+    h1 :global(.wordmark) {
+      width: 287px;
+    }
+
+    .tagline {
+      font-size: 17px;
+    }
+
+    .actions {
+      width: 100%;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .note {
+      font-size: 12px;
+    }
+
+    .wide-only {
+      display: none;
+    }
+
+    .narrow-only {
+      display: inline;
+    }
+  }
+</style>
