@@ -374,6 +374,7 @@ mobile-starlight-toc summary {
 }
 
 .right-sidebar-panel starlight-toc a {
+  border-radius: 0;
   padding: 0 0 0 10px !important;
   text-decoration: none;
   border-left: 2px solid var(--sq-border);
@@ -430,4 +431,10 @@ mobile-starlight-toc .toggle {
 mobile-starlight-toc .dropdown {
   border-radius: 0;
   border: 2px solid var(--sq-border-strong);
+}
+
+/* Expressive Code's copy button, square like everything else. */
+.expressive-code .copy button,
+.expressive-code .copy button div {
+  border-radius: 0;
 }
