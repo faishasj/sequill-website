@@ -1,0 +1,133 @@
+---
+title: Scripting API reference
+description: A detailed reference for the functions, events and values available to story scripts.
+draft: true
+sidebar:
+  order: 3
+---
+
+A story script works with the story through the global `sequill` object. [Scripts](/docs/advanced/scripts/) explains how to write one, with examples.
+
+## sequill.define
+
+```js
+sequill.define(name, fn)
+```
+
+Adds a function the story can call by `name`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `name` | string | Letters, digits and `_`, not starting with a digit. Defining a name again replaces the function. |
+| `fn` | function | Called with copies of its arguments. Its return value is copied too. |
+
+How the story calls `fn`, and what it must return, depends on where it's used:
+
+| Used in | Arguments | Must return | Otherwise |
+| --- | --- | --- | --- |
+| A Number value, such as `roll(2, 3)` | The numbers between the brackets | A finite number | The value can't be calculated, so its action changes nothing and its condition isn't met |
+| The **set by function** action | The variable's or map entry's current value | A value of its type (see [Values](#values)) | The variable keeps its value. A Number result is kept within **Min** and **Max** |
+| A condition's **ƒ Function** row | None | `true` or `false` | The condition isn't met |
+
+Throws if `name` isn't a valid name or `fn` isn't a function. Names the app already uses (`min`, `max`, `round`, `floor`, `ceil`, `abs`, `random`) are never called from Number values.
+
+## sequill.on
+
+```js
+sequill.on(event, fn)
+```
+
+Runs `fn` each time `event` happens. Add as many handlers as you like. An error thrown in a handler is reported, and the other handlers still run.
+
+| Event | Arguments | When |
+| --- | --- | --- |
+| `"render"` | `node` | After every change to the page, which can be while the typewriter is still typing |
+| `"entry"` | `element`, `node` | As each node's text is added to the page, before the typewriter starts on it, and again for every entry when the page is redrawn, as after **Step back** |
+
+`element` is the entry's `div.node` element. `node` describes the current node, or for `"entry"`, the entry's node:
+
+| Property | Type | Description |
+| --- | --- | --- |
+| `nodeId` | string | The node's ID |
+| `anchor` | string or `undefined` | The node's **Anchor** |
+| `tags` | string[] | The node's **Tags**, empty when it has none |
+| `state` | string | `"render"` only. The page's state: `"text"`, `"choice"`, `"auto"`, `"delay"` or `"ended"` |
+
+Throws if `event` isn't `"render"` or `"entry"`, or `fn` isn't a function.
+
+## sequill.get
+
+```js
+sequill.get(name)
+```
+
+Returns a copy of a variable's value. `name` is the name you'd write in `{{…}}`: a story variable, or `response`, `lastNode`, `nextNode`, `visits` or `turns`.
+
+Inside a function the story calls, it returns the value as of the step in progress. Before the story starts, it returns `undefined`.
+
+Throws if no variable has that name.
+
+## sequill.set
+
+```js
+sequill.set(name, value)
+```
+
+Sets a story variable to a copy of `value`, as an action would. A Number is kept within **Min** and **Max**. A value of the wrong type changes nothing and reports an error.
+
+The change applies once the page finishes drawing. Before the story starts, it does nothing.
+
+Throws if no variable has that name, if the variable is built in, or if it's called inside a function the story calls.
+
+## sequill.reply
+
+```js
+sequill.reply(text)
+```
+
+Replies as the reader. On a Choice node, it picks the choice or link whose label is `text`. On a Text node, it's a typed reply, even if `text` matches a link. It applies once the page finishes drawing.
+
+Throws if it's called inside a function the story calls.
+
+## sequill.restart
+
+```js
+sequill.restart()
+```
+
+Starts the story over, as the page's **Restart** does: it clears the reader's saved progress and reloads the page, so the script runs again.
+
+Throws if it's called inside a function the story calls.
+
+## sequill.random
+
+```js
+sequill.random()
+```
+
+Returns a number from 0 up to, but not including, 1. Use it rather than `Math.random()` to roll with the same source as the story's own random actions.
+
+## Values
+
+`get` returns, `set` accepts and **set by function** must return these JavaScript values:
+
+| Variable type | Value | Example |
+| --- | --- | --- |
+| Text | string | `"Alice"` |
+| Number | finite number | `3` |
+| Boolean | `true` or `false` | `true` |
+| List | array of strings | `["rope", "bread"]` |
+| Map | object of its entries, each a value of the map's type | `{ "alice": 2, "bob": 0 }` |
+
+Built-in variables read as:
+
+| Name | Value |
+| --- | --- |
+| `response` | The reader's last reply, or the label of their last choice |
+| `lastNode`, `nextNode` | A node ID |
+| `visits` | An object of visit counts, keyed by node ID |
+| `turns` | The number of replies that matched a path |
+
+## Errors
+
+In the Run tab, errors are counted on **Script** and listed in its pane under **Errors**. In an export, they go to the browser's console. A function the story calls is named in its errors, as in `roll(): sides is not defined`.
