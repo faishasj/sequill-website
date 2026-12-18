@@ -6,6 +6,7 @@ sidebar:
   order: 2
 ---
 
+import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
 A Sequill story is a graph. Each **node** holds a passage of text, and **paths** lead from one node to the next. The reader moves along the paths by picking a choice or typing a reply.
@@ -14,7 +15,7 @@ Here you'll write a story with one decision: a door the reader can open or walk 
 
 ## Start a story
 
-1. On the welcome screen, choose **New story** (<kbd>⌘</kbd> <kbd>N</kbd>).
+1. On the welcome screen, choose **New story** (<Keys k="Mod+N" />).
 2. Pick a theme. It sets how the story looks to readers, and you can change it at any time. **Inkwell** is a good start.
 3. Choose **Create story**.
 
@@ -34,7 +35,7 @@ The text shows in the node on the canvas as you type.
 
 A new node waits for the reader to type a reply. This one should offer choices instead.
 
-1. Open the **Paths** tab (<kbd>⌥</kbd> <kbd>P</kbd>).
+1. Open the **Paths** tab (<Keys k="Alt+P" />).
 2. Set **Path type** to **Choice**.
 3. Choose **+ Choice** twice, and name the choices `Open the door` and `Walk away`.
 
@@ -56,7 +57,7 @@ A node with no paths out is a dead end, and the Problems tab reports it. Tell Se
 
 ## Play it
 
-Press <kbd>⌘</kbd> <kbd>R</kbd>. The story plays in the **Run** tab at the bottom, in its theme, as a reader will see it. Pick a choice, then choose **Restart** to try the other.
+Press <Keys k="Mod+R" />. The story plays in the **Run** tab at the bottom, in its theme, as a reader will see it. Pick a choice, then choose **Restart** to try the other.
 
 <Shot id="first-story-run" alt="The Run tab playing the story in Inkwell: the opening line, then the two choices as buttons." />
 
@@ -64,13 +65,13 @@ Keep the Run tab open while you write: edits show in the run straight away.
 
 ## Save it
 
-Press <kbd>⌘</kbd> <kbd>S</kbd> and choose where to keep the story. It saves as a `.sequill` file. From then on, Sequill saves your changes as you work.
+Press <Keys k="Mod+S" /> and choose where to keep the story. It saves as a `.sequill` file. From then on, Sequill saves your changes as you work.
 
 To give the story a title, open **Story settings** from the activity bar on the left and fill in **Title**.
 
 ## Export it
 
-Press <kbd>⌘</kbd> <kbd>E</kbd> to open the **Export** view, then choose **Export story…**. You get one HTML file with everything inside it. Open it in a browser, send it to a friend, or put it on any website.
+Press <Keys k="Mod+E" /> to open the **Export** view, then choose **Export story…**. You get one HTML file with everything inside it. Open it in a browser, send it to a friend, or put it on any website.
 
 ## Next
 

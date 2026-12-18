@@ -341,7 +341,8 @@ site-search dialog {
 
 /* Keys sit inline: Starlight's spacing between neighbouring elements would lift a line that has two. */
 .sl-markdown-content kbd {
-  margin: 0;
+  margin: 0 0.15em;
+  white-space: nowrap;
 }
 
 .starlight-aside--caution .starlight-aside__title::before,

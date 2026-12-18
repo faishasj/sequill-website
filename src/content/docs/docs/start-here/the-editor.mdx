@@ -6,6 +6,7 @@ sidebar:
   order: 3
 ---
 
+import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
 ## The window
@@ -25,8 +26,8 @@ Every edge between areas can be dragged to resize it.
 
 ## Sidebar views
 
-- **Explorer** (<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd>) lists every node, portal and comment in the story, with its variables in a pane underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
-- **Export** (<kbd>⌘</kbd> <kbd>E</kbd>) turns the story into a web page.
+- **Explorer** (<Keys k="Mod+Shift+E" />) lists every node, portal and comment in the story, with its variables in a pane underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
+- **Export** (<Keys k="Mod+E" />) turns the story into a web page.
 - **Story settings** holds the title, theme, custom CSS, reader options and script.
 
 ## Canvas
@@ -42,30 +43,27 @@ Each node is a small window. The title strip shows its name and the kind of node
 
 The inspector edits the selected node, in four tabs:
 
-| Tab | Holds |
-| --- | --- |
-| **Content** (<kbd>⌥</kbd> <kbd>C</kbd>) | The text the reader sees |
-| **Paths** (<kbd>⌥</kbd> <kbd>P</kbd>) | The path type, choices, and where each path leads |
-| **Actions** (<kbd>⌥</kbd> <kbd>A</kbd>) | Changes to variables as the story enters or leaves the node |
-| **Properties** (<kbd>⌥</kbd> <kbd>E</kbd>) | Its name, delay, role, and hooks for custom CSS |
+| Tab | Shortcut | Holds |
+| --- | --- | --- |
+| **Content** | <Keys k="Alt+C" /> | The text the reader sees |
+| **Paths** | <Keys k="Alt+P" /> | The path type, choices, and where each path leads |
+| **Actions** | <Keys k="Alt+A" /> | Changes to variables as the story enters or leaves the node |
+| **Properties** | <Keys k="Alt+E" /> | Its name, delay, role, and hooks for custom CSS |
 
 A tab the node can't use is greyed out.
 
 ## Bottom panel
 
-<kbd>⌘</kbd> <kbd>J</kbd> shows or hides it.
+<Keys k="Mod+J" /> shows or hides it.
 
-- **Run** (<kbd>⌥</kbd> <kbd>R</kbd>) plays the story as a reader will see it. Press <kbd>⌘</kbd> <kbd>R</kbd> to start it from the top.
-- **Problems** (<kbd>⌥</kbd> <kbd>O</kbd>) lists anything that would stop or stall the story, and anything that looks unintended. Click a problem to go to it.
+- **Run** (<Keys k="Alt+R" />) plays the story as a reader will see it. Press <Keys k="Mod+R" /> to start it from the top.
+- **Problems** (<Keys k="Alt+O" />) lists anything that would stop or stall the story, and anything that looks unintended. Click a problem to go to it.
 
 ## Command palette
 
-Press <kbd>⌘</kbd> <kbd>K</kbd> and start typing. The palette finds every command, with its shortcut, and every node by name, so it's also the quickest way to jump around a large story.
+Press <Keys k="Mod+K" /> and start typing. The palette finds every command, with its shortcut, and every node by name, so it's also the quickest way to jump around a large story.
 
 ## Settings
 
-**Settings…** (<kbd>⌘</kbd> <kbd>,</kbd>) holds the app's own options: language, autosave, colour mode and text size, how the canvas behaves, and the defaults for new nodes and exports.
+**Settings…** (<Keys k="Mod+," />) holds the app's own options: language, autosave, colour mode and text size, how the canvas behaves, and the defaults for new nodes and exports.
 
-:::tip
-Shortcuts here are for macOS. On Windows and Linux, use <kbd>Ctrl</kbd> for <kbd>⌘</kbd> and <kbd>Alt</kbd> for <kbd>⌥</kbd>.
-:::

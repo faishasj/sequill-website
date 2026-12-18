@@ -31,7 +31,7 @@ Keep pages short. A page that needs more than six sections is two pages.
 
 ## The app's words
 
-Use the editor's terms, exactly, and never a synonym. They're defined in sequill-desktop's `.claude/rules/ui-copy.md` and the messages in `src/i18n/locales/en-US/`. Check every label against those messages before using it. The ones that come up most:
+Use the editor's terms, exactly, and never a synonym. They're the messages in sequill-desktop's `src/i18n/locales/en-US/`: check every label against them before using it. The ones that come up most:
 
 | Say | Never |
 | --- | --- |
@@ -51,10 +51,10 @@ Use the editor's terms, exactly, and never a synonym. They're defined in sequill
 
 ## Keys
 
-- Shortcuts are written for macOS, one `<kbd>` per key, separated by spaces: `<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd>`.
-- Use the symbols ⌘ ⌥ ⇧ ⌃ ↵ ⌫, and letters as capitals.
-- Give a shortcut in brackets after the action it runs, the first time on a page: "choose **New story** (<kbd>⌘</kbd> <kbd>N</kbd>)".
-- Windows and Linux keys are explained once, on The editor at a glance. Don't repeat them per page.
+- Write a shortcut with the `Keys` component, spelled as in the app's `COMMAND_SPECS` (sequill-desktop `src/features/commands/command-specs.ts`): `<Keys k="Mod+Shift+E" />`. It shows the chord as the app does on the reader's system: `⇧⌘E` on a Mac, `Ctrl+Shift+E` elsewhere. Check every shortcut against `COMMAND_SPECS` (or the Electron menu in `src/index.ts` for `native` ones); never write one from memory.
+- A key that isn't a shortcut, such as Enter on the canvas or the arrow keys, is a plain `<kbd>`, written as the app shows it (`<kbd>↵</kbd>`).
+- Give a shortcut in brackets after the action it runs, the first time on a page: "choose **New story** (<Keys k="Mod+N" />)".
+- A page that uses `Keys` is `.mdx` and imports it: `import Keys from "../../../../components/docs/Keys.astro";`.
 
 ## Boxes
 

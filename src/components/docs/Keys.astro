@@ -1,0 +1,27 @@
+---
+/**
+ * A shortcut, shown as the app shows it on the reader's system: `⇧⌘E` on a Mac, `Ctrl+Shift+E`
+ * elsewhere. Write it as in the app's COMMAND_SPECS: <Keys k="Mod+Shift+E" />.
+ * The page is built with the Mac form, so search and readers without JavaScript see that.
+ */
+import { formatShortcut } from "../../scripts/shortcuts";
+
+interface Props {
+  /** The shortcut, as `Mod+Shift+E`, `Alt+P` or `F5`. */
+  k: string;
+}
+
+const { k } = Astro.props;
+---
+
+<kbd data-shortcut={k}>{formatShortcut(k, true)}</kbd>
+
+<script>
+  import { formatShortcut, isApplePlatform } from "../../scripts/shortcuts";
+
+  if (!isApplePlatform()) {
+    for (const kbd of document.querySelectorAll<HTMLElement>("kbd[data-shortcut]")) {
+      kbd.textContent = formatShortcut(kbd.dataset.shortcut!, false);
+    }
+  }
+</script>
