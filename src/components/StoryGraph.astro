@@ -224,22 +224,6 @@ const ARROWS: [number, number, boolean][] = [
     opacity: 0;
   }
 
-  [data-slot] :global(.caret) {
-    display: inline-block;
-    width: 0.5em;
-    height: 1.05em;
-    margin-left: 1px;
-    vertical-align: -0.18em;
-    background: currentColor;
-    animation: blink 1s steps(1) infinite;
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     [data-slot] {
       transition: none;

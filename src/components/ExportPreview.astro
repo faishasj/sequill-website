@@ -8,22 +8,65 @@ import { toLocale, useTranslations } from "../i18n";
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
 
-<div class="browser" role="img" aria-label={t("publish.label")}>
+<div class="browser" role="img" aria-label={t("publish.label")} data-export-preview>
   <div class="bar">
     <span class="dots"><span></span><span></span><span></span></span>
-    <span class="address">{t("publish.address")}</span>
+    <span class="address"><span data-part="address">{t("publish.address")}</span></span>
   </div>
   <div class="page">
-    <div class="story">
-      <span class="title">{t("publish.title")}</span>
-      <span>{t("publish.text")}</span>
-      <span class="choices">
-        <span class="picked">{t("publish.choice1")}</span>
-        <span>{t("publish.choice2")}</span>
+    <div class="story" data-part="story">
+      <span class="title" data-part="title">{t("publish.title")}</span>
+      <span data-part="text">{t("publish.text")}</span>
+      <span class="choices" data-part="choices">
+        <span class="picked" data-part="choice1">{t("publish.choice1")}</span>
+        <span data-part="choice2">{t("publish.choice2")}</span>
       </span>
     </div>
   </div>
 </div>
+
+<script>
+  import { clear, fadeReset, hide, parts, show, startScene, type } from "../scripts/scene";
+
+  // The address is typed, the page loads, the story types out and the reader
+  // moves between its choices.
+  const root = document.querySelector<HTMLElement>("[data-export-preview]");
+  if (root) {
+    const part = parts(root);
+    const pick = (n: 1 | 2) => {
+      part("choice1").classList.toggle("picked", n === 1);
+      part("choice2").classList.toggle("picked", n === 2);
+    };
+    const reset = () => {
+      clear(part("address"));
+      hide(part("story"), part("choices"));
+      clear(part("title"));
+      clear(part("text"));
+      pick(1);
+    };
+
+    startScene(root, async (clock) => {
+      reset();
+      for (;;) {
+        await clock.wait(600);
+        await type(part("address"), clock, 45);
+        await clock.wait(500);
+        show(part("story"));
+        await clock.wait(300);
+        await type(part("title"), clock, 40);
+        await type(part("text"), clock, 30);
+        await clock.wait(300);
+        show(part("choices"));
+        for (const n of [2, 1, 2, 1] as const) {
+          await clock.wait(900);
+          pick(n);
+        }
+        await clock.wait(3000);
+        await fadeReset(root, clock, reset);
+      }
+    });
+  }
+</script>
 
 <style>
   .browser {

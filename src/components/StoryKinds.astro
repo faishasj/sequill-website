@@ -8,13 +8,13 @@ import { toLocale, useTranslations } from "../i18n";
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
 
-<div class="kinds" role="img" aria-label={t("engine.label")}>
+<div class="kinds" role="img" aria-label={t("engine.label")} data-story-kinds>
   <div class="window">
     <div class="title">{t("engine.choice.title")}</div>
     <div class="choice">
-      <span>{t("engine.choice.text")}</span>
-      <span class="options">
-        <span>{t("engine.choice.option1")}</span>
+      <span data-part="choice-text">{t("engine.choice.text")}</span>
+      <span class="options" data-part="choice-options">
+        <span data-part="choice-pick">{t("engine.choice.option1")}</span>
         <span>{t("engine.choice.option2")}</span>
       </span>
     </div>
@@ -23,20 +23,22 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="window">
     <div class="title">{t("engine.adventure.title")}</div>
     <div class="adventure">
-      <span class="command">&gt; {t("engine.adventure.command1")}</span>
-      <span>{t("engine.adventure.reply")}</span>
-      <span class="command">&gt; {t("engine.adventure.command2")}</span>
-      <span>&gt; <span class="cursor"></span></span>
+      <span class="command">&gt; <span data-part="command1">{t("engine.adventure.command1")}</span></span>
+      <span data-part="reply">{t("engine.adventure.reply")}</span>
+      <span class="command" data-part="prompt2"
+        >&gt; <span data-part="command2">{t("engine.adventure.command2")}</span></span
+      >
+      <span data-part="prompt3">&gt; <span class="cursor"></span></span>
     </div>
   </div>
 
   <div class="window">
     <div class="title">{t("engine.chat.title")}</div>
-    <div class="chat">
-      <span class="them">{t("engine.chat.message1")}</span>
-      <span class="them">{t("engine.chat.message2")}</span>
-      <span class="you">{t("engine.chat.reply")}</span>
-      <span class="them typing">•••</span>
+    <div class="chat" data-part="chat">
+      <span class="them" data-part="message1">{t("engine.chat.message1")}</span>
+      <span class="them" data-part="message2">{t("engine.chat.message2")}</span>
+      <span class="you" data-part="chat-reply">{t("engine.chat.reply")}</span>
+      <span class="them typing" data-part="chat-typing">•••</span>
     </div>
   </div>
 
@@ -48,13 +50,89 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       <span class="ground"></span>
       <span class="house"></span>
       <span class="tower"></span>
-      <div class="textbox">
+      <div class="textbox" data-part="textbox">
         <span class="speaker">{t("engine.novel.speaker")}</span>
-        {t("engine.novel.line")}
+        <span data-part="line">{t("engine.novel.line")}</span>
       </div>
     </div>
   </div>
 </div>
+
+<script>
+  import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
+
+  // Each story plays its first moments, a little after the one before.
+  const root = document.querySelector<HTMLElement>("[data-story-kinds]");
+  if (root) {
+    const part = parts(root);
+    const reset = () => {
+      clear(part("choice-text"));
+      hide(part("choice-options"));
+      part("choice-pick").classList.remove("is-picked");
+      clear(part("command1"));
+      clear(part("reply"));
+      clear(part("command2"));
+      hide(part("prompt2"), part("prompt3"));
+      // Messages stack as they arrive, so keep the room they'll fill.
+      const chat = part("chat");
+      chat.style.minHeight = "";
+      chat.style.minHeight = `${chat.offsetHeight}px`;
+      for (const name of ["message1", "message2", "chat-reply", "chat-typing"]) part(name).hidden = true;
+      hide(part("textbox"));
+      clear(part("line"));
+    };
+
+    const choice = async (clock: Clock) => {
+      await type(part("choice-text"), clock, 28);
+      await clock.wait(400);
+      show(part("choice-options"));
+      await clock.wait(1400);
+      part("choice-pick").classList.add("is-picked");
+    };
+
+    const adventure = async (clock: Clock) => {
+      await clock.wait(500);
+      await type(part("command1"), clock, 55);
+      await clock.wait(300);
+      await type(part("reply"), clock, 18);
+      await clock.wait(700);
+      show(part("prompt2"));
+      await type(part("command2"), clock, 55);
+      show(part("prompt3"));
+    };
+
+    const chat = async (clock: Clock) => {
+      const typing = part("chat-typing");
+      for (const message of ["message1", "message2"]) {
+        await clock.wait(500);
+        typing.hidden = false;
+        await clock.wait(900);
+        typing.hidden = true;
+        part(message).hidden = false;
+      }
+      await clock.wait(1200);
+      part("chat-reply").hidden = false;
+      await clock.wait(700);
+      typing.hidden = false;
+    };
+
+    const novel = async (clock: Clock) => {
+      await clock.wait(1500);
+      show(part("textbox"));
+      await type(part("line"), clock, 40);
+    };
+
+    startScene(root, async (clock) => {
+      reset();
+      for (;;) {
+        await Promise.all([choice(clock), adventure(clock), chat(clock), novel(clock)]);
+        await clock.wait(5000);
+        await fadeReset(root, clock, reset);
+        await clock.wait(400);
+      }
+    });
+  }
+</script>
 
 <style>
   .kinds {
@@ -108,6 +186,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     text-underline-offset: 3px;
   }
 
+  .options .is-picked {
+    background: #1b1b1b;
+    color: #fafaf7;
+  }
+
   /* Phosphor-style terminal */
   .adventure {
     flex: 1;
@@ -128,6 +211,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 
   .cursor {
     display: inline-block;
+    animation: caret-blink 1s steps(1) infinite;
     width: 8px;
     height: 14px;
     vertical-align: -2px;
@@ -163,6 +247,10 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     align-self: flex-end;
     background: #2f4bc4;
     color: #ffffff;
+  }
+
+  .chat [hidden] {
+    display: none;
   }
 
   .them.typing {
@@ -242,6 +330,12 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-size: 12px;
     font-weight: 600;
     color: #f5d547;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor {
+      animation: none;
+    }
   }
 
   @media (max-width: 999px) {

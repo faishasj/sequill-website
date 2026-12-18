@@ -17,11 +17,11 @@ const PATH = [
 ];
 ---
 
-<div class="editor" role="img" aria-label={t("play.label")}>
+<div class="editor" role="img" aria-label={t("play.label")} data-editor-preview>
   <div class="window-title">{t("play.window")}</div>
   <div class="main">
     <div class="canvas sq-grid">
-      <div class="sq-node small start doormat">
+      <div class="sq-node small start doormat" data-part="doormat">
         <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span>{t("graph.start")}</span></div>
         <div class="sq-node-body">{t("play.node1.text")}</div>
         <div class="sq-node-divider"></div>
@@ -36,7 +36,7 @@ const PATH = [
           />
         ))
       }
-      <div class="sq-node small choice letter">
+      <div class="sq-node small choice letter is-selected" data-part="letter">
         <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.choice")}</span></div>
         <div class="sq-node-body">{t("play.node2.text")}</div>
         <div class="sq-node-divider"></div>
@@ -53,20 +53,31 @@ const PATH = [
 
     <div class="run">
       <div class="tabs">
-        <span class="tab">{t("play.run")}</span><span class="muted">{t("play.stepBack")}</span>
+        <span class="tab">{t("play.run")}</span><span class="muted step-back" data-part="step-back"
+          >{t("play.stepBack")}</span
+        >
       </div>
       <div class="output">
-        <span>{t("play.run1")}</span>
-        <span class="reply">{t("play.node1.choice1")}</span>
-        <span>{t("play.node2.text")}</span>
-        <span class="choices">
+        <span data-part="line1">{t("play.run1")}</span>
+        <span class="choices" data-part="choices1" hidden>
+          <span data-part="open">{t("play.node1.choice1")}</span>
+          <span>{t("play.node1.choice2")}</span>
+        </span>
+        <span class="reply" data-part="reply">{t("play.node1.choice1")}</span>
+        <span data-part="line2">{t("play.node2.text")}</span>
+        <span class="choices" data-part="choices2">
           <span>{t("play.node2.choice1")}</span>
           <span>{t("play.node2.choice2")}</span>
         </span>
       </div>
       <div class="variables">
         <span class="muted heading">{t("play.variables")}</span>
-        <span class="variable"><span class="name">trust</span><span class="changed">2 → 1</span></span>
+        <span class="variable"
+          ><span class="name">trust</span><span data-part="trust-before" hidden>2</span><span
+            class="changed"
+            data-part="trust-after">2 → 1</span
+          ></span
+        >
         <span class="variable"><span class="name">hasLetter</span><span>true</span></span>
         <span class="variable"><span class="name">visits[Doormat]</span><span>1</span></span>
       </div>
@@ -85,6 +96,53 @@ const PATH = [
     </div>
   </div>
 </div>
+
+<script>
+  import { clear, parts, startScene, type } from "../scripts/scene";
+
+  // A run: pick Open it, follow the path to The letter, then step back.
+  const root = document.querySelector<HTMLElement>("[data-editor-preview]");
+  if (root) {
+    const part = parts(root);
+    const atStart = (start: boolean) => {
+      part("doormat").classList.toggle("is-selected", start);
+      part("letter").classList.toggle("is-selected", !start);
+      part("choices1").hidden = !start;
+      part("reply").hidden = start;
+      part("line2").hidden = start;
+      part("choices2").hidden = start;
+      part("trust-before").hidden = !start;
+      part("trust-after").hidden = start;
+    };
+    const press = async (el: HTMLElement, clock: { wait(ms: number): Promise<void> }) => {
+      el.classList.add("is-pressed");
+      await clock.wait(250);
+      el.classList.remove("is-pressed");
+    };
+
+    startScene(root, async (clock) => {
+      atStart(true);
+      part("choices1").hidden = true;
+      clear(part("line1"));
+      clear(part("line2"));
+      await type(part("line1"), clock, 22);
+      part("choices1").hidden = false;
+      for (;;) {
+        await clock.wait(1600);
+        await press(part("open"), clock);
+        atStart(false);
+        part("line2").textContent = "";
+        await clock.wait(300);
+        part("choices2").hidden = true;
+        await type(part("line2"), clock, 22);
+        part("choices2").hidden = false;
+        await clock.wait(2800);
+        await press(part("step-back"), clock);
+        atStart(true);
+      }
+    });
+  }
+</script>
 
 <style>
   .editor {
@@ -125,16 +183,67 @@ const PATH = [
     position: absolute;
   }
 
+  /*
+   * Positions are for a node's selected, 4px double border; unselected, its
+   * 2px border sits 2px inside, so the text never moves.
+   */
   .doormat {
-    left: 20px;
-    top: 22px;
-    width: 160px;
+    left: 18px;
+    top: 20px;
+    width: 164px;
   }
 
   .letter {
     left: 90px;
     top: 160px;
     width: 170px;
+  }
+
+  .doormat:not(.is-selected),
+  .letter:not(.is-selected) {
+    margin: 2px;
+  }
+
+  .doormat:not(.is-selected) {
+    width: 160px;
+  }
+
+  .letter:not(.is-selected) {
+    width: 166px;
+  }
+
+  .doormat.is-selected {
+    border: 4px double var(--node-start);
+  }
+
+  .letter:not(.is-selected) {
+    border: 2px solid var(--node-border);
+  }
+
+  .letter:not(.is-selected) .sq-node-strip {
+    background: var(--node-strip);
+    color: var(--sq-text);
+  }
+
+  .letter:not(.is-selected) .sq-node-strip span:last-child {
+    color: var(--sq-text-muted);
+  }
+
+  .is-pressed {
+    background: var(--node-selected-strip);
+    color: var(--node-on-selected);
+  }
+
+  .step-back {
+    padding: 0 4px;
+  }
+
+  .choices span.is-pressed {
+    border-color: var(--node-selected-strip);
+  }
+
+  [hidden] {
+    display: none !important;
   }
 
   .page-two {
@@ -277,7 +386,7 @@ const PATH = [
     }
 
     .doormat {
-      left: 16px;
+      left: 14px;
     }
 
     .run {
