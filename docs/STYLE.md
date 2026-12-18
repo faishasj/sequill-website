@@ -1,6 +1,6 @@
 # Docs style guide
 
-How the pages under `src/content/docs/docs/` are written. Every page follows it, whoever writes it. The Start here pages are the worked example: when this guide doesn't cover something, do what they do.
+How the pages under `src/content/docs/docs/` are written. Every page follows it, whoever writes it. The Getting started pages are the worked example: when this guide doesn't cover something, do what they do.
 
 ## Who reads them
 
@@ -9,8 +9,8 @@ People who want to write interactive fiction. Many have never coded and don't kn
 ## Page shape
 
 1. **Frontmatter.** `title` is the topic in sentence case (`Nodes and paths`). `description` is the lead: one or two direct sentences on what the reader can do with the feature or will learn on the page, not a tour of how it works. It shows under the title, so the body never repeats it.
-2. **Sections** with `##` headings. Task sections are imperative and short (`Place a portal`, `Offer two choices`). Reference sections name the thing (`Bottom panel`). Use `###` only when a section really splits in two.
-3. **Next.** End with a `## Next` section of one to three links, when there's a natural next page.
+2. **Sections** with `##` headings that make sense on their own in the page's table of contents. Task sections are imperative and short, naming the thing they act on (`Create a fork`, `Save your story`, never `Save it`). Reference sections name their subject with the usual term (`Variable types`, `Path evaluation`, `HTML structure`), not a phrase or a metaphor (`Build the inside`, `Where things live`). Use `###` only when a section really splits in two.
+3. **Next steps.** End with a `## Next steps` section of one to three links, when there's a natural next page.
 
 Keep pages short. A page that needs more than six sections is two pages.
 
@@ -97,7 +97,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 ### Placing them
 
-- One screenshot per idea, cropped to the part being explained (an element, or the box around some). Never the whole window, except on The editor at a glance.
+- One screenshot per idea, cropped to the part being explained (an element, or the box around some). Never the whole window, except on Editor overview.
 - Put a shot after the step that produces what it shows, never before.
 - Use the example stories, or a story file in `scripts/screenshots/stories/`. Never a real person's story.
 - Alt text says what the picture shows, not "screenshot of…".

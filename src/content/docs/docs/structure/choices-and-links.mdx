@@ -10,7 +10,7 @@ import Keys from "../../../../components/docs/Keys.astro";
 import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Offer choices
+## Add choices
 
 1. Select the node, and open its **Paths** tab (<Keys k="Alt+P" />).
 2. Set **Path type** to **Choice**.
@@ -21,7 +21,7 @@ Choices appear as buttons below the node's text. Drag them by their handles in t
 
 To delete a choice, choose the bin beside it (**Delete choice**).
 
-## Write a link
+## Add inline links
 
 Links let readers make a choice by clicking words in the text, such as `You could follow them`. Links work on Choice and Text nodes.
 
@@ -35,7 +35,7 @@ To make a link from words already in the text, select them and choose **Link** i
 
 The **Paths** tab lists the node's links under **Links**. Their label is their text, so change it in the **Content** tab.
 
-## Links on a Text node
+## Links in Text nodes
 
 On a Text node, the reader can click a link or type a reply. You can draw paths for both. A link's path has a condition on **link**, which a typed reply never matches.
 
@@ -43,7 +43,7 @@ On a Text node, the reader can click a link or type a reply. You can draw paths 
 
 <Shot id="choices-and-links-run" alt="The Run tab: the node's text, with follow them and wait for nightfall underlined as links, above the reply field." />
 
-## Where links work
+## Link behaviour
 
 Only links in the current node can be clicked. Links in earlier text stop working once the story moves on.
 
@@ -53,7 +53,7 @@ Links on an Auto node, an end node or a portal exit can't be clicked, since the 
 A Choice node with neither choices nor links is an error: `No choices or links: the run gets stuck here`. A choice or link that no path leads from is a warning, such as `Choice [Walk away] has no path`.
 :::
 
-## Next
+## Next steps
 
 - [Forks](/docs/structure/forks/) choose a path without asking the reader.
 - [Conditions and actions](/docs/state/conditions-and-actions/) show how to remember what the reader picked.

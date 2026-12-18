@@ -8,7 +8,7 @@ sidebar:
 
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Add a condition to text
+## Create conditional text
 
 1. In the node's **Content** tab, put the cursor in the paragraph you want to make conditional, or select several paragraphs.
 2. Choose **Condition** in the toolbar. Sequill puts the text in a frame and opens its first branch's conditions.
@@ -18,7 +18,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 Click a branch's label at any time to change its conditions.
 
-## Add branches
+## Add conditional branches
 
 Each alternative in the frame is a **branch**. Choose **+ Branch** under a branch's conditions to add another below it, then type its text.
 
@@ -45,16 +45,16 @@ Branches under one with no conditions can never show, and the Problems tab warns
 
 Choose **Delete branch** under a branch's conditions. It deletes the branch and its text. If only one branch is left, choose **Remove condition** to remove the frame and keep its text.
 
-## Pick a random branch
+## Random branches
 
 With two or more branches, tick **Pick a random branch** under any of them. Sequill then shows a random branch among those whose conditions are met, rather than the first. Branches read **random**, or **random if …** when they have conditions.
 
 The branch is picked when the node's text appears, and stays the same after that.
 
-## What the conditions can read
+## Variables in text conditions
 
 Conditional text is shown after the node's **On enter** actions, so its conditions use the values those actions set. Besides the story's own variables, they can read **last response**, **last node**, **this node**, **visits** and **turns**, described in [Variables](/docs/state/variables/).
 
-## Next
+## Next steps
 
 [Run](/docs/run-and-export/run/) the story to see which branch shows.

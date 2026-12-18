@@ -13,7 +13,7 @@ You give some hooks to nodes and text yourself, as anchors and tags. Sequill set
 
 The examples on this page come from The Audition, under **Examples** on the welcome screen.
 
-## Name a node
+## Node anchors and tags
 
 Select a node and open its **Properties** tab (<Keys k="Alt+E" />).
 
@@ -32,7 +32,7 @@ Each time the node's text shows, it's written as an entry like this:
 
 `.node[data-anchor="curtain"]` selects that node's text, and `.blackout` selects the text of every node tagged `blackout`. To copy the first selector, right-click a node with an anchor and choose **Copy selector**.
 
-## Tag text
+## Inline text tags
 
 You can also tag part of a node's text, such as a character's dialogue.
 
@@ -44,7 +44,7 @@ You can also tag part of a node's text, such as a character's dialogue.
 
 In the editor, tagged text has a dotted underline and a tagged paragraph a dashed line down its left side. On the page, a tagged selection is wrapped in `<span class="director">`, and a tagged paragraph carries the class itself, as `<p class="cue">`. Select them as `.director` or `p.cue`.
 
-## Follow the story
+## Story state attributes
 
 Sequill updates attributes on the page's `<body>` as the story progresses. Use them to style a whole scene or state with one rule.
 
@@ -72,7 +72,7 @@ body[data-anchor="curtain"] .node.current { animation: fade-out 3s ease-in 2.5s 
 
 Use `~=` with `data-tags`, since it can hold several tags separated by spaces.
 
-## Style by variables
+## Variable attributes
 
 Sequill writes each story variable on `<body>` as an attribute named `data-var-` followed by the variable's name, holding its current value:
 
@@ -95,7 +95,7 @@ A Number is also set as the custom property `--var-` and its name, to use in `ca
 
 Maps, built-in variables, and variables whose names aren't valid in CSS (such as one starting with a digit) aren't on the page.
 
-## The page's own parts
+## HTML structure
 
 Every theme uses the same page structure:
 
@@ -134,7 +134,7 @@ Every theme uses the same page structure:
 
 Each choice is a `<button>` in `#buttons`.
 
-### Draw a prompt
+### Style the input prompt
 
 `#cursor` is always empty, and replies show exactly as typed. To add a prompt before the reply field or earlier replies, use `::before`. Inkwell draws `›` before the reply field and `>` before each reply. To change both:
 
@@ -147,6 +147,6 @@ Each choice is a `<button>` in `#buttons`.
 The Problems tab warns when your CSS names a hook your story doesn't have. These warnings are under **Custom CSS** and start with the line number, such as `Line 3: no node or text has tag “nigth”`. A class that only your script adds is listed too.
 :::
 
-## Next
+## Next steps
 
 - [Scripts](/docs/advanced/scripts/) can read the same anchors and tags, and draw on the page.

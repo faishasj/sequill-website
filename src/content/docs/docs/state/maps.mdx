@@ -22,7 +22,7 @@ Each entry is identified by its **key**: the text before the first colon. Keys c
 
 A map of numbers can have **Min** and **Max** limits, which apply to every entry.
 
-## Pick an entry
+## Access map entries
 
 Conditions and actions work on one map entry at a time. After you pick the map, use the **Key** field to choose the entry. The key can be:
 
@@ -44,7 +44,7 @@ Map entries take the operators for their value type, plus three of their own:
 
 An entry that was never set reads as the default for its type: empty text, `0`, `false` or an empty list. There are no conditions or actions on a whole map.
 
-## Show an entry in the text
+## Insert map values into text
 
 To show map values in a node's text, type the map's name, then the key:
 
@@ -56,10 +56,10 @@ To show map values in a node's text, type the map's name, then the key:
 
 <Shot id="maps-in-text" alt="The Content tab with the text You share your bread with Ada. Her trust in you is trust.ada, and npc's is trust[npc]. Each reference is boxed." />
 
-## Count visits
+## Track node visits
 
 The built-in **visits** variable counts the visits to each node, with the node as its key. In a condition, pick **visits**, then the node, to test how many times the story has reached it: `visits[Cave] ≥ 2`.
 
-## Next
+## Next steps
 
 [Conditions and actions](/docs/state/conditions-and-actions/) covers the operators each type of entry can use.

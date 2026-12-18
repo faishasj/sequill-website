@@ -9,7 +9,7 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Start from a theme
+## Themes and CSS precedence
 
 Each story has a theme that sets its default look. Pick it in **Story settings** under **Look**, or from **Theme** in the Run tab's **Style** pane. Both change the same setting.
 
@@ -34,7 +34,7 @@ The CSS editor helps you with:
 
 [Style hooks](/docs/advanced/style-hooks/) explains each of them.
 
-## Worked example: a group chat
+## Example: group chat
 
 The **Chatter** theme shows a story as chat messages, all from one side. This example uses node tags to turn it into a group chat, with the sender's name above each message and a round profile picture beside it.
 
@@ -110,15 +110,15 @@ How it works:
 
 To show a picture instead of an initial, set the circle's `background-image` to the picture and its `content` to `""`. See below for how to include the picture.
 
-## Fonts and pictures
+## Fonts and images
 
 The Run tab can't load anything from the internet, so fonts and pictures linked by web address don't show there. Exported stories load them when the reader is online. To see it in the Run tab too, use fonts the reader's system already has, as above, or put the file in the CSS as a `data:` address.
 
-## In exports
+## CSS in exported stories
 
 Exported stories include your custom CSS after the theme's, as in the Run tab. An **HTML file** holds it inside the page, and a **ZIP** holds it as `css/style.css`, which you can keep editing after exporting. See [Export](/docs/run-and-export/export/).
 
-## Next
+## Next steps
 
 - [Style hooks](/docs/advanced/style-hooks/) lists what the CSS can select: anchors, tags, variables and the story's state.
 - [Scripts](/docs/advanced/scripts/) add behaviour to the story page with JavaScript.

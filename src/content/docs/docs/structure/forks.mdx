@@ -9,13 +9,13 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Add a fork
+## Create a fork
 
 Right-click empty canvas and choose **Add fork** (<Keys k="Mod+Alt+F" />). The new fork appears on the canvas labelled `FORK`.
 
 To turn a node into a fork, right-click it and choose **Convert to fork**. Converting a node into a fork removes its text. **Convert to node** turns a fork back.
 
-## Route by conditions
+## Conditional branching
 
 Connect the fork to each possible destination, then add conditions to its paths in the **Paths** tab (<Keys k="Alt+P" />). [Conditions and actions](/docs/state/conditions-and-actions/) explains how to write them.
 
@@ -31,7 +31,7 @@ If no path's conditions are met, the story ends at the fork.
 A fork that can end the story this way gets a warning: `No otherwise path: the run ends when no condition matches`.
 :::
 
-## Pick a path at random
+## Random branching
 
 In the fork's **Paths** tab, under **Fork options**, tick **Pick a random path**. Sequill labels the fork `RANDOM`. Each time the story reaches it, the fork picks a random path among those whose conditions are met. A path without conditions reads **random**.
 
@@ -39,7 +39,7 @@ Use **Weight** to make some paths more likely than others. A path with weight `3
 
 <Shot id="forks-random" alt="A random fork's Paths tab: Pick a random path is ticked, and its two paths have weights 3 and 1, beside 75% and 25%." />
 
-## Next
+## Next steps
 
 - Use [Portals](/docs/structure/portals/) to make reusable sections of your story.
 - [Conditional text](/docs/state/conditional-text/) changes a node's text by conditions, without a fork.

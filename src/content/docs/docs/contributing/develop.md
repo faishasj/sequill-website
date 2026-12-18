@@ -6,7 +6,7 @@ sidebar:
   order: 1
 ---
 
-## Before you start
+## Prerequisites
 
 You need:
 
@@ -14,7 +14,7 @@ You need:
 - [Node.js](https://nodejs.org/en/download) 20.12 or later, with the npm that comes with it.
 - A [pixelarticons Pro](https://pixelarticons.com/) licence key. Some of the editor's icons come from the Pro set, which needs the key during installation.
 
-## Get the code
+## Clone and install
 
 1. Clone the repository and open its folder:
 
@@ -39,7 +39,7 @@ As its last step, the install unlocks the Pro icons with the key from your shell
 
 Without a key, the install still finishes, with a warning that Pro icons are unavailable. The app won't build until you add the key and run `npm install` again.
 
-## Run it
+## Run locally
 
 ```sh
 npm start
@@ -47,7 +47,7 @@ npm start
 
 This builds the app in development mode and opens it. Changes to the editor's code update the open window when you save them. Changes to the main process (`src/index.ts`, `src/preload.ts`) need the app restarted: type `rs` in the terminal running `npm start` and press <kbd>Enter</kbd>.
 
-## Test and lint
+## Testing and linting
 
 ```sh
 npm test
@@ -65,7 +65,7 @@ npm run make
 
 This packages the app and builds installers for the system you run it on, into `out/make`: a `.zip` on macOS, a `Setup.exe` on Windows, and `.deb` and `.rpm` packages on Linux. `npm run package` creates the packaged app in `out` without building an installer.
 
-## Where things live
+## Project structure
 
 The app's code is organised under `src/`:
 
@@ -83,6 +83,6 @@ The app's code is organised under `src/`:
 | `themes/`, `examples/` | The built-in themes and their example stories. |
 | `i18n/` | The editor's messages, in every language it ships in. |
 
-## Next
+## Next steps
 
 - [Translate Sequill](/docs/contributing/translate/)

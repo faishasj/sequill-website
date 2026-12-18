@@ -24,7 +24,7 @@ A name can't contain spaces, or any of `.` `[` `]` `{` `}`. It must be different
 
 Click a variable to edit it, or drag it to reorder the list.
 
-## Types
+## Variable types
 
 | Type | Holds | Initial value |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Click a variable to edit it, or drag it to reorder the list.
 | **List** | Several pieces of text, such as an inventory | Items separated by commas: `rope, bread` |
 | **Map** | Several named values of one type, such as each character's trust | See [Maps](/docs/state/maps/) |
 
-## Keep a number in range
+## Numeric limits
 
 A Number variable can have a **Min** and a **Max**. Leave either one blank for no limit.
 
@@ -42,7 +42,7 @@ Actions keep the variable within these limits. For example, if **Max** is `10`, 
 
 The initial value must also be within the range. The Explorer shows the range after the value, for example `3 (0–10)`.
 
-## Show a value in the text
+## Insert variables into text
 
 Insert a variable into a node's text by putting its name in double braces: `You have {{coins}} coins.` You can also choose **Variable** in the Content tab's toolbar and pick one.
 
@@ -73,7 +73,7 @@ In text, `{{response}}` shows the last reply and `{{turns}}` the count of replie
 
 To watch every variable change as you play, open the **Variables** pane in the [Run tab](/docs/run-and-export/run/).
 
-## Next
+## Next steps
 
 - [Conditions and actions](/docs/state/conditions-and-actions/) change variables and choose paths by them.
 - Use [Maps](/docs/state/maps/) to store a value for each character, room or item.

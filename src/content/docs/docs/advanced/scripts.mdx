@@ -24,7 +24,7 @@ When you stop typing for a second, or leave the script editor, the Run tab reloa
 
 Dungeon of DOOM.EXE, under **Examples** on the welcome screen, shows everything on this page in use.
 
-## Define a function
+## Define custom functions
 
 Use `sequill.define(name, fn)` to add a function your story can call. For example, `roll(2, 3)` below rolls two three-sided dice and returns their total.
 
@@ -46,7 +46,7 @@ Each time the story reaches the node, `hp` goes down by a new roll.
 
 Function names can contain letters, digits and `_`, but can't begin with a digit. Don't reuse a name the app already has (`min`, `max`, `round`, `floor`, `ceil`, `abs`, `random`): the app's own function wins.
 
-## Where functions are used
+## Use functions in conditions and actions
 
 | Used in | Gets | Must return |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ The function pickers and the Problems tab only recognise functions defined with 
 
 Functions get copies of their arguments, and the story keeps a copy of what they return. Changing an argument inside a function doesn't change the story.
 
-## React to the page
+## Story events
 
 Use `sequill.on(event, fn)` to run `fn` when the page changes:
 
@@ -83,7 +83,7 @@ sequill.on("entry", (element, node) => {
 
 `"render"` can run before the typewriter has finished. Redrawing the page, as **Step back** does, runs `"entry"` again for every entry on the page.
 
-## Read and change variables
+## Read and update variables
 
 - `sequill.get(name)` returns a copy of a variable's value, by the name you'd write in `{{…}}`: a story variable, or **response**, **last node**, **next node**, **visits** or **turns** as `response`, `lastNode`, `nextNode`, `visits` and `turns`. At the top of the script, before the story starts, it returns `undefined`.
 - `sequill.set(name, value)` changes a story variable, as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
@@ -95,7 +95,7 @@ Dungeon of DOOM.EXE uses these to draw a health bar (`"render"` and `get`), heal
 
 **Step back** restores the story's variables, but not values the script keeps in its own JavaScript variables.
 
-## When something goes wrong
+## Error handling
 
 - Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply` and `restart` throw an error inside one: return the value and use **set by function** instead.
 - If a function is missing, throws an error or returns the wrong type, its action changes nothing and its condition isn't met.
@@ -106,6 +106,6 @@ Dungeon of DOOM.EXE uses these to draw a health bar (`"render"` and `get`), heal
 The Problems tab lists syntax errors under **Script**, such as `Line 4: syntax error: …`. On nodes, it warns about functions the script doesn't define, such as `On enter action calls “heal”, which the script doesn't define`.
 :::
 
-## Next
+## Next steps
 
 - [Export](/docs/run-and-export/export/) carries the script into the story page, or as `js/script.js` in a ZIP.

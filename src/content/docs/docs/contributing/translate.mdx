@@ -9,7 +9,7 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Where messages live
+## Translation files
 
 Every label, hint and menu in the editor is a message, looked up by its key. Messages are stored as JSON files in `src/i18n/locales/`:
 
@@ -20,7 +20,7 @@ A message's key is its file's name followed by its path in that file: `t("settin
 
 To add a message, add it to the US English file for its area. A new file also needs adding to `en-US/index.ts`. Use American spelling in the US English files, and add the UK spelling to `en-GB.json` when it differs. `npm run lint` fails on English written straight into a component, so every label in the editor has to be a message.
 
-## Placeholders, plurals and markup
+## Message syntax
 
 - **Placeholders** use single braces: `"Undo {action}"`, filled by `t("menu.undoAction", { action })`. Double braces are left as they are, so messages can mention story placeholders such as `{{name}}`.
 - **Plurals** take i18next's suffixes, chosen by `count`: `lines_one` reads `{count} line`, `lines_other` reads `{count} lines`. Every plural needs an `_other` form.
@@ -37,7 +37,7 @@ Keep each sentence in a single message, with placeholders for the parts that cha
 
 Once the locale is in `LOCALES`, the new language appears in the **Language** setting. The menus, dialogs and splash screen read the same messages.
 
-## Check layouts with the pseudo-locale
+## Pseudo-localisation
 
 The pseudo-locale replaces every message with an accented version, about a third longer, in brackets: **Add node** becomes `[Àðð ñöðé ~~~]`. Text that isn't a message stays plain, so you can spot it. Text with no closing bracket is being cut off.
 
@@ -45,7 +45,7 @@ It exists only in development builds. Run the app with `npm start`, open the pal
 
 <Shot id="translate-pseudo" alt="The inspector's Properties tab in the pseudo-locale: every label accented and bracketed, the node's own text left plain, and the tab strip too wide to show the Content tab." />
 
-## What stays in English
+## Localisation scope
 
 Only the editor is translated. These stay in English:
 
@@ -54,7 +54,7 @@ Only the editor is translated. These stay in English:
 - Errors from playing a story or running its script.
 - Theme names. Their descriptions are translated.
 
-## Tests
+## Translation tests
 
 `src/__tests__/i18n/i18n.test.ts` checks that:
 
@@ -66,6 +66,6 @@ Only the editor is translated. These stay in English:
 
 The override check reads `en-GB.json` only. When you add a language, extend it to the new messages, and add `resolveLocale` cases for the language's codes. Run them with `npm test -- i18n`.
 
-## Next
+## Next steps
 
 - [Develop Sequill](/docs/contributing/develop/)

@@ -1,12 +1,12 @@
 ---
-title: Install
+title: Installation
 description: Download and install Sequill on macOS, Windows or Linux.
 draft: true
 sidebar:
   order: 1
 ---
 
-## Download
+## Download Sequill
 
 Get the latest version from the [releases page](https://github.com/faishasj/sequill-desktop/releases). Each release has a file for every platform:
 
@@ -41,10 +41,10 @@ sudo dnf install ./sequill-*.x86_64.rpm
 
 Then open **Sequill** from your app launcher.
 
-## Build it yourself
+## Build from source
 
 Sequill is open source. To build it from source or help develop it, see [Develop Sequill](/docs/contributing/develop/).
 
-## Next
+## Next steps
 
 Once Sequill is installed, follow [Your first story](/docs/start-here/your-first-story/) to get started.

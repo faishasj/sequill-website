@@ -10,7 +10,7 @@ import Keys from "../../../../components/docs/Keys.astro";
 import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Place a portal
+## Create and place portals
 
 1. Right-click empty canvas and choose **Add portal…**.
 2. Type a name for a new portal, such as `The Tavern`, and choose **New portal “The Tavern”**. To place a portal you already have, pick it from the list instead.
@@ -19,7 +19,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 Sequill adds the new portal to the graph and opens it so you can start adding nodes. A portal you already have is placed without opening it.
 
-## Build the inside
+## Portal entry and exit nodes
 
 The strip above the canvas shows which portal you're editing. Choose **Main graph** in the strip to go back. To go inside again, double-click the portal on the canvas.
 
@@ -31,7 +31,7 @@ An **exit** node returns the story to the graph where the portal was placed. Rig
 
 The **Properties** tab (<Keys k="Alt+E" />) has the same roles as checkboxes: **Portal entry** and **Portal exit**.
 
-## Paths on return
+## Return paths
 
 On the graph where it's placed, a portal reads `calls` followed by the portal's name. Its paths read **on return**, and decide where the story continues after leaving the portal.
 
@@ -41,7 +41,7 @@ Paths on return can have conditions, like a fork's. You can use variables change
 
 Portals can be placed inside other portals. Each exit goes back to the place that called the portal it's in.
 
-## Move nodes into a portal
+## Create a portal from existing nodes
 
 To turn part of a graph into a portal, select its nodes, right-click one and choose **Move to new portal…**. Name the portal and choose **Move**.
 
@@ -51,7 +51,7 @@ Sequill replaces the selected nodes with the portal, and the story plays the sam
 
 You can only move a selection into a portal if paths from outside lead into at most one of its nodes, and paths out of it lead to at most one node. The start node, and another portal's entry or exits, can't move. When the selection can't move, Sequill says why.
 
-## Portals in the Explorer
+## Manage portals
 
 The Explorer (<Keys k="Mod+Shift+E" />) lists every portal under **Portals**, each with its nodes.
 
@@ -68,6 +68,6 @@ Deleting a portal also deletes its nodes. Places where it was used stay on the g
 A portal without an entry is an error: `No portal entry: the run ends when it enters this portal`.
 :::
 
-## Next
+## Next steps
 
 - [Variables](/docs/state/variables/) let a portal remember what happened inside it.

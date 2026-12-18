@@ -10,7 +10,7 @@ import Keys from "../../../../components/docs/Keys.astro";
 import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-## Nodes
+## Node anatomy
 
 Each node is one part of your story. Select a node to edit it in the inspector:
 
@@ -23,7 +23,7 @@ A node's **Name** helps you organise your story and isn't visible to readers. If
 
 To add a node, right-click empty canvas and choose **Add node** (<Keys k="Mod+Alt+N" />).
 
-## Draw a path
+## Connect nodes
 
 1. Hover over a node to reveal the **+ path** slot under its bottom-right corner.
 2. Drag from the slot to another node.
@@ -48,7 +48,7 @@ New nodes start as **Text**. To start them as something else, change **Path type
 
 The **Paths** tab lists a node's paths in the order the story checks them. The story follows the first path whose conditions are met, so drag a path by its handle to move it up or down. A path without conditions always matches. As the first path it reads **always**. After other paths it acts as a fallback and reads **otherwise**. On an Auto node, it reads **continue**.
 
-## Match typed replies
+## Text reply matching
 
 On a Text node, each path tests the reader's reply with a condition on **response**.
 
@@ -67,7 +67,7 @@ A path without conditions acts as a fallback for replies that don't match any ea
 
 You can also match replies by meaning rather than exact wording. See [Conditions and actions](/docs/state/conditions-and-actions/).
 
-## Start and end
+## Start and end nodes
 
 Every story has one start node, tagged `START`, where the reader begins. To start somewhere else, right-click another node and choose **Mark as start**. The start node can't be deleted until another node takes its place.
 
@@ -77,11 +77,11 @@ An end node ends the story after showing its text. The reader can then choose **
 A node that isn't an end node but has no paths out is an error: `Dead end: no paths out`.
 :::
 
-## Hold the text back
+## Text delays
 
 To pause before a node's text appears, open its **Properties** tab and type a number of milliseconds in **Delay**: `1500` waits a second and a half. The reader can't reply until the delay ends. Auto nodes also wait for the delay before moving on.
 
-## Next
+## Next steps
 
 - [Choices and links](/docs/structure/choices-and-links/) covers Choice nodes, and choices written in the text.
 - [Forks](/docs/structure/forks/) send the story one way or another without asking the reader.
