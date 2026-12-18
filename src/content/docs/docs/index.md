@@ -3,42 +3,32 @@ title: Sequill docs
 description: Learn how to write, test and publish interactive stories with Sequill.
 ---
 
-Sequill is an interactive fiction engine for the desktop. Write a text adventure, choice-based story or visual novel as a graph of nodes, play it as you go, then export it as a web page you can host anywhere.
-
-New to Sequill? [Install it](/docs/start-here/install/), then follow [Your first story](/docs/start-here/your-first-story/) to write, play and export a short story from a blank page.
+Sequill is a desktop application for creating interactive fiction. Write stories that readers explore through choices or typed replies, test them as you write, and publish them as standalone web pages.
 
 ## Getting started
 
 - [Installation](/docs/start-here/install/): download and install Sequill on macOS, Windows or Linux.
-- [Your first story](/docs/start-here/your-first-story/): write a short choice-based story, play it and export it.
-- [Editor overview](/docs/start-here/the-editor/): find your way around the editor's panes.
-- [Saving and managing stories](/docs/start-here/saving/): save, autosave, recover and open stories.
+- [Your first story](/docs/start-here/your-first-story/): create, test and publish a short interactive story.
+- [Editor overview](/docs/start-here/the-editor/): get familiar with the editor and its tools.
+- [Saving and managing stories](/docs/start-here/saving/): save, organise and recover your work.
 
-## Story structure
+## Explore Sequill
 
-- [Nodes and paths](/docs/structure/nodes-and-paths/): the building blocks of every story.
-- [Choices and links](/docs/structure/choices-and-links/): let the reader decide where the story goes.
-- [Forks](/docs/structure/forks/): branch on conditions or at random, without waiting for the reader.
-- [Portals](/docs/structure/portals/): organise sections of a story into separate graphs.
+### Story structure
 
-## Story logic
+Build branching stories using [nodes and paths](/docs/structure/nodes-and-paths/) and [choices and links](/docs/structure/choices-and-links/).
 
-- [Variables](/docs/state/variables/): store the reader's progress and decisions.
-- [Maps](/docs/state/maps/): store related values under different keys in one variable.
-- [Conditions and actions](/docs/state/conditions-and-actions/): decide which paths the story follows, and change variables as it plays.
-- [Conditional text](/docs/state/conditional-text/): show different text depending on the state of the story.
+### Story logic
 
-## Testing and publishing
+Use [variables](/docs/state/variables/) and [conditions and actions](/docs/state/conditions-and-actions/) to respond to the reader's decisions.
 
-- [Testing your story](/docs/run-and-export/run/): play your story in the editor as you write it.
-- [Problems](/docs/run-and-export/problems/): find and fix what would stop a reader.
-- [Exporting your story](/docs/run-and-export/export/): turn your story into a web page to share or host.
+### Testing and publishing
 
-## Advanced
+[Test your story](/docs/run-and-export/run/), find [problems](/docs/run-and-export/problems/) and [export it](/docs/run-and-export/export/) as a web page.
 
-- [Custom CSS](/docs/advanced/custom-css/): change how your story looks beyond its theme.
-- [Style hooks](/docs/advanced/style-hooks/): target specific nodes, text and story states in your CSS.
-- [Scripts](/docs/advanced/scripts/): extend your story with JavaScript.
+### Customisation
+
+Change your story's appearance with [custom CSS](/docs/advanced/custom-css/) and extend its behaviour with [scripts](/docs/advanced/scripts/).
 
 ## Reference
 
@@ -49,4 +39,4 @@ New to Sequill? [Install it](/docs/start-here/install/), then follow [Your first
 
 ## Contributing
 
-Sequill is open source. [Develop Sequill](/docs/contributing/develop/) to fix bugs or add features, or [translate Sequill](/docs/contributing/translate/) into another language.
+Sequill is open source. Learn how to [develop Sequill](/docs/contributing/develop/) or [translate it](/docs/contributing/translate/) into another language.
