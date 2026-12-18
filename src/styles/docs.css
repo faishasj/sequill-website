@@ -108,6 +108,7 @@ site-search dialog {
 
 .sidebar-content {
   padding-top: 28px;
+  padding-bottom: 64px;
 }
 
 .sidebar-content ul.top-level > li + li {
