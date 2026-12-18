@@ -39,6 +39,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     <div class="bubble" data-part="chat">
       <span class="them" data-part="message1">{t("engine.chat.message1")}</span>
       <span class="them" data-part="message2">{t("engine.chat.message2")}</span>
+      <span class="me typing" data-part="chat-me-typing" hidden><span></span><span></span><span></span></span>
       <span class="me" data-part="chat-reply">{t("engine.chat.reply")}</span>
       <span class="them typing" data-part="chat-typing"><span></span><span></span><span></span></span>
     </div>
@@ -84,7 +85,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       const chat = part("chat");
       chat.style.minHeight = "";
       chat.style.minHeight = `${chat.offsetHeight}px`;
-      for (const name of ["message1", "message2", "chat-reply", "chat-typing"]) part(name).hidden = true;
+      for (const name of ["message1", "message2", "chat-me-typing", "chat-reply", "chat-typing"]) part(name).hidden = true;
       part("line").classList.add("is-out");
     };
 
@@ -116,7 +117,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
         typing.hidden = true;
         part(message).hidden = false;
       }
-      await clock.wait(1200);
+      // The reader types back on their own side.
+      await clock.wait(600);
+      part("chat-me-typing").hidden = false;
+      await clock.wait(1000);
+      part("chat-me-typing").hidden = true;
       part("chat-reply").hidden = false;
       await clock.wait(700);
       typing.hidden = false;
@@ -286,7 +291,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   }
 
   .bubble [hidden] {
-    display: none;
+    display: none !important;
   }
 
   /* Typing dots that rise and fall in turn, as in a messaging app. */
@@ -294,6 +299,14 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     display: flex;
     gap: 5px;
     padding: 12px 14px;
+  }
+
+  .bubble .me.typing {
+    background: rgba(67, 56, 202, 0.1);
+  }
+
+  .bubble .me.typing span {
+    background: #4338ca;
   }
 
   .bubble .typing span {
