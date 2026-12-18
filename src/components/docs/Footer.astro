@@ -16,7 +16,8 @@ import EditLink from "virtual:starlight/components/EditLink";
     flex-direction: column;
     gap: 24px;
     margin-top: 48px;
-    padding-bottom: 96px;
+    /* Room to scroll the last section up to where On this page marks it as current. */
+    padding-bottom: max(96px, calc(100vh - 400px));
   }
 
   .edit {
