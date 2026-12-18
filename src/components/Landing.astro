@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteNav from "./SiteNav.astro";
+import Hero from "./Hero.astro";
+import { toLocale, useTranslations } from "../i18n";
+
+/** The landing page, in the locale of the route that renders it. */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<Base title={t("site.title")} description={t("site.description")}>
+  <SiteNav />
+  <main>
+    <Hero />
+  </main>
+</Base>

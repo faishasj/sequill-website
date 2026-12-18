@@ -1,0 +1,363 @@
+---
+import type { Slot } from "../data/story-slots";
+import { getStories, toLocale, useTranslations } from "../i18n";
+
+/**
+ * The hero's story graph, drawn like the editor's canvas: nodes as windows,
+ * square-cornered paths. Wide screens get the graph laid out across the
+ * canvas; narrow ones a column, top to bottom. Text starts as the first
+ * story, and the script types the rest in.
+ */
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const stories = getStories(locale);
+const first = stories[0];
+const text = (slot: Slot) => first[slot];
+
+/** Path segments on the wide graph: left, top, width, height, selected. */
+type Segment = [number, number, number, number, boolean];
+const SEGMENTS: Segment[] = [
+  // Doormat › Open it → The letter
+  [270, 147, 165, 2, true],
+  [434, 147, 2, 58, true],
+  // Doormat › Burn it → Ash
+  [270, 171, 18, 2, false],
+  [286, 171, 2, 210, false],
+  [124, 379, 164, 2, false],
+  [124, 379, 2, 16, false],
+  // The letter › Read on → Page two
+  [560, 331, 28, 2, true],
+  [586, 331, 2, 119, true],
+  [444, 448, 144, 2, true],
+  [444, 448, 2, 16, true],
+  // The letter › Look behind you, off the canvas
+  [560, 355, 14, 2, true],
+  [572, 355, 2, 52, true],
+  [572, 409, 2, 8, true],
+  [572, 419, 2, 5, true],
+  [572, 427, 2, 3, true],
+  [572, 433, 2, 2, true],
+  // Page two › always, off the canvas
+  [560, 577, 14, 2, false],
+  [572, 577, 2, 37, false],
+  [572, 616, 2, 7, false],
+  [572, 625, 2, 5, false],
+  [572, 633, 2, 3, false],
+  [572, 638, 2, 2, false],
+];
+
+/** Arrowheads: left, top, selected. */
+const ARROWS: [number, number, boolean][] = [
+  [429, 200, true],
+  [119, 390, false],
+  [439, 460, true],
+];
+---
+
+<div
+  class="story-graph"
+  role="img"
+  aria-label={t("graph.label")}
+  data-story-graph={JSON.stringify(stories)}
+>
+  <div class="wide">
+    {
+      SEGMENTS.map(([left, top, width, height, selected]) => (
+        <span
+          class:list={["segment", { selected }]}
+          style={`left: ${left}px; top: ${top}px; width: ${width}px; height: ${height}px`}
+        />
+      ))
+    }
+    {
+      ARROWS.map(([left, top, selected]) => (
+        <svg
+          class:list={["arrow", { selected }]}
+          style={`left: ${left}px; top: ${top}px`}
+          width="12"
+          height="10"
+          viewBox="0 0 12 10"
+        >
+          <path d="M0 0h12L6 10z" />
+        </svg>
+      ))
+    }
+
+    <div class="node start" style="left: 0; top: 20px; width: 270px">
+      <div class="strip"><span data-slot="aT">{text("aT")}</span><span class="tag">{t("graph.start")}</span></div>
+      <div class="body" style="height: 84px"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span data-slot="a1">{text("a1")}</span><span class="port selected"></span></div>
+      <div class="row"><span data-slot="a2">{text("a2")}</span><span class="port"></span></div>
+    </div>
+
+    <div class="node choice" style="left: 310px; top: 210px; width: 250px">
+      <div class="strip"><span data-slot="bT">{text("bT")}</span><span class="tag">{t("graph.choice")}</span></div>
+      <div class="body" style="height: 76px"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span data-slot="b1">{text("b1")}</span><span class="port selected"></span></div>
+      <div class="row"><span data-slot="b2">{text("b2")}</span><span class="port selected"></span></div>
+    </div>
+
+    <div class="node end" style="left: 0; top: 400px; width: 250px">
+      <div class="strip"><span data-slot="cT">{text("cT")}</span><span class="tag">{t("graph.end")}</span></div>
+      <div class="body" style="height: 64px"><span data-slot="cB">{text("cB")}</span></div>
+    </div>
+
+    <div class="node text" style="left: 330px; top: 470px; width: 230px">
+      <div class="strip"><span data-slot="dT">{text("dT")}</span><span class="tag">{t("graph.text")}</span></div>
+      <div class="body" style="height: 64px"><span data-slot="dB">{text("dB")}</span></div>
+      <div class="divider"></div>
+      <div class="row muted">{t("graph.always")}<span class="port"></span></div>
+    </div>
+  </div>
+
+  <div class="column">
+    <div class="node start">
+      <div class="strip"><span data-slot="aT">{text("aT")}</span><span class="tag">{t("graph.start")}</span></div>
+      <div class="body"><span data-slot="aB">{text("aB")}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span data-slot="a1">{text("a1")}</span><span class="port selected"></span></div>
+      <div class="row"><span data-slot="a2">{text("a2")}</span><span class="port"></span></div>
+    </div>
+    <div class="link"></div>
+    <div class="node choice">
+      <div class="strip"><span data-slot="bT">{text("bT")}</span><span class="tag">{t("graph.choice")}</span></div>
+      <div class="body"><span data-slot="bB">{text("bB")}</span></div>
+      <div class="divider"></div>
+      <div class="row"><span data-slot="b1">{text("b1")}</span><span class="port selected"></span></div>
+      <div class="row"><span data-slot="b2">{text("b2")}</span><span class="port hollow"></span></div>
+    </div>
+    <div class="link"></div>
+    <div class="node text">
+      <div class="strip"><span data-slot="dT">{text("dT")}</span><span class="tag">{t("graph.text")}</span></div>
+      <div class="body"><span data-slot="dB">{text("dB")}</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { startStoryGraph } from "../scripts/story-graph";
+
+  const graph = document.querySelector<HTMLElement>("[data-story-graph]");
+  if (graph) startStoryGraph(graph, JSON.parse(graph.dataset.storyGraph ?? "[]"));
+</script>
+
+<style>
+  .story-graph {
+    color: var(--sq-text);
+    text-align: left;
+  }
+
+  /* Wide: the graph across the canvas. */
+  .wide {
+    position: relative;
+    width: 600px;
+    height: 640px;
+    overflow: hidden;
+  }
+
+  .segment {
+    position: absolute;
+    background: var(--edge);
+  }
+
+  .arrow {
+    position: absolute;
+    fill: var(--edge);
+  }
+
+  .segment.selected {
+    background: var(--edge-selected);
+  }
+
+  .arrow.selected {
+    fill: var(--edge-selected);
+  }
+
+  .wide .node {
+    position: absolute;
+  }
+
+  .wide .port {
+    position: absolute;
+    right: -6px;
+    top: 7px;
+  }
+
+  .wide .choice .port {
+    right: -8px;
+  }
+
+  /* Narrow: a column, top to bottom. */
+  .column {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .column .body {
+    height: 62px;
+  }
+
+  .column .row {
+    height: 26px;
+    justify-content: space-between;
+  }
+
+  .link {
+    align-self: center;
+    width: 2px;
+    height: 36px;
+    background: var(--edge-selected);
+    position: relative;
+    margin-bottom: 10px;
+  }
+
+  .link::after {
+    content: "";
+    position: absolute;
+    left: -5px;
+    bottom: -10px;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid var(--edge-selected);
+  }
+
+  @media (max-width: 1099px) {
+    .wide {
+      display: none;
+    }
+
+    .column {
+      display: flex;
+    }
+  }
+
+  /* Nodes, as on the editor's canvas. */
+  .node {
+    background: var(--node-bg);
+    border: 2px solid var(--node-border);
+  }
+
+  .strip {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 10px;
+    background: var(--node-strip);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .tag {
+    letter-spacing: 0.08em;
+  }
+
+  .text .tag {
+    color: var(--sq-text-muted);
+  }
+
+  .start {
+    border-color: var(--node-start);
+  }
+
+  .start .strip {
+    background: var(--node-start);
+    color: var(--node-on-role);
+  }
+
+  .end {
+    border-color: var(--node-end);
+  }
+
+  .end .strip {
+    background: var(--node-end);
+    color: var(--node-on-role);
+  }
+
+  .choice {
+    border: 4px double var(--node-selected);
+  }
+
+  .choice .strip {
+    background: var(--node-selected-strip);
+    color: var(--node-on-selected);
+  }
+
+  .body {
+    padding: 10px;
+    font-family: var(--sq-font-sans);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .divider {
+    height: 2px;
+    background: var(--node-divider);
+  }
+
+  .row {
+    position: relative;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .muted {
+    color: var(--sq-text-muted);
+  }
+
+  .port {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    background: var(--edge);
+  }
+
+  .port.selected {
+    background: var(--edge-selected);
+  }
+
+  .port.hollow {
+    width: 6px;
+    height: 6px;
+    background: none;
+    border: 2px solid var(--edge);
+  }
+
+  [data-slot] {
+    transition: opacity 0.6s ease;
+  }
+
+  [data-slot].is-faded {
+    opacity: 0;
+  }
+
+  [data-slot] :global(.caret) {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.05em;
+    margin-left: 1px;
+    vertical-align: -0.18em;
+    background: currentColor;
+    animation: blink 1s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot] {
+      transition: none;
+    }
+  }
+</style>

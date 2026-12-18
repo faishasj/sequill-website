@@ -5,6 +5,7 @@ import "@fontsource/ibm-plex-mono/600.css";
 import "@fontsource/ibm-plex-sans/400.css";
 import "@fontsource/ibm-plex-sans/500.css";
 import "../styles/global.css";
+import { LOCALES, toLocale } from "../i18n";
 
 interface Props {
   title: string;
@@ -12,10 +13,11 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const locale = LOCALES[toLocale(Astro.currentLocale)];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale.lang} dir={"dir" in locale ? locale.dir : "ltr"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -1,0 +1,19 @@
+---
+import { formatParts } from "../i18n";
+
+/**
+ * Renders a message whose placeholders hold markup: each {name} is filled by
+ * the slot of the same name, so translations can move the links around.
+ */
+interface Props {
+  text: string;
+}
+
+const parts = await Promise.all(
+  formatParts(Astro.props.text).map(async (part) =>
+    "name" in part ? { html: await Astro.slots.render(part.name) } : part,
+  ),
+);
+---
+
+{parts.map((part) => ("html" in part ? <Fragment set:html={part.html} /> : part.text))}

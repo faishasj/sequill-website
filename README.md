@@ -30,4 +30,13 @@ The website for [Sequill](https://github.com/faishasj/sequill-desktop), an inter
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run preview` | Serves the built site from `dist/` |
 
-The landing page is `src/pages/index.astro`. Each docs page is a Markdown file in `src/content/docs/docs/`, served at the same path under `/docs`.
+The landing page is built from the components in `src/components/`, and every piece of its text is a message in `src/i18n/messages/en.ts`. Each docs page is a Markdown file in `src/content/docs/docs/`, served at the same path under `/docs`.
+
+### Adding a language
+
+The site is in English, which has no path prefix. Another language gets its own prefix, such as `/ja/` and `/ja/docs/`.
+
+1. **List it in `LOCALES`** in `src/i18n/config.ts`.
+2. **Translate the messages** in a new `src/i18n/messages/<locale>.ts`, and add it to `MESSAGES` in `src/i18n/index.ts`. Any message it leaves out shows in English.
+3. **Translate the hero's stories**, if you like, in `src/i18n/stories/<locale>.ts`, added to `STORIES` in the same file.
+4. **Translate the docs** into `src/content/docs/<locale>/docs/`, mirroring the English files. Pages not yet translated show in English.

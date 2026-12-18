@@ -1,12 +1,16 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { STARLIGHT_LOCALES } from "./src/i18n/config.ts";
 
 export default defineConfig({
   site: "https://sequill.app",
   integrations: [
     starlight({
       title: "Sequill docs",
+      // Starlight sets up Astro's i18n routing from these, for the landing page too.
+      defaultLocale: "root",
+      locales: STARLIGHT_LOCALES,
       logo: {
         light: "./src/assets/mark-light.svg",
         dark: "./src/assets/mark-dark.svg",

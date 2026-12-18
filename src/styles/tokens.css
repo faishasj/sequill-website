@@ -17,6 +17,28 @@
   --sq-link: #f5d547;
   --sq-link-hover: #fff4bf;
   --sq-grid-dot: #2c2c2c;
+  --sq-chrome: #181818;
+
+  /* The story graph: canvas nodes and paths, as in the editor. */
+  --node-bg: #1c1c1c;
+  --node-border: #454545;
+  --node-strip: #242424;
+  --node-divider: #2e2e2e;
+  --node-start: #5fd068;
+  --node-end: #f0645a;
+  --node-on-role: #1c1c1c;
+  --node-selected: #f5d547;
+  --node-selected-strip: #f5d547;
+  --node-on-selected: #141414;
+  --edge: #7a7a74;
+  --edge-selected: #f5d547;
+
+  /* Buttons */
+  --button-primary: #f5d547;
+  --button-primary-border: #f5d547;
+  --button-on-primary: #141414;
+  --button-secondary: #1c1c1c;
+  --button-secondary-border: #454545;
 
   --mark-bg: #1c1c1c;
   --mark-edge: #1c1c1c;
@@ -51,6 +73,26 @@
   --sq-link: #2f4bc4;
   --sq-link-hover: #1b1b1b;
   --sq-grid-dot: #d6d3ca;
+  --sq-chrome: #faf9f6;
+
+  --node-bg: #ffffff;
+  --node-border: #b9b5ab;
+  --node-strip: #f0eee8;
+  --node-divider: #dddad2;
+  --node-start: #257a2c;
+  --node-end: #b42318;
+  --node-on-role: #ffffff;
+  --node-selected: #8a5a00;
+  --node-selected-strip: #ffe066;
+  --node-on-selected: #1b1b1b;
+  --edge: #86827a;
+  --edge-selected: #8a5a00;
+
+  --button-primary: #ffe066;
+  --button-primary-border: #1b1b1b;
+  --button-on-primary: #1b1b1b;
+  --button-secondary: #ffffff;
+  --button-secondary-border: #b9b5ab;
 
   --mark-bg: #f5f4f0;
   --mark-edge: #1b1b1b;
