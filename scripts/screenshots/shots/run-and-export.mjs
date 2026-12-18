@@ -26,14 +26,13 @@ export default [
   {
     id: "run-tab",
     async take(editor) {
-      await editor.openExample("inkwell");
+      await editor.open(story("run-ferry"), "The Ferry");
       await editor.run();
       await editor.panelHeight(600);
       await editor.toggle("Variables", true);
-      // The stub loads no meaning model, so this reply matches the phrase exactly.
-      // One reply, then the Auto node and the next node's delay, so the run has moved on and can step back.
-      await reply(editor, "open the letter");
-      await editor.page.waitForTimeout(3200);
+      // One choice, then the Auto node's actions, so the variables have changed and the run can step back.
+      await editor.page.frameLocator('section[aria-label="Panel"] iframe').getByRole("button", { name: "Pay the fare" }).click();
+      await editor.page.waitForTimeout(1500);
       await editor.page.mouse.move(0, 450);
       return editor.panel();
     },
@@ -41,7 +40,7 @@ export default [
   {
     id: "run-style",
     async take(editor) {
-      await editor.openExample("spotlight");
+      await editor.open(story("run-ferry"), "The Ferry");
       await editor.run();
       await editor.panelHeight(400);
       await editor.toggle("Style", true);
@@ -54,7 +53,7 @@ export default [
   {
     id: "problems-tab",
     async take(editor) {
-      await editor.open(story("problems-cellar"), "The Cellar");
+      await editor.open(story("problems-ferry"), "The Ferry");
       await editor.page.keyboard.press("Alt+O");
       await editor.page.waitForTimeout(400);
       await editor.panelHeight(230);
@@ -66,7 +65,7 @@ export default [
   {
     id: "export-view",
     async take(editor) {
-      await editor.openExample("bitquest");
+      await editor.open(story("run-ferry"), "The Ferry");
       return exportView(editor);
     },
   },
@@ -74,7 +73,7 @@ export default [
     id: "export-page",
     async take(editor) {
       const { page } = editor;
-      await editor.openExample("bitquest");
+      await editor.open(story("run-ferry"), "The Ferry");
       await exportView(editor);
       await page.getByRole("button", { name: "Export story…" }).click();
       await page.waitForFunction(() => window.__exported);
@@ -90,20 +89,22 @@ export default [
             <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
             <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
             <span style="width:11px;height:11px;border-radius:50%;background:${chrome.dot}"></span>
-            <span style="margin-left:16px;flex:1;height:24px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:${chrome.field};color:${chrome.text}">Dungeon of DOOM.EXE.html</span>
+            <span style="margin-left:16px;flex:1;height:24px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:${chrome.field};color:${chrome.text}">The Ferry.html</span>
           </div>
           <iframe id="story" style="display:block;width:1000px;height:520px;border:0;background:#fff"></iframe>
         </div></body></html>`);
       await page.evaluate((html) => { document.getElementById("story").srcdoc = html; }, html);
-      // Let the opening type out.
-      await page.waitForTimeout(6000);
+      // Pay the fare, so the page shows the crossing to its end.
+      await page.waitForTimeout(1000);
+      await page.frameLocator("#story").getByRole("button", { name: "Pay the fare" }).click();
+      await page.waitForTimeout(1500);
       return editor.around("#window", 0);
     },
   },
   {
     id: "export-zip",
     async take(editor) {
-      await editor.openExample("bitquest");
+      await editor.open(story("run-ferry"), "The Ferry");
       await exportView(editor);
       await editor.page.getByRole("button", { name: "ZIP", exact: true }).click();
       await editor.page.mouse.move(0, 450);

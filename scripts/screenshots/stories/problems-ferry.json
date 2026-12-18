@@ -1,0 +1,182 @@
+{
+  "title": "The Ferry",
+  "theme": "inkwell",
+  "startNodeId": "start",
+  "errorMessages": [
+    "Sorry, I didn't get that."
+  ],
+  "replaceNode": false,
+  "variables": [
+    {
+      "id": "lamp",
+      "name": "lantern",
+      "type": "BOOLEAN",
+      "initialValue": false
+    }
+  ],
+  "portals": [],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "isStartNode": true,
+        "pathType": "BUTTON",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "The gangway is down. The ferryman waits by the rope."
+                }
+              ]
+            }
+          ]
+        },
+        "pathOptions": {
+          "buttons": [
+            {
+              "id": "pick",
+              "label": "Board"
+            },
+            {
+              "id": "knock",
+              "label": "Ask the fare"
+            },
+            {
+              "id": "leave",
+              "label": "Leave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lock",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": -90
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Seat",
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "You find a seat by the rail."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "knock",
+      "type": "GraphNode",
+      "position": {
+        "x": 340,
+        "y": 90
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Fare",
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "“Two coins,” he says."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rat",
+      "type": "GraphNode",
+      "position": {
+        "x": 0,
+        "y": 230
+      },
+      "width": 240,
+      "height": 100,
+      "data": {
+        "name": "Gull",
+        "isEndNode": true,
+        "pathType": "TEXT",
+        "picture": "",
+        "content": {
+          "children": [
+            {
+              "type": "paragraph",
+              "children": [
+                {
+                  "text": "A gull watches you from the mast."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "to-lock",
+      "source": "start",
+      "target": "lock",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-pick",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "pick"
+          }
+        ]
+      }
+    },
+    {
+      "id": "to-knock",
+      "source": "start",
+      "target": "knock",
+      "type": "GraphPath",
+      "data": {
+        "conditions": [
+          {
+            "id": "c-knock",
+            "connective": "AND",
+            "variable": "response",
+            "comparator": "EQUAL_TO",
+            "value": "knock"
+          }
+        ]
+      }
+    }
+  ]
+}
