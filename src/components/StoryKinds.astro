@@ -2,6 +2,7 @@
 import "@fontsource/vt323/latin-400.css";
 import "@fontsource/noto-sans/latin-500.css";
 import { toLocale, useTranslations } from "../i18n";
+import night from "../assets/lit-window.png";
 
 /**
  * Four stories, each in one of the app's themes: Inkwell, Phosphor, Bubble
@@ -48,50 +49,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="window novel-window">
     <div class="title">{t("engine.novel.title")}</div>
     <div class="spotlight">
-      <svg
-        class="scene"
-        viewBox="0 0 120 70"
-        preserveAspectRatio="xMidYMid slice"
-        shape-rendering="crispEdges"
-        aria-hidden="true"
-      >
-        <rect width="120" height="70" fill="#1f2f8f"></rect>
-        <g fill="#cfd6ff">
-          <rect x="8" y="6" width="1" height="1"></rect>
-          <rect x="31" y="11" width="1" height="1"></rect>
-          <rect x="52" y="4" width="1" height="1"></rect>
-          <rect x="112" y="9" width="1" height="1"></rect>
-        </g>
-        <g fill="#5b6584">
-          <rect x="18" y="17" width="1" height="1"></rect>
-          <rect x="44" y="15" width="1" height="1"></rect>
-          <rect x="63" y="9" width="1" height="1"></rect>
-          <rect x="104" y="20" width="1" height="1"></rect>
-          <rect x="4" y="25" width="1" height="1"></rect>
-        </g>
-        <!-- The moon, a crescent -->
-        <rect x="20" y="5" width="6" height="6" fill="#fff4bf"></rect>
-        <rect x="22" y="4" width="5" height="5" fill="#1f2f8f"></rect>
-        <!-- Hills, then the house with its one lit window -->
-        <rect x="0" y="34" width="120" height="36" fill="#111a55"></rect>
-        <rect x="0" y="30" width="40" height="4" fill="#111a55"></rect>
-        <rect x="104" y="31" width="16" height="3" fill="#111a55"></rect>
-        <g fill="#111a55">
-          <rect x="66" y="16" width="34" height="18"></rect>
-          <rect x="68" y="14" width="30" height="2"></rect>
-          <rect x="71" y="12" width="24" height="2"></rect>
-          <rect x="74" y="10" width="18" height="2"></rect>
-          <rect x="77" y="8" width="12" height="2"></rect>
-          <rect x="80" y="6" width="6" height="2"></rect>
-          <rect x="91" y="5" width="4" height="7"></rect>
-        </g>
-        <rect x="70" y="19" width="8" height="7" fill="#3a3420"></rect>
-        <rect x="71" y="20" width="6" height="5" fill="#ffd77a"></rect>
-        <rect x="73" y="20" width="1" height="5" fill="#3a3420"></rect>
-        <rect x="71" y="22" width="6" height="1" fill="#3a3420"></rect>
-        <rect x="70" y="34" width="10" height="3" fill="#2a2614"></rect>
-        <rect x="88" y="20" width="5" height="6" fill="#1a2770"></rect>
-      </svg>
+      <img class="scene" src={night.src} width={night.width} height={night.height} alt="" />
       <span class="band"></span>
       <span class="line" data-part="line">{t("engine.novel.line")}</span>
       <span class="menu"
@@ -401,6 +359,9 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    image-rendering: pixelated;
   }
 
   .band {
@@ -459,6 +420,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 
     .novel-window {
       height: 168px;
+    }
+
+    /* The wider frame crops the sky, so the lit window stays above the text. */
+    .scene {
+      object-position: center 45%;
     }
   }
 </style>
