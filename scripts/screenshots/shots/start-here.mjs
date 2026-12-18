@@ -223,6 +223,8 @@ export default [
       await editor.openExample("inkwell");
       await editor.page.evaluate(() => window.__menu.fire("onOpenSettings"));
       await editor.page.waitForTimeout(500);
+      await editor.page.getByRole("dialog").getByRole("tab", { name: "Defaults" }).click();
+      await editor.page.waitForTimeout(300);
       return editor.page.getByRole("dialog");
     },
   },

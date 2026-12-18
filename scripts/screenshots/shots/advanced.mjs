@@ -87,7 +87,7 @@ export default [
   {
     id: "scripts-pane",
     async take(editor) {
-      await editor.openExample("pioneer");
+      await editor.openExample("bitquest");
       await runWithPane(editor, "Script", 660, 680);
       return editor.panel();
     },
@@ -95,10 +95,10 @@ export default [
   {
     id: "scripts-condition",
     async take(editor) {
-      await editor.openExample("pioneer");
+      await editor.openExample("bitquest");
       // The node is off screen at first: fit the graph so it can be clicked.
       await editor.fit();
-      await editor.select("pioneer-n7");
+      await editor.select("bitquest-n7");
       await editor.inspectorTab("Content");
       await editor.page.mouse.move(0, 450);
       // The first conditional: its two branches and their text.

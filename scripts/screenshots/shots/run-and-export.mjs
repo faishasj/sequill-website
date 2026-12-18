@@ -66,14 +66,14 @@ export default [
   {
     id: "export-view",
     async take(editor) {
-      await editor.openExample("pioneer");
+      await editor.openExample("bitquest");
       return exportView(editor);
     },
   },
   {
     id: "export-zip",
     async take(editor) {
-      await editor.openExample("pioneer");
+      await editor.openExample("bitquest");
       await exportView(editor);
       await editor.page.getByRole("button", { name: "ZIP", exact: true }).click();
       await editor.page.mouse.move(0, 450);
