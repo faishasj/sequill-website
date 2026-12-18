@@ -1,0 +1,87 @@
+# Docs style guide
+
+How the pages under `src/content/docs/docs/` are written. Every page follows it, whoever writes it. The Start here pages are the worked example: when this guide doesn't cover something, do what they do.
+
+## Who reads them
+
+People who want to write interactive fiction. Many have never coded and don't know developer words (no "IDE", "repo", "runtime" or "graph traversal"). Assume they know how to use a computer and nothing about Sequill. The Script pages and Contributing are the exceptions: there, readers know JavaScript.
+
+## Page shape
+
+1. **Frontmatter.** `title` is the topic in sentence case (`Nodes and paths`). `description` is the lead: one or two sentences on what the thing is and why you'd use it. It shows under the title, so the body never repeats it.
+2. **Sections** with `##` headings. Task sections are imperative and short (`Place a portal`, `Offer two choices`). Reference sections name the thing (`Bottom panel`). Use `###` only when a section really splits in two.
+3. **Next.** End with a `## Next` section of one to three links, when there's a natural next page.
+
+Keep pages short. A page that needs more than six sections is two pages.
+
+## Voice
+
+- Second person, present tense: "Drag the port to empty canvas." Not "the user", "we" or "let's".
+- Plain words and short sentences. One idea per sentence.
+- Say what to do, then what happens: "Choose **Create story**. The editor opens with one node on the canvas."
+- No marketing ("powerful", "seamless", "simply", "just"), no jokes, no exclamation marks.
+- Don't explain what the reader can see on screen. Explain what it means or what it changes.
+- Australian/British spelling in prose (colour, organise, behaviour). UI labels are quoted exactly as the app shows them in US English, even where that differs (**Color mode**, **Ignore capitalization**).
+
+## Steps
+
+- Number steps only when order matters. Each step is one action, starting with a verb.
+- Put example text the reader types in backticks (`Open the door`), or in a quote block when it's a passage of story.
+- Give the result after the steps, not inside them.
+
+## The app's words
+
+Use the editor's terms, exactly, and never a synonym. They're defined in sequill-desktop's `.claude/rules/ui-copy.md` and the messages in `src/i18n/locales/en-US/`. Check every label against those messages before using it. The ones that come up most:
+
+| Say | Never |
+| --- | --- |
+| node, path | passage, edge, link (for a path) |
+| **Choice** (path type) | button |
+| link (a choice written in the text, `[[label]]`) | hyperlink |
+| **Run**, the Run tab | preview, play mode |
+| **Go to** | navigate, jump |
+| portal, placed on a graph | ref, call site, subroutine |
+| comment | note, sticky |
+| canvas, **Main graph** | board, workspace |
+| story page (what readers see) | output, frontend |
+
+- UI labels are bold, with their ellipsis when the app has one: **Add portal…**, **Export story…**.
+- Menu routes use `›`: **File › Open example…**.
+- Variables, tags, anchors and anything the reader types go in backticks: `hp`, `#clue`.
+
+## Keys
+
+- Shortcuts are written for macOS, one `<kbd>` per key, separated by spaces: `<kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>E</kbd>`.
+- Use the symbols ⌘ ⌥ ⇧ ⌃ ↵ ⌫, and letters as capitals.
+- Give a shortcut in brackets after the action it runs, the first time on a page: "choose **New story** (<kbd>⌘</kbd> <kbd>N</kbd>)".
+- Windows and Linux keys are explained once, on The editor at a glance. Don't repeat them per page.
+
+## Boxes
+
+- `:::tip` for a shortcut or a quicker way to do what the page just showed. One or two sentences, no title.
+- `:::caution[Problems tab]` for what the Problems tab reports about the page's subject, quoting its message as the app words it.
+- `:::danger` only for something that loses work.
+- At most two boxes on a page, and never two in a row.
+
+## Links
+
+- Link to another page with its full path from the site root, with a trailing slash: `[Portals](/docs/structure/portals/)`.
+- Link the words that say where it goes, never "here" or "this page".
+- Link a page the first time it's useful, not every time it's named.
+
+## Screenshots
+
+Screenshots are taken by a script from the real app, never by hand, so they match in size, zoom and colour. Each one is a named shot in the shared list (`scripts/screenshots/shots.ts`): which example story to open, what to click or select, and what to crop. The script renders every shot in light and dark, and the page shows the one that matches the reader's setting.
+
+- One screenshot per idea, cropped to the part being explained. Never the whole window, except on The editor at a glance.
+- Use the example stories, or a story built in the shot's steps. Never a real person's story.
+- Every screenshot has alt text that says what it shows, not "screenshot of…".
+- Until a shot exists, leave a comment where it goes: `<!-- shot: first-story-choices — the start node's Paths tab with two choices -->`.
+
+## Checking
+
+Before a page is done:
+
+- Every label, shortcut and behaviour is checked against sequill-desktop's `main`: messages, `command-specs.ts` and the code that does the thing.
+- If something can't be confirmed, leave it out and say so in the PR or message, rather than guessing.
+- Pages stay `draft: true` until Faisha approves them.
