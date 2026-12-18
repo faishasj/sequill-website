@@ -18,16 +18,16 @@ Keep pages short. A page that needs more than six sections is two pages.
 
 - Second person, present tense: "Drag the port to empty canvas." Not "the user", "we" or "let's".
 - Plain words and short sentences. One idea per sentence.
-- Say what to do, then what happens: "Choose **Create story**. The editor opens with one node on the canvas."
+- Say what to do, then what happens when it isn't obvious or needs a name: "Choose **Create story**. The editor opens with one node, tagged `START`."
 - No marketing ("powerful", "seamless", "simply", "just"), no jokes, no exclamation marks.
-- Don't explain what the reader can see on screen. Explain what it means or what it changes.
+- Don't explain what the reader can see on screen, and don't confirm what a step plainly did ("The text shows in the node as you type"). Explain what it means or what it changes. If the reader needs to see it, show it with a screenshot or clip instead.
 - Australian/British spelling in prose (colour, organise, behaviour). UI labels are quoted exactly as the app shows them in US English, even where that differs (**Color mode**, **Ignore capitalization**).
 
 ## Steps
 
 - Number steps only when order matters. Each step is one action, starting with a verb.
-- Put example text the reader types in backticks (`Open the door`), or in a quote block when it's a passage of story.
-- Give the result after the steps, not inside them.
+- Put text the reader types in backticks, however long (`A door stands at the end of the corridor. Light shows under it.`). Never a quote block.
+- A result worth naming goes after the steps, not inside them.
 
 ## The app's words
 

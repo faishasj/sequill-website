@@ -13,13 +13,6 @@ const story = (name) => JSON.parse(readFileSync(new URL(`./stories/${name}.json`
 export const shots = [
   // Start here › Your first story
   {
-    id: "first-story-new",
-    async take(editor) {
-      await editor.newStory();
-      return editor.around(".react-flow__node", 56);
-    },
-  },
-  {
     id: "first-story-theme",
     async take(editor) {
       await editor.page.evaluate(() => window.__menu.fire("onNew"));
@@ -29,9 +22,53 @@ export const shots = [
     },
   },
   {
+    id: "first-story-new",
+    async take(editor) {
+      await editor.newStory();
+      return editor.around(".react-flow__node", 56);
+    },
+  },
+  {
+    id: "first-story-opening",
+    async clip(editor, frame) {
+      await editor.newStory();
+      const { page } = editor;
+      const node = page.locator(".react-flow__node").first();
+      // Bring the node up near the inspector's text, so the clip needn't show the empty canvas between.
+      let box = await node.boundingBox();
+      await editor.pan(0, 150 - box.y);
+      box = await node.boundingBox();
+      const title = { x: box.x + 40, y: box.y + 12 };
+      const rest = { x: box.x + 40, y: box.y + box.height + 60 };
+      await editor.showPointer();
+      await page.mouse.move(rest.x, rest.y);
+      // The inspector opens on the right without moving the canvas, so the box spans both.
+      const clip = { x: box.x - 48, y: 38, width: 1440 - (box.x - 48), height: box.y + box.height + 90 - 38 };
+      await frame(clip, 8);
+      await editor.glide(rest, title, { steps: 10, onStep: () => frame(clip) });
+      await page.mouse.click(title.x, title.y);
+      await frame(clip, 6);
+      // Into the Content tab: select the placeholder text and type over it.
+      const field = page.locator("aside[data-inspector] [contenteditable=true]").first();
+      const fieldBox = await field.boundingBox();
+      const into = { x: fieldBox.x + 60, y: fieldBox.y + 14 };
+      await editor.glide(title, into, { steps: 12, onStep: () => frame(clip) });
+      await page.mouse.click(into.x, into.y, { clickCount: 3 });
+      await page.mouse.move(into.x + 40, into.y + 90);
+      await frame(clip, 8);
+      const text = "A door stands at the end of the corridor. Light shows under it.";
+      for (let i = 0; i < text.length; i += 1) {
+        await page.keyboard.type(text[i]);
+        if (i % 2 === 1 || i === text.length - 1) await frame(clip);
+      }
+      await page.waitForTimeout(300);
+      await frame(clip, 36);
+    },
+  },
+  {
     id: "first-story-choices",
     async take(editor) {
-      await editor.open(story("first-story"), "The Door");
+      await editor.open(story("first-story-choices"), "The Door");
       await editor.select("start");
       await editor.inspectorTab("Paths");
       return editor.inspector();

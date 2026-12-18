@@ -23,17 +23,16 @@ Here you'll write a story with one decision: a door the reader can open or walk 
 
 3. Choose **Create story**.
 
-The editor opens with one node on the canvas, tagged `START`: the first thing the reader sees.
+The editor opens with one node, tagged `START`. It's the first thing the reader sees.
 
 <Shot id="first-story-new" alt="A new story's canvas: one node, tagged START, holding the words New node." />
 
 ## Write the opening
 
-Click the start node. Its text, `New node`, opens in the inspector's **Content** tab on the right. Replace it with:
+1. Click the start node. The inspector opens on the right, at its **Content** tab.
+2. Replace `New node` with `A door stands at the end of the corridor. Light shows under it.`
 
-> A door stands at the end of the corridor. Light shows under it.
-
-The text shows in the node on the canvas as you type.
+   <Clip id="first-story-opening" alt="The pointer clicks the start node and the inspector opens. It selects New node in the Content tab and types the opening line, which fills the node on the canvas as it's typed." />
 
 ## Offer two choices
 
@@ -43,26 +42,20 @@ A new node waits for the reader to type a reply. This one should offer choices i
 2. Set **Path type** to **Choice**.
 3. Choose **+ Choice** twice, and name the choices `Open the door` and `Walk away`.
 
-Each choice now has its own row in the node's footer on the canvas, with a port on its right edge.
+   <Shot id="first-story-choices" alt="The start node's Paths tab: Path type set to Choice, and two choices, Open the door and Walk away." />
 
 ## Connect each choice
 
-1. Drag from the port beside `Open the door` to an empty part of the canvas, and let go. Sequill adds a node there, with a path from the choice.
+1. On the canvas, drag from the port at the right end of `[Open the door]` to empty space, and let go. Sequill adds a node there.
 
    <Clip id="first-story-connect" alt="The pointer drags from the port beside Open the door to empty canvas. A dashed outline marked NEW NODE follows it, and on release a new node appears there, joined to the choice by a path." />
 
-2. Type its text: `The room beyond is full of candles, all lit.`
-3. Do the same from `Walk away`, and type: `You leave the light behind you.`
-
-The start node's **Paths** tab now lists a path for each choice.
-
-<Shot id="first-story-choices" alt="The start node's Paths tab, with Path type set to Choice and two choices, Open the door and Walk away, each with a path to its own node." />
+2. Replace its `New node` with `The room beyond is full of candles, all lit.`
+3. Do the same from `[Walk away]`, with `You leave the light behind you.`
 
 ## End the story
 
-A node with no paths out is a dead end, and the Problems tab reports it. Tell Sequill these two are meant to end the story: right-click each one and choose **Mark as end**.
-
-Both are now tagged `END`, and the story is complete.
+A node with no paths out is a dead end, and the Problems tab reports it. Mark these two as endings instead: right-click each one and choose **Mark as end**.
 
 <Shot id="first-story-graph" alt="The finished story on the canvas: the start node, with a path from each choice to its own node tagged END." />
 
