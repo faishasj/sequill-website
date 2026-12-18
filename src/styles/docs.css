@@ -330,12 +330,13 @@ site-search dialog {
 .starlight-aside--tip .starlight-aside__title::before {
   content: "";
   display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin-inline-end: 8px;
-  vertical-align: -2px;
+  /* pixelarticons' solid lightbulb, at 18px so its pixels stay whole on a 2x screen. */
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 6px;
+  vertical-align: -4px;
   background: var(--aside-colour);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 22H9v-4h6v4Zm0-16h2v2h2v6h-2v2H7v-2H5V8h2V6h2V4h6v2ZM3 12H0v-2h3v2Zm21 0h-3v-2h3v2ZM5 6H3V4h2v2Zm16 0h-2V4h2v2ZM3 4H1V2h2v2Zm20 0h-2V2h2v2ZM13 3h-2V0h2v3Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Keys sit inline: Starlight's spacing between neighbouring elements would lift a line that has two. */
