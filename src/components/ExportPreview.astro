@@ -1,9 +1,13 @@
 ---
+import "@fontsource/press-start-2p/latin-400.css";
 import { toLocale, useTranslations } from "../i18n";
+import Message from "./Message.astro";
+import scene from "../assets/watchtower.png";
 
 /**
  * An exported story in a browser window. The window follows the site's
- * colours; the story inside keeps the Pioneer theme's.
+ * colours; the page inside is the Pioneer theme's: a pixel-art picture pinned
+ * at the top, a status strip with the title and Restart, and the story below.
  */
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
@@ -14,13 +18,28 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     <span class="address"><span data-part="address">{t("publish.address")}</span></span>
   </div>
   <div class="page">
-    <div class="story" data-part="story">
-      <span class="title" data-part="title">{t("publish.title")}</span>
-      <span data-part="text">{t("publish.text")}</span>
-      <span class="choices" data-part="choices">
-        <span class="picked" data-part="choice1">{t("publish.choice1")}</span>
-        <span data-part="choice2">{t("publish.choice2")}</span>
-      </span>
+    <div class="screen" data-part="screen">
+      <img class="picture" src={scene.src} width={scene.width} height={scene.height} alt="" />
+      <div class="strip">
+        <span class="title">{t("publish.title")}</span>
+        <span class="restart">{t("publish.restart")}</span>
+      </div>
+      <div class="log" data-part="log">
+        <div class="node earlier" data-part="node1">
+          <p>
+            <Message text={t("publish.text")}><strong slot="raven">{t("publish.raven")}</strong></Message>
+          </p>
+        </div>
+        <p class="echo" data-part="echo">{t("publish.command")}</p>
+        <div class="node" data-part="node2">
+          <p>
+            <Message text={t("publish.reply")}><strong slot="key">{t("publish.key")}</strong></Message>
+          </p>
+        </div>
+        <p class="prompt">
+          <span data-part="typed" data-text={t("publish.command")}></span><span class="caret"></span>
+        </p>
+      </div>
     </div>
   </div>
 </div>
@@ -28,21 +47,22 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 <script>
   import { clear, fadeReset, hide, parts, show, startScene, type } from "../scripts/scene";
 
-  // The address is typed, the page loads, the story types out and the reader
-  // moves between its choices.
+  // The address is typed and the page loads; the reader types a command and
+  // the story answers under it, as in the Pioneer example.
   const root = document.querySelector<HTMLElement>("[data-export-preview]");
   if (root) {
     const part = parts(root);
-    const pick = (n: 1 | 2) => {
-      part("choice1").classList.toggle("picked", n === 1);
-      part("choice2").classList.toggle("picked", n === 2);
+    const answered = (yes: boolean) => {
+      part("node1").classList.toggle("earlier", yes);
+      (yes ? show : hide)(part("echo"), part("node2"));
+      part("log").scrollTop = part("log").scrollHeight;
     };
+    answered(true);
     const reset = () => {
       clear(part("address"));
-      hide(part("story"), part("choices"));
-      clear(part("title"));
-      clear(part("text"));
-      pick(1);
+      hide(part("screen"));
+      answered(false);
+      clear(part("typed"));
     };
 
     startScene(root, async (clock) => {
@@ -51,17 +71,13 @@ const t = useTranslations(toLocale(Astro.currentLocale));
         await clock.wait(600);
         await type(part("address"), clock, 45);
         await clock.wait(500);
-        show(part("story"));
-        await clock.wait(300);
-        await type(part("title"), clock, 40);
-        await type(part("text"), clock, 30);
-        await clock.wait(300);
-        show(part("choices"));
-        for (const n of [2, 1, 2, 1] as const) {
-          await clock.wait(900);
-          pick(n);
-        }
-        await clock.wait(3000);
+        show(part("screen"));
+        await clock.wait(1800);
+        await type(part("typed"), clock, 110);
+        await clock.wait(500);
+        clear(part("typed"));
+        answered(true);
+        await clock.wait(5000);
         await fadeReset(root, clock, reset);
       }
     });
@@ -114,68 +130,144 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-size: 12px;
   }
 
+  /* The story page keeps the Pioneer theme's colours in light mode too. */
   .page {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 28px;
-    background: #0d0a05;
+    min-height: 0;
+    padding: 12px 12px 0;
+    background: #000000;
   }
 
-  .story {
-    width: 100%;
-    max-width: 440px;
+  .screen {
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 20px 24px;
-    border: 4px double #f59e4a;
-    color: #f59e4a;
-    font-family: var(--sq-font-mono);
-    font-size: 14px;
-    line-height: 1.6;
+    color: #bfbfbf;
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    line-height: 1.9;
+    text-transform: uppercase;
+    -webkit-font-smoothing: none;
+  }
+
+  .picture {
+    flex: none;
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    image-rendering: pixelated;
+    outline: 2px solid #8a8a8a;
+    outline-offset: -2px;
+  }
+
+  .strip {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    height: 2em;
+    margin-top: 12px;
+    padding: 0 0.7em;
+    line-height: 2em;
+    background: #bfbfbf;
+    color: #000000;
+    white-space: nowrap;
   }
 
   .title {
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  .choices {
+  /* Earlier text scrolls away under the strip, as on the page. */
+  .log {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 0;
+  }
+
+  .log .is-hidden {
+    display: none;
+  }
+
+  .log p {
+    margin: 0;
+  }
+
+  .node {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0.5em;
+    margin-bottom: 1em;
   }
 
-  .choices span {
-    padding: 0 6px;
+  .node strong {
+    font-weight: normal;
+    color: #ffffff;
   }
 
-  .picked {
-    align-self: flex-start;
-    background: #f59e4a;
-    color: #0d0a05;
+  .earlier,
+  .earlier strong {
+    color: #8a8a8a;
+  }
+
+  .echo {
+    margin-bottom: 1em !important;
+    color: #ffffff;
+  }
+
+  .echo::before,
+  .prompt::before {
+    content: "> ";
+    white-space: pre;
+  }
+
+  .prompt {
+    color: #ffffff;
+  }
+
+  /* One caret at the prompt, also while the command types. */
+  .prompt [data-part="typed"] :global(.caret) {
+    display: none;
+  }
+
+  .prompt .caret {
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.12em;
   }
 
   @media (max-width: 999px) {
-    .browser {
-      height: 320px;
-    }
-
     .bar {
       gap: 10px;
       padding: 0 10px;
     }
+  }
 
-    .page {
-      padding: 16px;
+  @media (max-width: 599px) {
+    .browser {
+      height: 320px;
     }
 
-    .story {
-      padding: 14px 16px;
-      font-size: 13px;
-      line-height: 1.55;
+    .page {
+      padding: 8px 8px 0;
+    }
+
+    .screen {
+      font-size: 8px;
+    }
+
+    .picture {
+      height: 100px;
+    }
+
+    .strip {
+      margin-top: 8px;
+    }
+
+    .log {
+      padding: 8px 0;
     }
   }
 </style>
