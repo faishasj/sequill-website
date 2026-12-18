@@ -9,7 +9,7 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-[Conditions](/docs/state/conditions-and-actions/) read variables to decide which path the story follows or which text it shows, and actions change them as the story plays. In the ferry story, `coins` decides whether the reader can pay the fare.
+[Conditions](/docs/state/conditions-and-actions/) read variables to decide which path the story follows or which text it shows, and actions change them as the story plays. In The Ferry, `coins` decides whether the reader can pay the fare.
 
 ## Create a variable
 
@@ -25,6 +25,8 @@ Create and manage variables in the **Variables** pane of the **Explorer** (<Keys
 A name can't contain spaces, or any of `.` `[` `]` `{` `}`. It must be different from every other variable and from the built-in ones.
 
 Click a variable to edit it, or drag it to reorder the list.
+
+Sequill updates references to a variable when you rename it, including references in text, conditions, actions and custom CSS. References in your JavaScript scripts must be updated manually.
 
 ## Variable types
 
@@ -55,7 +57,7 @@ The reader sees the variable's value as it is when the node's text appears. A Li
 To show different text depending on a variable, use [conditional text](/docs/state/conditional-text/).
 
 :::caution
-Renaming a variable doesn't change the names you've typed in text. Braces around a name that isn't a variable show to the reader as typed, and the Problems tab warns: `{{coins}} isn't a variable: readers see the braces`.
+Braces around a name that isn't a variable show to the reader as typed, and the Problems tab warns: `{{coins}} isn't a variable: readers see the braces`.
 :::
 
 ## Built-in variables

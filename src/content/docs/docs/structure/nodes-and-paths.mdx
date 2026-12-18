@@ -10,7 +10,7 @@ import Keys from "../../../../components/docs/Keys.astro";
 import Clip from "../../../../components/docs/Clip.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-The pages in Story structure, Story logic and Testing and publishing build one story, a ferry crossing. In it, one node asks the reader where to go, and its paths lead to the island or back to the quay. A node's path type decides whether the story waits for a typed reply, a choice or nothing at all.
+The pages in Story structure, Story logic and Testing and publishing build one story, The Ferry, about a ferry crossing. In it, one node asks the reader where to go, and its paths lead to the island or back to the quay. A node's path type decides whether the story waits for a typed reply, a choice or nothing at all.
 
 ## Node anatomy
 
@@ -75,7 +75,7 @@ You can also match replies by meaning rather than exact wording. See [Conditions
 
 Every story has one start node, tagged `START`, where the reader begins. To start somewhere else, right-click another node and choose **Mark as start**. The start node can't be deleted until another node takes its place.
 
-An end node ends the story after showing its text. The reader can then choose **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it. Any other node needs at least one path out, and the Problems tab reports one without as a dead end.
+An end node ends the story after showing its text. The reader can then choose **Restart**. Right-click a node and choose **Mark as end**, or tick **End node** in its **Properties** tab (<Keys k="Alt+E" />). An end node has no paths, so marking one deletes any paths that leave it. Nodes other than end nodes and portal exits need at least one outgoing path. The Problems tab reports nodes without one as dead ends.
 
 ## Text delays
 

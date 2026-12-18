@@ -177,7 +177,7 @@
             "connective": "AND",
             "variable": "v-gold",
             "comparator": "GEQ_TO",
-            "value": 1
+            "value": 2
           }
         ]
       }
