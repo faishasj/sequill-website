@@ -282,8 +282,10 @@ site-search dialog {
   display: none;
 }
 
-/* A tip reads as one line: its title, then the text. */
+/* A tip reads as one line: a bulb and its title, then the text. */
 .starlight-aside--tip {
+  --aside-colour: var(--sq-green);
+  border-color: var(--aside-colour);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -314,6 +316,22 @@ site-search dialog {
   --aside-colour: var(--sq-red);
 }
 
+.starlight-aside--tip .starlight-aside__title::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-inline-end: 8px;
+  vertical-align: -2px;
+  background: var(--aside-colour);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Crect x='2' y='0' width='1' height='1'/%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='4' y='0' width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3Crect x='2' y='1' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='4' y='1' width='1' height='1'/%3E%3Crect x='5' y='1' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='2' y='6' width='1' height='1'/%3E%3Crect x='3' y='6' width='1' height='1'/%3E%3Crect x='4' y='6' width='1' height='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Keys sit inline: Starlight's spacing between neighbouring elements would lift a line that has two. */
+.sl-markdown-content kbd {
+  margin: 0;
+}
+
 .starlight-aside--caution .starlight-aside__title::before,
 .starlight-aside--danger .starlight-aside__title::before {
   content: "";
@@ -328,6 +346,10 @@ site-search dialog {
 
 :root[data-theme="light"] .starlight-aside--caution {
   background: #fff8dc;
+}
+
+:root[data-theme="light"] .starlight-aside--tip {
+  background: #eef8ec;
 }
 
 /* On this page: a 2px rule beside each link, dark beside the current one. */
