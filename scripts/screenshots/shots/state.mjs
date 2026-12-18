@@ -277,6 +277,18 @@ export default [
     },
   },
   {
+    id: "conditional-text-run",
+    async take(editor) {
+      await editor.open(story("conditional-text-ferry"), "The Ferry");
+      await editor.run();
+      await editor.panelHeight(360);
+      await editor.toggle("Variables", true);
+      await editor.page.mouse.move(0, 450);
+      await editor.page.waitForTimeout(800);
+      return editor.panel();
+    },
+  },
+  {
     id: "conditional-text-popover",
     async take(editor) {
       const { page } = editor;
