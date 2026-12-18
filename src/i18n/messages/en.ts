@@ -53,8 +53,8 @@ const en = {
   "engine.chat.message2": "i think someone’s in the house",
   "engine.chat.reply": "who is this?",
   "engine.novel.title": "Visual novel",
-  "engine.novel.line": "“Earth is still down there,” whispers Anya. “Somewhere beneath all those clouds.”",
-  "engine.novel.storyTitle": "Orbitfall",
+  "engine.novel.line": "“I kept the light on every night,” Mara says. “Just in case you came back.”",
+  "engine.novel.storyTitle": "The Return",
   "engine.novel.continue": "Continue",
 
   "play.heading": "See how it plays as you build.",
