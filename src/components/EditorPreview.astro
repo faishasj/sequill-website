@@ -1,10 +1,13 @@
 ---
+import "@fontsource/press-start-2p/latin-400.css";
 import { toLocale, useTranslations } from "../i18n";
+import Message from "./Message.astro";
+import scene from "../assets/watchtower.png";
 
 /**
  * The editor, drawn small and as close to the app as it can be: the story
- * graph over the bottom panel, where the Run tab plays the story in Inkwell
- * beside its Variables pane and the Problems tab lists a dead end, then the
+ * graph over the bottom panel, where the Run tab plays the watchtower story in
+ * Pioneer beside its Variables pane and the Problems tab lists a dead end, then the
  * status bar. Wide canvases lay the graph out in a row; narrow ones in two
  * columns.
  */
@@ -38,6 +41,8 @@ const mnemonic = (label: string, index: number) => [
 ];
 const [runBefore, runLetter, runAfter] = mnemonic(t("play.run"), 0);
 const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problems"), 2);
+const lookRow = t("play.pathRow", { reply: t("publish.command") });
+const takeRow = t("play.pathRow", { reply: t("play.take") });
 ---
 
 <div
@@ -54,21 +59,19 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     <div class="graph">
       <div class="sq-node small doormat">
         <div class="sq-node-strip"><span>{t("play.node1.title")}</span><span class="tag-start">{t("graph.start")}</span></div>
-        <div class="sq-node-body">{t("play.node1.text")}</div>
+        <div class="sq-node-body"><span class="clamp"><Message text={t("publish.text")}><Fragment slot="raven">{t("publish.raven")}</Fragment></Message></span></div>
         <div class="sq-node-divider"></div>
-        <div class="sq-node-row">{t("play.node1.choice1")}<span class="sq-port selected"></span></div>
-        <div class="sq-node-row">{t("play.node1.choice2")}</div>
+        <div class="sq-node-row"><span class="row-label">{lookRow}</span><span class="sq-port selected"></span></div>
       </div>
       <span class="sq-path selected open-path"></span>
       <svg class="sq-arrow selected open-arrow" width="10" height="12" viewBox="0 0 10 12">
         <path d="M0 0v12l10-6z"></path>
       </svg>
-      <div class="sq-node small choice letter">
-        <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.choice")}</span></div>
-        <div class="sq-node-body">{t("play.node2.text")}</div>
+      <div class="sq-node small text letter">
+        <div class="sq-node-strip"><span>{t("play.node2.title")}</span><span>{t("graph.text")}</span></div>
+        <div class="sq-node-body"><span class="clamp"><Message text={t("publish.reply")}><Fragment slot="key">{t("publish.key")}</Fragment></Message></span></div>
         <div class="sq-node-divider"></div>
-        <div class="sq-node-row">{t("play.node2.choice1")}<span class="sq-port selected"></span></div>
-        <div class="sq-node-row">{t("play.node2.choice2")}</div>
+        <div class="sq-node-row"><span class="row-label">{takeRow}</span><span class="sq-port selected"></span></div>
       </div>
       <span class="sq-path selected read-1"></span>
       <span class="sq-path selected read-2"></span>
@@ -100,7 +103,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
         ></span
       >
       <span class="controls" data-part="run-controls">
-        <span class="icon-button wide-only" title={t("play.restart")}
+        <span class="icon-button wide-only roomy-only" title={t("play.restart")}
           ><svg viewBox="0 0 24 24"><path d={ICONS.reload}></path></svg></span
         >
         <span class="icon-button" data-part="step-back" title={t("play.stepBack")}
@@ -117,7 +120,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
         <span class="toggle wide-only"
           ><svg viewBox="0 0 24 24"><path d={ICONS.braces}></path></svg>{t("play.script")}</span
         >
-        <span class="icon-button wide-only" title={t("play.popOut")}
+        <span class="icon-button wide-only roomy-only" title={t("play.popOut")}
           ><svg viewBox="0 0 24 24"><path d={ICONS.external}></path></svg></span
         >
       </span>
@@ -136,25 +139,28 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
 
     <div class="run" data-part="run">
       <div class="output" data-part="output">
-        <p class="past" data-part="entry1">{t("play.run1")}</p>
-        <span class="buttons" data-part="buttons1" hidden>
-          <span data-part="open">{t("play.node1.choice1")}</span>
-          <span>{t("play.node1.choice2")}</span>
-        </span>
-        <p class="echo" data-part="echo">{t("play.node1.choice1")}</p>
-        <p data-part="entry2">{t("play.node2.text")}</p>
-        <span class="buttons" data-part="buttons2">
-          <span>{t("play.node2.choice1")}</span>
-          <span>{t("play.node2.choice2")}</span>
-        </span>
+        <img class="picture" src={scene.src} width={scene.width} height={scene.height} alt="" />
+        <div class="page-strip">
+          <span class="page-title">{t("publish.title")}</span><span>{t("publish.restart")}</span>
+        </div>
+        <div class="log" data-part="log">
+          <p class="past" data-part="entry1">
+            <Message text={t("publish.text")}><strong slot="raven">{t("publish.raven")}</strong></Message>
+          </p>
+          <p class="echo" data-part="echo">{t("publish.command")}</p>
+          <p data-part="entry2">
+            <Message text={t("publish.reply")}><strong slot="key">{t("publish.key")}</strong></Message>
+          </p>
+          <p class="prompt"><span data-part="typed" data-text={t("publish.command")}></span><span class="caret"></span></p>
+        </div>
       </div>
       <div class="variables">
         <span class="heading">{t("play.story")}</span>
         <span class="variable number"
-          ><span class="type">#</span><span class="name">trust</span><span class="value" data-part="trust">1</span></span
+          ><span class="type">#</span><span class="name">hp</span><span class="value">10</span></span
         >
         <span class="variable boolean"
-          ><span class="type">?</span><span class="name">hasLetter</span><span class="value">true</span></span
+          ><span class="type">?</span><span class="name">metRaven</span><span class="value" data-part="met">true</span></span
         >
         <span class="heading">{t("play.builtIn")}</span>
         <span class="variable number"
@@ -185,21 +191,22 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
 <script>
   import { parts, startScene, type Clock } from "../scripts/scene";
 
-  // A run: pick Open it, step back, then look at the Problems tab. The page
-  // holds the state after Open it, for readers without scripts or motion.
+  // A run: the reader enters LOOK RAVEN, steps back, then looks at the
+  // Problems tab. The page holds the state after the reply, for readers
+  // without scripts or motion.
   const root = document.querySelector<HTMLElement>("[data-editor-preview]");
   if (root) {
     const part = parts(root);
-    const output = part("output");
-    const toBottom = () => (output.scrollTop = output.scrollHeight);
+    const log = part("log");
+    const typed = part("typed");
+    const toBottom = () => (log.scrollTop = log.scrollHeight);
 
     const atStart = (start: boolean) => {
       part("entry1").classList.toggle("past", !start);
-      part("buttons1").hidden = !start;
       part("echo").hidden = start;
       part("entry2").hidden = start;
-      part("buttons2").hidden = start;
-      part("trust").textContent = start ? "2" : "1";
+      typed.textContent = "";
+      part("met").textContent = start ? "false" : "true";
       part("turns").textContent = start ? "0" : "1";
       part("goto").textContent = (start ? root.dataset.start : root.dataset.next) ?? "";
       toBottom();
@@ -219,11 +226,14 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     };
 
     toBottom();
+    void document.fonts.ready.then(toBottom);
     startScene(root, async (clock) => {
       atStart(true);
       for (;;) {
         await clock.wait(1800);
-        await press(part("open"), clock);
+        // The reply shows whole, then is entered.
+        typed.textContent = typed.dataset.text ?? "";
+        await clock.wait(900);
         atStart(false);
         await clock.wait(2800);
         await press(part("step-back"), clock);
@@ -272,7 +282,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
   /* Canvas */
   .canvas {
     position: relative;
-    height: 214px;
+    height: 229px;
     flex: none;
     overflow: hidden;
   }
@@ -286,7 +296,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
    * inside, so the text lines up.
    */
   .graph {
-    --w: 150px;
+    --w: 184px;
     --gap: 40px;
     --left: calc(var(--w) + var(--gap));
     --right: calc(var(--left) + var(--w));
@@ -294,7 +304,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     left: 50%;
     top: 50%;
     width: calc(var(--right) + var(--gap) + var(--w));
-    height: 174px;
+    height: 189px;
     transform: translate(-50%, -50%);
   }
 
@@ -320,23 +330,38 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     top: 0;
   }
 
-  .doormat .sq-node-body,
   .page-two .sq-node-body {
     height: 45px;
   }
 
-  .letter {
-    left: var(--left);
-    top: 41px;
+  /* Bodies show their first three lines, as the canvas clips them. */
+  .clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
   }
 
+  .letter {
+    left: var(--left);
+    top: 56px;
+  }
+
+  .doormat .sq-node-body,
   .letter .sq-node-body {
     height: 60px;
   }
 
   .page-two {
     left: calc(var(--right) + var(--gap));
-    top: 97px;
+    top: 112px;
+  }
+
+  .row-label {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .sq-node-row .sq-port {
@@ -347,26 +372,26 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
 
   .open-path {
     left: calc(var(--w) + 4px);
-    top: 82px;
+    top: 97px;
     width: calc(var(--gap) - 14px);
     height: 2px;
   }
 
   .open-arrow {
     left: calc(var(--left) - 10px);
-    top: 77px;
+    top: 92px;
   }
 
   .read-1 {
     left: calc(var(--right) + 4px);
-    top: 138px;
+    top: 153px;
     width: calc(var(--gap) - 14px);
     height: 2px;
   }
 
   .read-arrow-right {
     left: calc(var(--right) + var(--gap) - 10px);
-    top: 133px;
+    top: 148px;
   }
 
   .read-2,
@@ -376,17 +401,28 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     display: none;
   }
 
+  @container (max-width: 680px) {
+    .graph {
+      --w: 178px;
+      --gap: 26px;
+    }
+
+    .roomy-only {
+      display: none !important;
+    }
+  }
+
   @container (max-width: 560px) {
     .graph {
       --w: 146px;
       --gap: 24px;
       width: calc(var(--right) + 14px);
-      height: 278px;
+      height: 293px;
     }
 
     .page-two {
       left: 0;
-      top: 203px;
+      top: 218px;
     }
 
     .read-1 {
@@ -406,28 +442,28 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
 
     .read-2 {
       left: calc(var(--right) + 12px);
-      top: 138px;
+      top: 153px;
       width: 2px;
       height: 53px;
     }
 
     .read-3 {
       left: calc(var(--w) / 2 - 1px);
-      top: 189px;
+      top: 204px;
       width: calc(var(--right) + 15px - var(--w) / 2);
       height: 2px;
     }
 
     .read-4 {
       left: calc(var(--w) / 2 - 1px);
-      top: 189px;
+      top: 204px;
       width: 2px;
       height: 6px;
     }
 
     .read-arrow-down {
       left: calc(var(--w) / 2 - 6px);
-      top: 195px;
+      top: 210px;
     }
   }
 
@@ -592,57 +628,92 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     min-height: 0;
   }
 
-  /* The Run output: the story in Inkwell, whatever the site's colours. */
+  /* The Run output: the story in Pioneer, whatever the site's colours. */
   .output {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 12px 16px;
-    background: #ffffff;
-    color: #1a1a1a;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 13px;
-    line-height: 1.6;
+    padding: 10px 12px 0;
+    background: #000000;
+    color: #bfbfbf;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    line-height: 1.9;
+    text-transform: uppercase;
+    -webkit-font-smoothing: none;
   }
 
-  .output p {
+  .picture {
+    flex: none;
+    width: 100%;
+    height: 72px;
+    object-fit: cover;
+    image-rendering: pixelated;
+    outline: 2px solid #8a8a8a;
+    outline-offset: -2px;
+  }
+
+  .page-strip {
+    flex: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    height: 2em;
+    margin-top: 8px;
+    padding: 0 0.7em;
+    line-height: 2em;
+    background: #bfbfbf;
+    color: #000000;
+    white-space: nowrap;
+  }
+
+  .page-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Earlier text scrolls away under the strip, as on the page. */
+  .log {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 8px 0;
+  }
+
+  .log p {
+    margin: 0 0 1em;
+  }
+
+  .log strong {
+    font-weight: normal;
+    color: #ffffff;
+  }
+
+  .log .past,
+  .log .past strong {
+    color: #8a8a8a;
+  }
+
+  .echo,
+  .prompt {
+    color: #ffffff;
+  }
+
+  .log .prompt {
     margin: 0;
   }
 
-  .output .past {
-    color: #555555;
-  }
-
-  .echo {
-    color: #6b6b6b;
-    font-style: italic;
-  }
-
-  .echo::before {
+  .echo::before,
+  .prompt::before {
     content: "> ";
     white-space: pre;
   }
 
-  .buttons {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 12px;
-  }
-
-  .buttons span {
-    padding: 3px 10px;
-    border: 1px solid #1a1a1a;
-    border-radius: 2px;
-  }
-
-  .buttons .is-pressed {
-    background: #f5f5f5;
+  .prompt .caret {
+    width: 0.6em;
+    height: 1em;
+    vertical-align: -0.12em;
   }
 
   .variables {
@@ -763,7 +834,7 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
 
   @container (max-width: 560px) {
     .canvas {
-      height: 310px;
+      height: 325px;
     }
 
     .wide-only {
@@ -775,7 +846,12 @@ const [problemsBefore, problemsLetter, problemsAfter] = mnemonic(t("play.problem
     }
 
     .output {
-      padding: 10px 12px;
+      padding: 8px 8px 0;
+      font-size: 8px;
+    }
+
+    .picture {
+      height: 56px;
     }
   }
 </style>
