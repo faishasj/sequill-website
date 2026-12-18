@@ -6,7 +6,7 @@ import scene from "../assets/watchtower.png";
 
 /**
  * An exported story in a browser window. The window follows the site's
- * colours; the page inside is the Pioneer theme's: a pixel-art picture pinned
+ * colours; the page inside is the Bitquest theme's: a pixel-art picture pinned
  * at the top, a status strip with the title and Restart, and the story below.
  */
 const t = useTranslations(toLocale(Astro.currentLocale));
@@ -48,7 +48,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   import { clear, fadeReset, hide, parts, show, startScene, type } from "../scripts/scene";
 
   // The address is typed and the page loads; the reader types a command and
-  // the story answers under it, as in the Pioneer example.
+  // the story answers under it, as in the Bitquest example.
   const root = document.querySelector<HTMLElement>("[data-export-preview]");
   if (root) {
     const part = parts(root);
@@ -130,7 +130,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-size: 12px;
   }
 
-  /* The story page keeps the Pioneer theme's colours in light mode too. */
+  /* The story page keeps the Bitquest theme's colours in light mode too. */
   .page {
     flex: 1;
     min-height: 0;
