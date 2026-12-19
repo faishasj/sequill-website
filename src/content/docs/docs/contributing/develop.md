@@ -18,8 +18,8 @@ You need:
 1. Clone the repository and open its folder:
 
    ```sh
-   git clone https://github.com/faishasj/sequill-desktop.git
-   cd sequill-desktop
+   git clone https://github.com/faishasj/sequill.git
+   cd sequill
    ```
 
 2. Copy `.env.example` to `.env`, then set `PIXELARTICONS_LICENSE_KEY` in `.env` to your key. `.env` is ignored by git, so the key stays on your computer.
