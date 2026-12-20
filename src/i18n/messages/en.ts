@@ -73,7 +73,7 @@ const en = {
     "Let readers select choices, follow links or type replies in their own words, all within the same story. Match typed replies by words or phrases, or use built-in natural language processing to match by meaning. You decide where each interaction leads.",
   "respond.link": "Explore reader interaction →",
   "respond.label":
-    "Signal at Dawn, a story made in Sequill, in its Console theme. The reader picks the choice Power the radio, then clicks the link inspect the aerial in the text. Then they type Can you get us off this island?, which the author's path condition, response means request evacuation, matches by meaning, and the rescue shuttle answers",
+    "Signal at Dawn, a story made in Sequill, in its Letterbox theme, over a picture of a radio station on a rocky island in a storm at dawn. The reader picks the choice Power the radio, then clicks the link inspect the aerial in the text. Then they type Can you get us off this island?, which Sequill matches by meaning to the author's phrase request evacuation, and the rescue shuttle answers",
   "respond.title": "Signal at Dawn",
   "respond.mode.choice": "Choice",
   "respond.mode.link": "Link",
@@ -84,9 +84,12 @@ const en = {
   "respond.link.text": "The terminal flickers. You can {log} or {aerial}.",
   "respond.link.log": "read the maintenance log",
   "respond.link.aerial": "inspect the aerial",
-  "respond.reply.text": "You tighten the aerial’s cable. A voice calls through the static: “Station N-7, what do you need?”",
+  "respond.reply.text": "A voice calls through the static: “Station N-7, what do you need?”",
   "respond.reply.typed": "Can you get us off this island?",
-  "respond.reply.condition": "response means \"request evacuation\"",
+  "respond.status.waiting": "Waiting for the reader",
+  "respond.status.reply": "Waiting for a reply",
+  "respond.status.matching": "Matching the reply by meaning…",
+  "respond.status.matched": "Matched by meaning: “request evacuation”",
   "respond.reply.answer": "“We hear you. Rescue shuttle inbound.”",
 
   "play.heading": "See how it plays as you build.",
