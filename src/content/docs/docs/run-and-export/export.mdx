@@ -35,6 +35,14 @@ After an export, the Export view shows when it happened and where the file is. C
 
 Sequill remembers the format for each saved story. Set the default format for new stories with **Export format** under **Settings…** (<Keys k="Mod+," />) › **Defaults**.
 
+## Natural language input
+
+If the story uses a `means` path condition, Sequill includes its selected meaning model and licence notice when exporting. An HTML file embeds the model in the page; a ZIP contains it in `js/meaning.js`. This adds to the export size.
+
+The reader's browser runs the model locally, so meaning-based reply matching needs no internet connection, API key or external AI service. Exports without `means` path conditions do not include the model.
+
+See [Natural language input](/docs/state/natural-language-input/) for the model options and how to test replies.
+
 ## Export settings
 
 **Contains** shows which settings the export includes: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning. Click a row to change that setting in **Story settings**.
