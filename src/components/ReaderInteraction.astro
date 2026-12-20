@@ -1,0 +1,402 @@
+---
+import { toLocale, useTranslations } from "../i18n";
+import Message from "./Message.astro";
+
+/**
+ * One story, Signal at Dawn, answered three ways in turn: the reader picks a
+ * choice, clicks a link in the text, then types a reply that the author's
+ * path matches by meaning. The window follows the site's colours, as do the
+ * path's condition and the strip naming the way to respond; the page inside
+ * is the Console theme's. It's a scripted scene: nothing here scores replies.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<div class="reader" role="img" aria-label={t("respond.label")} data-reader-interaction>
+  <div class="title">
+    <span class="story-title">{t("respond.title")}</span>
+    <span class="modes">
+      <span data-part="mode-choice">{t("respond.mode.choice")}</span>
+      <span data-part="mode-link">{t("respond.mode.link")}</span>
+      <span data-part="mode-reply">{t("respond.mode.reply")}</span>
+    </span>
+  </div>
+
+  {/*
+    Every step's entries, in the order the page would hold them. Without
+    motion they all show as one transcript, each choice and link picked; the
+    scene shows one step at a time, opening with the reply that led to it.
+  */}
+  <div class="page">
+    <div class="output" data-part="output">
+      <p class="node" data-step="choice">{t("respond.choice.text")}</p>
+      <div class="choices" data-step="choice" data-part="choices">
+        <span class="choice is-picked" data-part="pick-choice">{t("respond.choice.option1")}</span>
+        <span class="choice">{t("respond.choice.option2")}</span>
+      </div>
+
+      <p class="echo clicked" data-step="link">{t("respond.choice.option1")}</p>
+      <p class="node" data-step="link">
+        <Message text={t("respond.link.text")}
+          ><span class="link" slot="log">{t("respond.link.log")}</span><span
+            class="link is-picked"
+            slot="aerial"
+            data-part="pick-link">{t("respond.link.aerial")}</span
+          ></Message
+        >
+      </p>
+
+      <p class="echo clicked" data-step="reply">{t("respond.link.aerial")}</p>
+      <p class="node" data-step="reply">{t("respond.reply.text")}</p>
+      <p class="prompt" data-step="reply" data-part="prompt">
+        <span data-part="typed" data-text={t("respond.reply.typed")}></span><span class="caret"></span>
+      </p>
+      <p class="echo" data-step="reply" data-later data-part="echo-reply">{t("respond.reply.typed")}</p>
+      <div class="path is-matched" data-step="reply" data-later data-part="path">
+        <span class="condition">{t("respond.reply.condition")}</span><span class="port"></span>
+      </div>
+      <p class="node" data-step="reply" data-later data-part="answer">{t("respond.reply.answer")}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
+
+  // The reader picks Power the radio, clicks inspect the aerial, then types a
+  // reply, which the path's condition matches before the shuttle answers.
+  const root = document.querySelector<HTMLElement>("[data-reader-interaction]");
+  if (root) {
+    const part = parts(root);
+    const output = part("output");
+    const entries = [...output.children] as HTMLElement[];
+    const STEPS = ["choice", "link", "reply"];
+
+    /** Shows a step's entries, except those that come later in it. */
+    const showStep = (step: string) => {
+      for (const entry of entries) entry.hidden = entry.dataset.step !== step || "later" in entry.dataset;
+      for (const name of STEPS) part(`mode-${name}`).classList.toggle("is-current", name === step);
+    };
+
+    /** Fades the page out and back in on the next step, as a new step replaces the last. */
+    const goTo = async (step: string, clock: Clock) => {
+      output.classList.add("is-switching");
+      await clock.wait(250);
+      showStep(step);
+      output.classList.remove("is-switching");
+    };
+
+    const reset = () => {
+      part("pick-choice").classList.remove("is-picked");
+      part("pick-link").classList.remove("is-picked");
+      part("path").classList.remove("is-matched");
+      clear(part("typed"));
+      showStep("choice");
+      hide(part("choices"));
+    };
+
+    startScene(root, async (clock) => {
+      reset();
+      for (;;) {
+        // A choice.
+        await clock.wait(900);
+        show(part("choices"));
+        await clock.wait(1500);
+        part("pick-choice").classList.add("is-picked");
+        await clock.wait(800);
+        await goTo("link", clock);
+
+        // A link in the text.
+        await clock.wait(2200);
+        part("pick-link").classList.add("is-picked");
+        await clock.wait(800);
+        await goTo("reply", clock);
+
+        // A typed reply, matched by meaning.
+        await clock.wait(1600);
+        await type(part("typed"), clock, 55);
+        await clock.wait(450);
+        part("prompt").hidden = true;
+        part("echo-reply").hidden = false;
+        await clock.wait(500);
+        part("path").hidden = false;
+        await clock.wait(800);
+        part("path").classList.add("is-matched");
+        await clock.wait(700);
+        part("answer").hidden = false;
+
+        await clock.wait(5000);
+        await fadeReset(root, clock, reset);
+        await clock.wait(400);
+      }
+    });
+  }
+</script>
+
+<style>
+  .reader {
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+    background: var(--node-bg);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .title {
+    height: 30px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 6px 0 10px;
+    background: var(--node-strip);
+    color: var(--sq-text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .story-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modes {
+    display: flex;
+    gap: 2px;
+    font-weight: 500;
+    color: var(--sq-text-muted);
+  }
+
+  .modes span {
+    padding: 2px 6px;
+  }
+
+  /* The way the reader is responding, in the app's inverted selection. */
+  .modes .is-current {
+    background: var(--sq-selection);
+    color: var(--sq-on-selection);
+  }
+
+  /* Console: a dark terminal pane in IBM Plex Mono, replies after a green $. */
+  .page {
+    flex: 1;
+    min-height: 0;
+    padding: 20px 24px;
+    background: #101317;
+    color: #d8dce3;
+    font-family: "IBM Plex Mono", var(--sq-font-mono);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .output {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75em;
+  }
+
+  .output p {
+    margin: 0;
+  }
+
+  /* Text from before the reader's last reply dims, as the theme does. */
+  .node:has(~ .echo:not([hidden])) {
+    color: #9aa1ab;
+  }
+
+  .echo,
+  .prompt {
+    color: #8fd18f;
+  }
+
+  .echo::before,
+  .prompt::before {
+    content: "$ ";
+    white-space: pre;
+  }
+
+  .prompt [data-part="typed"] {
+    color: #ffffff;
+  }
+
+  /* One caret at the prompt, also while the reply types. */
+  .prompt [data-part="typed"] :global(.caret) {
+    display: none;
+  }
+
+  .prompt .caret {
+    width: 0.6em;
+    height: 1.15em;
+    vertical-align: text-bottom;
+    background: #8fd18f;
+  }
+
+  /* Choices are a menu; the one picked is highlighted, as under the pointer. */
+  .choices {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .choice {
+    margin-left: -1ch;
+    padding: 2px 1ch;
+    border-radius: 4px;
+  }
+
+  .choice::before {
+    content: "\203a  ";
+    white-space: pre;
+    color: #5d6570;
+  }
+
+  .choice.is-picked {
+    background: #1f2630;
+    color: #ffffff;
+  }
+
+  .choice.is-picked::before {
+    color: #8fd18f;
+  }
+
+  .link {
+    color: #8fc7ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .link.is-picked {
+    background: #1f2630;
+    text-decoration-thickness: 2px;
+  }
+
+  /*
+   * The path the reply follows, as a row of the editor's canvas draws it: in
+   * the site's colours, apart from the story page, its port lighting up as the
+   * reply matches.
+   */
+  .path {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    height: 28px;
+    padding: 0 0 0 10px;
+    border: 2px solid var(--node-border);
+    background: var(--node-bg);
+    color: var(--sq-text);
+    font-family: var(--sq-font-mono);
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .condition {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .port {
+    width: 10px;
+    height: 10px;
+    flex: none;
+    margin-right: -6px;
+    background: var(--edge);
+  }
+
+  .path.is-matched {
+    border-color: var(--edge-selected);
+  }
+
+  .path.is-matched .port {
+    background: var(--edge-selected);
+  }
+
+  /*
+   * Without motion (or before the scene starts), every step shows as one
+   * transcript, each choice and link already picked, so the replies that
+   * echo them are left out.
+   */
+  .reader:not([data-animated]) .clicked,
+  .reader:not([data-animated]) .prompt {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .output {
+      transition: opacity 0.25s ease;
+    }
+
+    .output.is-switching {
+      opacity: 0;
+    }
+
+    .path,
+    .port {
+      transition:
+        border-color 0.2s,
+        background 0.2s;
+    }
+  }
+
+  /* The transcript is taller than one step, so the window grows to hold it. */
+  :root:not([data-js]) .reader {
+    height: auto;
+    min-height: 360px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reader {
+      height: auto;
+      min-height: 360px;
+    }
+  }
+
+  @media (max-width: 999px) {
+    .reader {
+      height: 300px;
+    }
+
+    .page {
+      padding: 16px 18px;
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 999px) {
+    :root:not([data-js]) .reader {
+      height: auto;
+      min-height: 300px;
+    }
+  }
+
+  @media (max-width: 999px) and (prefers-reduced-motion: reduce) {
+    .reader {
+      height: auto;
+      min-height: 300px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .page {
+      padding: 14px 16px;
+      font-size: 13px;
+    }
+
+    .modes span {
+      padding: 2px 4px;
+    }
+  }
+</style>

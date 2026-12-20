@@ -4,6 +4,7 @@ import SiteNav from "./SiteNav.astro";
 import Hero from "./Hero.astro";
 import Feature from "./Feature.astro";
 import StoryKinds from "./StoryKinds.astro";
+import ReaderInteraction from "./ReaderInteraction.astro";
 import EditorPreview from "./EditorPreview.astro";
 import ExportPreview from "./ExportPreview.astro";
 import SiteFooter from "./SiteFooter.astro";
@@ -30,11 +31,19 @@ const docs = (page: keyof typeof DOCS_PAGES) => getRelativeLocaleUrl(locale, DOC
       <StoryKinds />
     </Feature>
     <Feature
+      id="respond"
+      heading={t("respond.heading")}
+      body={t("respond.body")}
+      link={{ href: `${docs("respond")}#path-types`, label: t("respond.link") }}
+      reverse
+    >
+      <ReaderInteraction />
+    </Feature>
+    <Feature
       id="play"
       heading={t("play.heading")}
       body={t("play.body")}
       link={{ href: docs("editor"), label: t("play.link") }}
-      reverse
     >
       <EditorPreview />
     </Feature>
@@ -43,6 +52,7 @@ const docs = (page: keyof typeof DOCS_PAGES) => getRelativeLocaleUrl(locale, DOC
       heading={t("publish.heading")}
       body={t("publish.body")}
       link={{ href: docs("export"), label: t("publish.link") }}
+      reverse
     >
       <ExportPreview />
     </Feature>
