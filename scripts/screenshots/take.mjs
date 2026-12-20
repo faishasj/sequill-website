@@ -7,7 +7,7 @@
  * Set SEQUILL_EDITOR_BUILD to a folder to build the editor there once and reuse it.
  *
  * Needs a checkout of the app (faishasj/sequill) with its dependencies installed, beside this repo
- * as `sequill` or at SEQUILL_DESKTOP. Writes src/assets/docs/shots/<id>-<mode>.png.
+ * as `sequill` or at SEQUILL_APP. Writes src/assets/docs/shots/<id>-<mode>.png.
  */
 
 import { existsSync } from "node:fs";
@@ -22,7 +22,7 @@ import { openEditor, openStory, serve } from "./editor.mjs";
 import { shots } from "./shots.mjs";
 
 const root = resolve(import.meta.dirname, "../..");
-const desktopDir = resolve(process.env.SEQUILL_DESKTOP ?? join(root, "../sequill"));
+const appDir = resolve(process.env.SEQUILL_APP ?? join(root, "../sequill"));
 const outDir = join(root, "src/assets/docs/shots");
 const clipDir = join(root, "src/assets/docs/clips");
 /** Clips play at this many frames a second. */
@@ -229,10 +229,10 @@ const buildDir = keptBuild ? resolve(keptBuild) : await mkdtemp(join(tmpdir(), "
 if (keptBuild && existsSync(join(buildDir, "index.html"))) {
   console.log(`Using the editor built in ${buildDir}.`);
 } else {
-  console.log(`Building the editor from ${desktopDir}…`);
+  console.log(`Building the editor from ${appDir}…`);
   await mkdir(buildDir, { recursive: true });
-  const { standIns } = await buildEditor(desktopDir, buildDir);
-  if (standIns > 0) console.warn(`${standIns} icons are missing and draw as squares: run npm install in ${desktopDir}.`);
+  const { standIns } = await buildEditor(appDir, buildDir);
+  if (standIns > 0) console.warn(`${standIns} icons are missing and draw as squares: run npm install in ${appDir}.`);
 }
 
 const server = await serve(buildDir);
