@@ -1,6 +1,6 @@
 # 🪶 Sequill website
 
-The website for [Sequill](https://github.com/faishasj/sequill-desktop), an interactive fiction engine for the desktop: the landing page at sequill.app and the docs at sequill.app/docs. It's a static [Astro](https://astro.build) site, with the docs built on [Starlight](https://starlight.astro.build).
+The website for [Sequill](https://github.com/faishasj/sequill), an interactive fiction engine for the desktop: the landing page at sequill.app and the docs at sequill.app/docs. It's a static [Astro](https://astro.build) site, with the docs built on [Starlight](https://starlight.astro.build).
 
 ## 🚀 Quick start
 

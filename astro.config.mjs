@@ -26,7 +26,7 @@ export default defineConfig({
       favicon: "/favicon.svg",
       head: [{ tag: "link", attrs: { rel: "apple-touch-icon", href: "/apple-touch-icon.png" } }],
       social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/faishasj/sequill-desktop" },
+        { icon: "github", label: "GitHub", href: "https://github.com/faishasj/sequill" },
       ],
       editLink: { baseUrl: "https://github.com/faishasj/sequill-website/edit/main/" },
       sidebar: [

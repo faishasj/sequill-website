@@ -7,7 +7,7 @@ sidebar:
 
 ## Download Sequill
 
-Get the latest version from the [releases page](https://github.com/faishasj/sequill-desktop/releases). Each release has a file for every platform:
+Get the latest version from the [releases page](https://github.com/faishasj/sequill/releases). Each release has a file for every platform:
 
 | Platform | File |
 | --- | --- |
