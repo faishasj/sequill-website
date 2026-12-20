@@ -11,7 +11,7 @@ You need:
 
 - [Git](https://git-scm.com/downloads).
 - [Node.js](https://nodejs.org/en/download) 22.13 or later.
-- npm 11.9.0, the version that wrote the lockfile. Install it with:
+- npm 11.9.0:
 
   ```sh
   npm install --global npm@11.9.0
