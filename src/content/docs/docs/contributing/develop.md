@@ -11,11 +11,7 @@ You need:
 
 - [Git](https://git-scm.com/downloads).
 - [Node.js](https://nodejs.org/en/download) 22.13 or later.
-- npm 11.9.0:
-
-  ```sh
-  npm install --global npm@11.9.0
-  ```
+- [npm](https://docs.npmjs.com/try-the-latest-stable-version-of-npm) 11.9.0.
 
 ## Clone and install
 
