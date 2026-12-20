@@ -1,0 +1,84 @@
+---
+title: Natural language input
+description: Let readers type replies in their own words. Sequill's built-in natural language processing matches English replies by meaning rather than exact wording.
+draft: true
+sidebar:
+  order: 5
+---
+
+import Shot from "../../../../components/docs/Shot.astro";
+
+Use meaning-based matching to let a reader ask a character a question or describe an action without having to guess a particular command. You write the passages, the example phrases and the paths between them. The model helps select a matching phrase; it does not generate story text or invent new paths.
+
+## Create a meaning-based path
+
+1. Select a node, open its **Paths** tab and set **Path type** to **Text**.
+2. Draw a path to the node the reply should lead to.
+3. Choose **+ Condition** on the path, pick **response** and set the operator to `means`.
+4. Type a phrase that expresses what the reader might mean.
+5. Repeat for each distinct reply you want to handle.
+
+For example, in _The Ferry_, the ferryman asks where the reader wants to go. You could write paths with these conditions:
+
+| Condition | Story response |
+| --- | --- |
+| `response means take me to the island` | Prepare for the crossing |
+| `response means take me home` | Return to the quay |
+| `response means how much is it` | Explain the fare |
+
+A reader who types `row me across to the island` can match the first phrase even though the wording is different. Use the test field to check how your chosen phrases behave.
+
+Use `is` instead of `means` when the wording itself matters, such as when the reader must enter a password.
+
+## Test replies
+
+Once a Text node has a `means` condition, the **Reply matching** section in its Paths tab shows **Min. similarity** and **Test reply**.
+
+1. Type a possible reader reply in **Test reply**.
+2. Compare the percentage scores for the node's phrases. The phrase that would match by meaning is highlighted, and those below the minimum are dimmed.
+3. Try several ways of expressing each meaning, as well as unrelated replies.
+4. Adjust the phrases or the minimum if matches are too broad or too narrow. Play the node in the **Run** tab to check which path the story follows.
+
+<Shot id="conditions-meaning" alt="Reply matching with Min. similarity 35% and Test reply row me across to the island, scoring three phrases. take me to the island wins at 54%, and take me home and how much is it are dimmed at 19% and 9%." />
+
+Try the first reply in _The Last Light_, under **Examples** on the welcome screen, for an existing story that matches replies by meaning.
+
+## How replies match
+
+The meaning model converts the reply and each example phrase into a numerical representation of its meaning (an embedding). Sequill compares these using cosine similarity, a measure of how close the representations are.
+
+Among the node's `means` phrases, the highest-scoring phrase matches if it reaches **Min. similarity**. When phrases have the same score, the first in path order wins. The score measures similarity, not the probability that Sequill has understood the reader correctly.
+
+The story still checks paths in order and follows the first path whose conditions are met. The best matching phrase does not override other conditions on a path or make it take precedence over an earlier matching path. See [Path evaluation](/docs/state/conditions-and-actions/#path-evaluation).
+
+### Handle unmatched and ambiguous replies
+
+- Write distinct phrases for different meanings. Phrases that use nearly the same words for different actions may be hard to distinguish.
+- Test negated replies, unexpected wording and replies that combine several requests. A high score does not guarantee that a reply expresses the intended action.
+- Increase the minimum to reject more weak matches, or decrease it to accept a wider range of replies. Re-test after changing it.
+- Add a path without conditions at the end of the list to handle replies that match no other path. It can lead to a clarification or a prompt to try again. Without a fallback, the reader sees an error message and can try another reply.
+
+The `means` operator is for typed English replies on Text nodes. It does not match clicks on links or choices. Matching by meaning is approximate; it does not replace normal [conditions and actions](/docs/state/conditions-and-actions/) when you need to check story state.
+
+## Choose a meaning model
+
+Open **Story settings**, then **Replies**. Choose a **Meaning model** and set the story's **Min. similarity**, or leave the minimum blank to use the model's default.
+
+Sequill includes two models:
+
+| Model | What it uses | Default minimum |
+| --- | --- | --- |
+| **Small (8 MB)** | Static Model2Vec embeddings (the default model) | 25% |
+| **Large (24 MB)** | Transformer-based embeddings that account for word context | 65% |
+
+Small has a smaller model file and needs less computation. Large uses a different approach to represent text; try both with the replies your story needs to recognise. Their scores are on different scales, so a higher default minimum does not mean the model is stricter.
+
+You can override the story's minimum for any Text node in **Reply matching › Min. similarity**. Leave this field blank to use the story's minimum.
+
+Changing the story's meaning model clears its custom minimum and any node-specific minimums because the scores are not directly comparable. Test your replies again and adjust the minimums for the new model.
+
+## Export a story with natural language input
+
+Sequill runs both models locally, with no external AI service, API key or internet connection needed for meaning-based matching. When a story has a path with a `means` condition, its export includes the selected model and the model's licence notice. The reader's browser runs the model locally, just as the Run tab does.
+
+The model increases the export size. An HTML export embeds it in the page, while a ZIP export includes it in `js/meaning.js`. Stories without `means` conditions do not include a model. See [Exporting your story](/docs/run-and-export/export/).
