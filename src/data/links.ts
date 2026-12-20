@@ -15,5 +15,6 @@ export const LINKS = {
 export const DOCS_PAGES = {
   stories: "docs/structure/nodes-and-paths/",
   editor: "docs/start-here/the-editor/",
+  respond: "docs/structure/nodes-and-paths/",
   export: "docs/run-and-export/export/",
 };

@@ -1,0 +1,457 @@
+---
+import { toLocale, useTranslations } from "../i18n";
+import Message from "./Message.astro";
+import station from "../assets/signal-station.png";
+
+/**
+ * One story, Signal at Dawn, answered three ways in turn: the reader picks a
+ * choice, clicks a link in the text, then types a reply that Sequill matches
+ * by meaning. The window follows the site's colours: its title strip names
+ * the way to respond and its status bar says what the engine is doing. The
+ * page inside is the Letterbox theme's. It's a scripted scene: nothing here
+ * scores replies.
+ */
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<div class="reader" role="img" aria-label={t("respond.label")} data-reader-interaction>
+  <div class="title">
+    <span class="story-title">{t("respond.title")}</span>
+    <span class="modes">
+      <span data-part="mode-choice">{t("respond.mode.choice")}</span>
+      <span data-part="mode-link">{t("respond.mode.link")}</span>
+      <span data-part="mode-reply">{t("respond.mode.reply")}</span>
+    </span>
+  </div>
+
+  <div class="page">
+    <img class="scene" src={station.src} width={station.width} height={station.height} alt="" />
+
+    {/*
+      Every step's entries, in the order the page would hold them. Without
+      motion they all show as one transcript, each choice and link picked; the
+      scene shows one step at a time, opening with the reply that led to it.
+    */}
+    <div class="output" data-part="output">
+      <p data-step="choice">{t("respond.choice.text")}</p>
+      <p class="choices" data-step="choice" data-part="choices">
+        <span class="choice is-picked" data-part="pick-choice">{t("respond.choice.option1")}</span>
+        <span class="choice">{t("respond.choice.option2")}</span>
+      </p>
+
+      <p class="echo clicked" data-step="link">{t("respond.choice.option1")}</p>
+      <p data-step="link">
+        <Message text={t("respond.link.text")}
+          ><span class="link" slot="log">{t("respond.link.log")}</span><span
+            class="link is-picked"
+            slot="aerial"
+            data-part="pick-link">{t("respond.link.aerial")}</span
+          ></Message
+        >
+      </p>
+
+      <p class="echo clicked" data-step="reply" data-part="echo-link">{t("respond.link.aerial")}</p>
+      <p data-step="reply" data-part="asked">{t("respond.reply.text")}</p>
+      <p class="field" data-step="reply" data-part="field">
+        <span data-part="typed" data-text={t("respond.reply.typed")}></span><span class="caret"></span>
+      </p>
+      <p class="echo" data-step="reply" data-later data-part="echo-reply">{t("respond.reply.typed")}</p>
+      <p data-step="reply" data-later data-part="answer">{t("respond.reply.answer")}</p>
+    </div>
+  </div>
+
+  <div class="status" data-part="status">
+    <span class="light"></span>
+    <span data-status="waiting" hidden>{t("respond.status.waiting")}</span>
+    <span data-status="reply" hidden>{t("respond.status.reply")}</span>
+    <span data-status="matching" hidden>{t("respond.status.matching")}</span>
+    <span data-status="matched">{t("respond.status.matched")}</span>
+  </div>
+</div>
+
+<script>
+  import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
+
+  // The reader picks Power the radio, clicks inspect the aerial, then types a
+  // reply, which the engine matches by meaning before the shuttle answers.
+  const root = document.querySelector<HTMLElement>("[data-reader-interaction]");
+  if (root) {
+    const part = parts(root);
+    const output = part("output");
+    const entries = [...output.children] as HTMLElement[];
+    const statuses = [...root.querySelectorAll<HTMLElement>("[data-status]")];
+    const STEPS = ["choice", "link", "reply"];
+
+    const setStatus = (name: string) => {
+      for (const status of statuses) status.hidden = status.dataset.status !== name;
+      part("status").dataset.state = name;
+    };
+
+    /** Shows a step's entries, except those that come later in it. */
+    const showStep = (step: string) => {
+      for (const entry of entries) entry.hidden = entry.dataset.step !== step || "later" in entry.dataset;
+      for (const name of STEPS) part(`mode-${name}`).classList.toggle("is-current", name === step);
+      setStatus(step === "reply" ? "reply" : "waiting");
+    };
+
+    /** Fades the subtitles out and back in on the next step, as a new step replaces the last. */
+    const goTo = async (step: string, clock: Clock) => {
+      output.classList.add("is-switching");
+      await clock.wait(300);
+      showStep(step);
+      output.classList.remove("is-switching");
+    };
+
+    const reset = () => {
+      part("pick-choice").classList.remove("is-picked");
+      part("pick-link").classList.remove("is-picked");
+      clear(part("typed"));
+      showStep("choice");
+      hide(part("choices"));
+    };
+
+    startScene(root, async (clock) => {
+      reset();
+      for (;;) {
+        // A choice.
+        await clock.wait(900);
+        show(part("choices"));
+        await clock.wait(1500);
+        part("pick-choice").classList.add("is-picked");
+        await clock.wait(800);
+        await goTo("link", clock);
+
+        // A link in the text.
+        await clock.wait(2200);
+        part("pick-link").classList.add("is-picked");
+        await clock.wait(800);
+        await goTo("reply", clock);
+
+        // A typed reply, matched by meaning.
+        await clock.wait(1600);
+        await type(part("typed"), clock, 55);
+        await clock.wait(450);
+        // The reply replaces the step it answers.
+        part("echo-link").hidden = true;
+        part("asked").hidden = true;
+        part("field").hidden = true;
+        part("echo-reply").hidden = false;
+        setStatus("matching");
+        await clock.wait(1300);
+        setStatus("matched");
+        part("answer").hidden = false;
+
+        await clock.wait(5000);
+        await fadeReset(root, clock, reset);
+        await clock.wait(400);
+      }
+    });
+  }
+</script>
+
+<style>
+  .reader {
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--node-border);
+    background: var(--node-bg);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .title,
+  .status {
+    flex: none;
+    display: flex;
+    align-items: center;
+    background: var(--node-strip);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .title {
+    height: 30px;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 6px 0 10px;
+    color: var(--sq-text);
+    font-weight: 600;
+  }
+
+  .story-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modes {
+    display: flex;
+    gap: 2px;
+    font-weight: 500;
+    color: var(--sq-text-muted);
+  }
+
+  .modes span {
+    padding: 2px 6px;
+  }
+
+  /* The way the reader is responding, in the app's inverted selection. */
+  .modes .is-current {
+    background: var(--sq-selection);
+    color: var(--sq-on-selection);
+  }
+
+  /*
+   * What the engine is doing, as the editor's status bar would say it: a
+   * square light, grey while it waits, amber while it compares the reply's
+   * meaning with the author's phrases, green once one matches.
+   */
+  .status {
+    height: 28px;
+    gap: 8px;
+    padding: 0 10px;
+    border-top: 1px solid var(--sq-border);
+    color: var(--sq-text-muted);
+  }
+
+  .status span:not(.light) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .light {
+    width: 8px;
+    height: 8px;
+    flex: none;
+    background: var(--edge);
+  }
+
+  .status[data-state="matching"] .light {
+    background: var(--sq-amber);
+  }
+
+  .status:not([data-state]) .light,
+  .status[data-state="matched"] .light {
+    background: var(--sq-green);
+  }
+
+  .status:not([data-state]),
+  .status[data-state="matched"] {
+    color: var(--sq-text);
+  }
+
+  /*
+   * Letterbox: the picture between black bars, serif subtitles centred over
+   * the lower bar, the reader's reply in grey italics above the story's
+   * answer. The page keeps the theme's colours in light mode too.
+   */
+  .page {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #000000;
+    color: #f5f2ea;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .scene {
+    position: absolute;
+    top: 11%;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+
+  .output {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+    text-shadow:
+      0 2px 6px #000000,
+      0 0 2px #000000;
+  }
+
+  .output p {
+    margin: 0;
+  }
+
+  .echo {
+    color: #b9b3a5;
+    font-style: italic;
+  }
+
+  /* Choices sit side by side in italics; the one picked is underlined in gold, as under the pointer. */
+  .choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 28px;
+    font-style: italic;
+  }
+
+  .choice {
+    padding: 2px 0;
+    border-bottom: 1px solid transparent;
+    color: #d8d2c4;
+  }
+
+  .choice.is-picked {
+    border-bottom-color: #ffd98a;
+    color: #ffffff;
+  }
+
+  .link {
+    color: #ffd98a;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .link.is-picked {
+    color: #ffffff;
+    text-decoration-color: #ffd98a;
+    text-decoration-thickness: 2px;
+  }
+
+  /* The reply field: a centred line under the text, as the theme draws it. */
+  .field {
+    width: min(420px, 100%);
+    min-height: 1.5em;
+    margin-top: 6px !important;
+    border-bottom: 1px solid #f5f2ea;
+  }
+
+  .field [data-part="typed"] :global(.caret) {
+    display: none;
+  }
+
+  .field .caret {
+    width: 1px;
+    height: 1.1em;
+    margin-left: 1px;
+    vertical-align: -0.2em;
+    background: #f5f2ea;
+  }
+
+  /*
+   * Without motion (or before the scene starts), every step shows as one
+   * transcript under the picture, each choice and link already picked, so
+   * the replies that echo them and the reply field are left out.
+   */
+  .reader:not([data-animated]) .clicked,
+  .reader:not([data-animated]) .field {
+    display: none;
+  }
+
+  .reader:not([data-animated]) .scene {
+    position: static;
+    display: block;
+    height: 190px;
+    margin-top: 28px;
+  }
+
+  .reader:not([data-animated]) .output {
+    position: static;
+    gap: 10px;
+    padding: 18px 24px 24px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .output {
+      transition: opacity 0.3s ease;
+    }
+
+    .output.is-switching {
+      opacity: 0;
+    }
+
+    .light {
+      transition: background 0.2s;
+    }
+
+    .status[data-state="matching"] .light {
+      animation: matching 0.6s steps(1) infinite;
+    }
+  }
+
+  @keyframes matching {
+    50% {
+      background: var(--edge);
+    }
+  }
+
+  /* The transcript is taller than one step, so the window grows to hold it. */
+  :root:not([data-js]) .reader {
+    height: auto;
+    min-height: 380px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reader {
+      height: auto;
+      min-height: 380px;
+    }
+  }
+
+  @media (max-width: 999px) {
+    .reader {
+      height: 340px;
+    }
+
+    :root:not([data-js]) .reader {
+      height: auto;
+      min-height: 340px;
+    }
+
+    .page {
+      font-size: 15px;
+    }
+
+    .output {
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+    }
+
+    .scene {
+      height: 48%;
+    }
+
+    .reader:not([data-animated]) .scene {
+      height: 150px;
+      margin-top: 20px;
+    }
+
+    .reader:not([data-animated]) .output {
+      padding: 14px 16px 18px;
+    }
+  }
+
+  @media (max-width: 999px) and (prefers-reduced-motion: reduce) {
+    .reader {
+      height: auto;
+      min-height: 340px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .modes span {
+      padding: 2px 4px;
+    }
+  }
+</style>

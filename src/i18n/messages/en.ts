@@ -68,6 +68,30 @@ const en = {
   "engine.novel.storyTitle": "The Return",
   "engine.novel.continue": "Continue",
 
+  "respond.heading": "Give readers more ways to respond.",
+  "respond.body":
+    "Let readers select choices, follow links or type replies in their own words, all within the same story. Match typed replies by words or phrases, or use built-in natural language processing to match by meaning. You decide where each interaction leads.",
+  "respond.link": "Explore reader interaction →",
+  "respond.label":
+    "Signal at Dawn, a story made in Sequill, in its Letterbox theme, over a picture of a radio station on a rocky island in a storm at dawn. The reader picks the choice Power the radio, then clicks the link inspect the aerial in the text. Then they type Can you get us off this island?, which Sequill matches by meaning to the author's phrase request evacuation, and the rescue shuttle answers",
+  "respond.title": "Signal at Dawn",
+  "respond.mode.choice": "Choice",
+  "respond.mode.link": "Link",
+  "respond.mode.reply": "Typed reply",
+  "respond.choice.text": "The storm has knocked out the generator. The station has enough power for one system.",
+  "respond.choice.option1": "Power the radio",
+  "respond.choice.option2": "Light the landing pad",
+  "respond.link.text": "The terminal flickers. You can {log} or {aerial}.",
+  "respond.link.log": "read the maintenance log",
+  "respond.link.aerial": "inspect the aerial",
+  "respond.reply.text": "A voice calls through the static: “Station N-7, what do you need?”",
+  "respond.reply.typed": "Can you get us off this island?",
+  "respond.status.waiting": "Waiting for the reader",
+  "respond.status.reply": "Waiting for a reply",
+  "respond.status.matching": "Matching the reply by meaning…",
+  "respond.status.matched": "Matched by meaning: “request evacuation”",
+  "respond.reply.answer": "“We hear you. Rescue shuttle inbound.”",
+
   "play.heading": "See how it plays as you build.",
   "play.body":
     "Build your story and play it at the same time. Test choices, inspect variables, and step backwards through the narrative to see exactly how things unfold. Catch dead ends, unreachable scenes, and broken paths before your readers do.",
@@ -100,7 +124,7 @@ const en = {
 
   "publish.heading": "Publish it on your own terms.",
   "publish.body":
-    "Export your story as a standalone web page, ready to share with the world. No special reader, app, or hosting platform required. Put it on your own website, host it anywhere, or send the file directly to your audience.",
+    "Export your story as a standalone web page, ready to share with the world. No special reader, app, or hosting platform required. Put it on your own website, host it anywhere, or send the file directly to your audience. Stories using natural language processing work offline too. Sequill bundles the selected language model with your export.",
   "publish.link": "Exporting a story →",
   "publish.label": "An exported story playing in a web browser, in the Bitquest theme",
   "publish.address": "your-site.example/the-watchtower.html",
