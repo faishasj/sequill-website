@@ -1,6 +1,6 @@
 /**
  * Builds Sequill's editor (the desktop app's renderer) as a plain web page, from a
- * sequill-desktop checkout, so a browser can drive it without Electron.
+ * checkout of the app (faishasj/sequill), so a browser can drive it without Electron.
  * Uses the checkout's own webpack setup and dependencies; run `npm install` there first.
  */
 

@@ -66,7 +66,7 @@ Explain a result when it helps the reader understand what changed, recognise suc
 
 ## Terminology
 
-Use Sequill's terminology consistently for named concepts. Check UI labels against the English interface messages in `sequill-desktop/src/i18n/locales/en-US/`. Keep the Glossary aligned with this guide.
+Use Sequill's terminology consistently for named concepts. Check UI labels against the English interface messages in the app's `src/i18n/locales/en-US/`. Keep the Glossary aligned with this guide.
 
 | Term       | Usage                                                                                                       |
 | ---------- | ----------------------------------------------------------------------------------------------------------- |
@@ -201,7 +201,7 @@ A visual should improve comprehension or help the reader perform a task. Prefer 
 
 Screenshot definitions live in `scripts/screenshots/shots/`, story fixtures in `scripts/screenshots/stories/`. Use stable IDs prefixed with the page name, such as `portals-add` or `variables-new`.
 
-Run `npm run screenshots` to generate light and dark assets, or `npm run screenshots -- <id>` to regenerate matching shots. The workflow needs a `sequill-desktop` checkout beside this repository or at `SEQUILL_DESKTOP`, with its dependencies installed. `SEQUILL_EDITOR_BUILD` can point to a reusable editor build directory.
+Run `npm run screenshots` to generate light and dark assets, or `npm run screenshots -- <id>` to regenerate matching shots. The workflow needs a checkout of the app, [faishasj/sequill](https://github.com/faishasj/sequill), beside this repository as `sequill` or at `SEQUILL_DESKTOP`, with its dependencies installed. `SEQUILL_EDITOR_BUILD` can point to a reusable editor build directory.
 
 Use `.mdx` for pages containing `Shot`, `Clip` or `Keys`. Use the correct relative import path for the page location. For a standard section page:
 
@@ -233,7 +233,7 @@ Focus on one interaction or a tightly related sequence. Keep movement easy to fo
 
 ## Technical verification and publication
 
-The application is the source of truth. Check claims against the desktop revision the documentation will describe, normally `sequill-desktop`'s `main` during development. If documenting a released version, verify against that version instead.
+The application is the source of truth. Check claims against the desktop revision the documentation will describe, normally the app's `main` during development. If documenting a released version, verify against that version instead.
 
 - Check exact English labels in `src/i18n/locales/en-US/` and shortcuts in `src/features/commands/command-specs.ts` or the native menu implementation in `src/index.ts`.
 - Check actual behaviour in the relevant source and tests. Exercise uncertain or consequential workflows in the application where possible.
