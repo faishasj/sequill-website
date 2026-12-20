@@ -49,6 +49,40 @@
   --sl-content-pad-x: 1.5rem;
   --sl-text-code: 0.875rem;
   --sl-line-height: 1.7;
+
+  /* pixelarticons (MIT), on their 24-unit grid, for the icons Starlight and Expressive Code draw. */
+  --sq-icon-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h7v2H4zm0 10h7v2H4zM2 8h2v8H2zm18-2h-7v2h7zm0 10h-7v2h7zm2-8h-2v8h2zM7 11h10v2H7z'/%3E%3C/svg%3E");
+  --sq-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M22 22h-2v-2h2v2Zm-2-2h-2v-2h2v2Zm-6-2H6v-2h8v2Zm4 0h-2v-2h2v2ZM6 16H4v-2h2v2Zm10 0h-2v-2h2v2ZM4 14H2V6h2v8Zm14 0h-2V6h2v8ZM6 6H4V4h2v2Zm10 0h-2V4h2v2Zm-2-2H6V2h8v2Z'/%3E%3C/svg%3E");
+  --sq-icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 6h12v2H8zM4 2h12v2H4zm2 6h2v12H6zM2 4h2v12H2zm6 16h12v2H8zM20 8h2v12h-2zm-4-4h2v2h-2zM4 16h2v2H4z'/%3E%3C/svg%3E");
+}
+
+/*
+ * Starlight's icons, repainted as pixel icons: its SVG keeps its place in the layout, its paths
+ * hide and the icon shows through a mask. Sizes are 18 or 24px, so each pixel stays whole on a 2x
+ * screen.
+ */
+site-search button[data-open-modal] > svg,
+.sl-markdown-content .sl-anchor-icon > svg {
+  width: var(--pixel-icon-size);
+  height: var(--pixel-icon-size);
+  background: currentColor;
+  mask: var(--pixel-icon) center / contain no-repeat;
+}
+
+site-search button[data-open-modal] > svg > *,
+.sl-markdown-content .sl-anchor-icon > svg > * {
+  display: none;
+}
+
+site-search button[data-open-modal] > svg {
+  --pixel-icon: var(--sq-icon-search);
+  --pixel-icon-size: 18px;
+  flex-shrink: 0;
+}
+
+.sl-markdown-content .sl-anchor-icon > svg {
+  --pixel-icon: var(--sq-icon-link);
+  --pixel-icon-size: var(--sl-anchor-icon-size);
 }
 
 body {
@@ -98,6 +132,14 @@ site-search dialog {
   border-radius: 0;
   border: 2px solid var(--sq-border-strong);
   background: var(--sq-panel);
+}
+
+/* The search field's own magnifier, Pagefind's, as the same pixel icon. */
+#starlight__search .pagefind-ui__form::before {
+  top: 17px;
+  width: 18px;
+  height: 18px;
+  mask: var(--sq-icon-search) center / contain no-repeat;
 }
 
 /* Sidebar: caps group labels with ▾ / ▸, 28px rows, the current page in the app's selection colour. */
@@ -461,9 +503,20 @@ mobile-starlight-toc .dropdown {
   border-radius: 0;
 }
 
+/* Its icon, the pixel copy icon at 24px in the 40px button. */
+.expressive-code .copy button::after {
+  margin: 0;
+  mask: var(--sq-icon-copy) center / 24px no-repeat;
+}
+
 /* A heading's link icon sits a space after it, not against its last letter. */
 .sl-markdown-content .sl-heading-wrapper {
+  --sl-anchor-icon-size: 18px;
   --sl-anchor-icon-space: 0;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  --sl-anchor-icon-size: 24px;
 }
 
 .sl-markdown-content .sl-anchor-link {
