@@ -6,7 +6,7 @@
 const en = {
   "site.title": "Sequill",
   "site.description":
-    "Sequill is a free, open-source interactive fiction engine with visual story editing, built-in natural language processing, playtesting and standalone web publishing.",
+    "Sequill is a free, open-source interactive fiction engine with visual story editing, built-in natural language processing, playtesting and web publishing.",
 
   "nav.label": "Main",
   "nav.home": "Sequill home",
