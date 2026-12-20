@@ -1,6 +1,5 @@
 import type { Story } from "../../data/story-slots";
 
-/** The hero graph's stories, in the order it shows them. */
 const stories: Story[] = [
   {
     aT: "Day 212",

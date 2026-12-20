@@ -3,10 +3,7 @@ import { join, resolve } from "node:path";
 
 import { story } from "../story.mjs";
 
-/**
- * Gives the stubbed bridge the Small meaning model, so Test reply can score replies. The model
- * comes from the app checkout the shots are taken from.
- */
+/** Read the Small meaning model from the app checkout into the stub bridge. */
 async function provideMeaningModel(editor) {
   const app = resolve(process.env.SEQUILL_APP ?? join(import.meta.dirname, "../../../../sequill"));
   const base64 = readFileSync(join(app, "assets/models/potion-base-8M.bin")).toString("base64");
@@ -19,14 +16,12 @@ async function provideMeaningModel(editor) {
   }, base64);
 }
 
-/** The Ferry with `coins` added, as the Variables page creates it. */
 const ferryWithCoins = () => {
   const ferry = story("variables-ferry");
   ferry.variables.push({ id: "v-coins", name: "coins", type: "NUMBER", initialValue: 3, min: 0, max: 10 });
   return ferry;
 };
 
-/** Drags the edge above the Explorer's Variables pane up by `dy` px, so the pane lists more. */
 async function growVariables(editor, dy) {
   const { page } = editor;
   const handle = await page.getByLabel("Resize variables").boundingBox();
@@ -40,7 +35,7 @@ async function growVariables(editor, dy) {
   await page.waitForTimeout(400);
 }
 
-/** The Explorer's Variables pane, from its header to the end of what it lists. */
+/** Variables pane crop through the last row. */
 async function variablesPane(editor) {
   return editor.page.evaluate(() => {
     const explorer = document.querySelector('aside[aria-label="Explorer"]');
@@ -58,7 +53,7 @@ async function variablesPane(editor) {
   });
 }
 
-/** Drags the inspector's left edge by `dx` px (negative widens it), so long values fit. */
+/** Resize the inspector by `dx` px; negative widens it. */
 async function widenInspector(editor, dx) {
   const { page } = editor;
   const handle = await page.getByLabel("Resize inspector").boundingBox();
@@ -72,7 +67,7 @@ async function widenInspector(editor, dx) {
   await page.waitForTimeout(400);
 }
 
-/** The inspector from the section headed `title` down to the end of what it shows, scrolled to that section. */
+/** Inspector crop from the named section, after scrolling it into view. */
 async function inspectorFrom(editor, title) {
   await editor.page.evaluate((title) => {
     const aside = document.querySelector("aside[data-inspector]");
@@ -89,7 +84,6 @@ async function inspectorFrom(editor, title) {
   return { ...box, y: top, width: box.width - 10, height: box.y + box.height - top };
 }
 
-/** State: variables, maps, conditions and actions, conditional text. */
 export default [
   // State › Variables
   {
@@ -169,7 +163,7 @@ export default [
       await editor.select("harbour");
       await widenInspector(editor, -120);
       await editor.inspectorTab("Actions");
-      // On enter only: On exit is empty.
+      // Crop to On enter; On exit is empty.
       const box = await editor.inspector();
       return { ...box, height: Math.min(box.height, 336) };
     },
@@ -242,7 +236,7 @@ export default [
       await editor.select("crossing");
       await widenInspector(editor, -200);
       await editor.inspectorTab("Actions");
-      // On enter only: On exit is empty.
+      // Crop to On enter; On exit is empty.
       const box = await editor.inspector();
       return { ...box, height: Math.min(box.height, 446) };
     },

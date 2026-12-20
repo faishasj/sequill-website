@@ -4,13 +4,6 @@ import { toLocale, useTranslations } from "../i18n";
 import Message from "./Message.astro";
 import scene from "../assets/watchtower.png";
 
-/**
- * The editor, drawn small and as close to the app as it can be: the story
- * graph over the bottom panel, where the Run tab plays the watchtower story in
- * Bitquest beside its Variables pane and the Problems tab lists a dead end, then the
- * status bar. Wide canvases lay the graph out in a row; narrow ones in two
- * columns.
- */
 const t = useTranslations(toLocale(Astro.currentLocale));
 
 /** Pixelarticons (MIT), as the app's run controls draw them. */
@@ -29,11 +22,9 @@ const ICONS = {
     "M7 19H5V17H7V19ZM19 19H17V17H19V19ZM9 15V17H7V15H9ZM17 17H15V15H17V17ZM11 15H9V13H11V15ZM15 15H13V13H15V15ZM13 13H11V11H13V13ZM11 11H9V9H11V11ZM15 11H13V9H15V11ZM9 9H7V7H9V9ZM17 9H15V7H17V9ZM7 7H5V5H7V7ZM19 7H17V5H19V7Z",
 };
 
-/** The problem severities: a red circle for errors, an amber diamond for warnings. */
 const ERROR = "M4 1h4v1h2v2h1v4h-1v2H8v1H4v-1H2V8H1V4h1V2h2z";
 const WARNING = "M5 1h2v1h1v1h1v1h1v1h1v2h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V5h1V4h1V3h1V2h1z";
 
-/** A tab label with its mnemonic letter, as the app underlines it. */
 const mnemonic = (label: string, index: number) => [
   label.slice(0, index),
   label.slice(index, index + 1),
@@ -191,9 +182,7 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
 <script>
   import { parts, startScene, type Clock } from "../scripts/scene";
 
-  // A run: the reader enters LOOK RAVEN, steps back, then looks at the
-  // Problems tab. The page holds the state after the reply, for readers
-  // without scripts or motion.
+  // The static markup shows the completed reply for readers without JavaScript or motion.
   const root = document.querySelector<HTMLElement>("[data-editor-preview]");
   if (root) {
     const part = parts(root);
@@ -231,7 +220,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
       atStart(true);
       for (;;) {
         await clock.wait(1800);
-        // The reply shows whole, then is entered.
         typed.textContent = typed.dataset.text ?? "";
         await clock.wait(900);
         atStart(false);
@@ -279,7 +267,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     color: var(--sq-text-muted);
   }
 
-  /* Canvas */
   .canvas {
     position: relative;
     height: 229px;
@@ -288,12 +275,8 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
   }
 
   /*
-   * The graph, centred on the canvas, in a row: Doormat, The letter, Page
-   * two. --w is a node's width and --gap the space between them. On a narrow
-   * canvas Page two moves under Doormat and Read on's path runs down the right
-   * of The letter, 14px out, then back to it. Positions are for a node's
-   * selected, 4px double border; an unselected node's 2px border sits 2px
-   * inside, so the text lines up.
+   * Narrow layout wraps Page two below Doormat. Inset unselected nodes by 2px to align text with
+   * selected nodes.
    */
   .graph {
     --w: 184px;
@@ -319,7 +302,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     width: calc(var(--w) - 4px);
   }
 
-  /* An unselected node with a role keeps a plain strip; its tag takes the role's colour. */
   .tag-start {
     color: var(--sq-green);
     letter-spacing: 0.08em;
@@ -334,7 +316,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     height: 45px;
   }
 
-  /* Bodies show their first three lines, as the canvas clips them. */
   .clamp {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -467,7 +448,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     }
   }
 
-  /* Bottom panel: the tab strip, then the Run tab or the Problems tab. */
   .panel {
     display: flex;
     flex-direction: column;
@@ -628,7 +608,7 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     min-height: 0;
   }
 
-  /* The Run output: the story in Bitquest, whatever the site's colours. */
+  /* Run output uses Bitquest's colours, independent of the site theme. */
   .output {
     flex: 1;
     min-width: 0;
@@ -673,7 +653,6 @@ const takeRow = t("play.pathRow", { reply: t("play.take") });
     text-overflow: ellipsis;
   }
 
-  /* Earlier text scrolls away under the strip, as on the page. */
   .log {
     flex: 1;
     min-height: 0;

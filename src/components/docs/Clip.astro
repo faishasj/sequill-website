@@ -1,20 +1,17 @@
 ---
 /**
- * A short looping clip of the app from scripts/screenshots (`npm run screenshots`), in the
- * reader's light or dark setting. Readers who prefer reduced motion see its last frame instead.
- * Clips are recorded at 2x, so they show at half their pixel size.
+ * Show a looping clip in the reader's colour mode; reduced motion gets the last frame. Assets are
+ * recorded at 2x.
  */
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  /** The clip's id in scripts/screenshots/shots/. */
   id: string;
-  /** What the clip shows happening. */
   alt: string;
 }
 
 const { id, alt } = Astro.props;
-// The animated WebP is linked as it is: Astro's image pipeline would keep only its first frame.
+// Bypass Astro's image pipeline, which would discard animation frames.
 const clips = import.meta.glob<string>("/src/assets/docs/clips/*.webp", { eager: true, query: "?url", import: "default" });
 const stills = import.meta.glob<{ default: ImageMetadata }>("/src/assets/docs/clips/*.png", { eager: true });
 const clip = (mode: "light" | "dark") => {

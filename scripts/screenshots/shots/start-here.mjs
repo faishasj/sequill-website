@@ -1,6 +1,5 @@
 import { story } from "../story.mjs";
 
-/** Start here: Your first story, then The editor at a glance. */
 export default [
   // Start here › Your first story
   {
@@ -25,7 +24,7 @@ export default [
       await editor.newStory();
       const { page } = editor;
       const node = page.locator(".react-flow__node").first();
-      // Bring the node up near the inspector's text, so the clip needn't show the empty canvas between.
+      // Move the node near the text field to avoid a large empty crop.
       let box = await node.boundingBox();
       await editor.pan(0, 150 - box.y);
       box = await node.boundingBox();
@@ -33,13 +32,11 @@ export default [
       const rest = { x: box.x + 40, y: box.y + box.height + 60 };
       await editor.showPointer();
       await page.mouse.move(rest.x, rest.y);
-      // The inspector opens on the right without moving the canvas, so the box spans both.
       const clip = { x: box.x - 48, y: 38, width: 1440 - (box.x - 48), height: box.y + box.height + 90 - 38 };
       await frame(clip, 8);
       await editor.glide(rest, title, { steps: 10, onStep: () => frame(clip) });
       await page.mouse.click(title.x, title.y);
       await frame(clip, 6);
-      // Into the Content tab: select the placeholder text and type over it.
       const field = page.locator("aside[data-inspector] [contenteditable=true]").first();
       const fieldBox = await field.boundingBox();
       const into = { x: fieldBox.x + 60, y: fieldBox.y + 14 };
@@ -69,10 +66,9 @@ export default [
     id: "first-story-connect",
     async clip(editor, frame) {
       await editor.open(story("first-story-choices"), "The Door");
-      // The editor centres a new node on the canvas. Dropping the path at the centre keeps the
-      // canvas still, and nothing is selected yet, so the inspector opens outside the clip.
+      // Drop near canvas centre to avoid auto-panning; the inspector opens outside the crop.
       const canvas = await editor.canvas();
-      // Its top goes where the path is dropped, so drop it a little above the middle.
+      // The drop position becomes the node's top edge.
       const to = { x: canvas.x + canvas.width / 2, y: canvas.y + canvas.height / 2 - 44 };
       let start = await editor.node("start");
       await editor.pan(to.x - 180 - (start.x + start.width), to.y + 10 - start.y);
@@ -83,11 +79,10 @@ export default [
       const rest = { x: from.x - 130, y: from.y + 40 };
       await editor.page.mouse.move(rest.x, rest.y);
       await frame(box, 8);
-      // The pointer glides to the port, then drags a path out to empty canvas.
       await editor.glide(rest, from, { steps: 10, onStep: () => frame(box) });
       await frame(box, 4);
       await editor.drag(from, to, { steps: 18, onStep: () => frame(box) });
-      // The pointer moves off, so neither node shows its + path slot.
+      // Move the pointer away to hide the nodes' path slots.
       await editor.page.mouse.move(to.x - 140, to.y + 170);
       for (let i = 0; i < 8; i += 1) await frame(box);
       await frame(box, 30);
@@ -98,8 +93,7 @@ export default [
     async clip(editor, frame) {
       const { page } = editor;
       await editor.open(story("first-story-ending"), "The Door");
-      // Fit the graph beside the inspector, then deselect: the inspector opens again on the
-      // right-click, outside the clip, without moving the canvas.
+      // Fit before deselecting; right-click reopens the inspector outside the crop.
       await editor.select("start");
       await editor.fit();
       const canvas = await editor.canvas();
@@ -108,7 +102,7 @@ export default [
       await page.waitForTimeout(400);
       const away = await editor.node("away");
       const target = { x: away.x + 40, y: away.y + 40 };
-      // A dry run finds where the menu opens, so the clip's box can hold it.
+      // Open the menu once to measure its crop.
       await page.mouse.click(target.x, target.y, { button: "right" });
       await page.waitForTimeout(500);
       const menu = await page.getByRole("menu").boundingBox();
@@ -160,7 +154,7 @@ export default [
       await editor.run();
       await editor.panelHeight(340);
       await editor.fit();
-      // Fit stops at the smallest zoom, so the graph can still overflow: keep its start in view.
+      // Fit can still overflow at minimum zoom; keep the start in view.
       const canvas = await editor.canvas();
       const start = await editor.node("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       if (start.y < canvas.y + 16) await editor.pan(0, canvas.y + 16 - start.y);
@@ -188,8 +182,7 @@ export default [
     id: "editor-canvas",
     async take(editor) {
       await editor.openExample("inkwell");
-      // At 100%, the first four nodes: a start node, an Auto node, a Text node and a fork.
-      // Deselect first, so the inspector closes and the canvas takes its room.
+      // Deselect to close the inspector before cropping the first four nodes.
       await editor.deselect();
       const canvas = await editor.canvas();
       const nodes = ["86ebb305-e0fe-4bb3-9c67-90ceb44842bb", "ea1ccfdd-ca53-4fc7-872c-985ec7a72eea", "4e580d91-ee3a-45c5-a598-3c4aa6db89a8", "fcbd2102-34e2-42fe-812e-f6dcdd4ec03d"].map((id) => `.react-flow__node[data-id="${id}"]`).join(", ");

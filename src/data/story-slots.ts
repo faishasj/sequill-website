@@ -1,9 +1,4 @@
-/**
- * The hero's story graph rewrites itself as each of these in turn. Every
- * story fills the same four nodes: a start node (a), a choice node (b), an
- * end node (c) and a text node (d), each with a title (T), body (B) and, for
- * a and b, two choices (1, 2).
- */
+/** Four graph nodes (a–d); T/B are title/body, 1/2 are choices on a and b. */
 export const SLOTS = [
   "aT",
   "aB",

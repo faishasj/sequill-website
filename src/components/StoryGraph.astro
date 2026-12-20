@@ -2,12 +2,7 @@
 import type { Slot } from "../data/story-slots";
 import { getStories, toLocale, useTranslations } from "../i18n";
 
-/**
- * The hero's story graph, drawn like the editor's canvas: nodes as windows,
- * square-cornered paths. Wide screens get the graph laid out across the
- * canvas; narrow ones a column, top to bottom. The page holds the first
- * story, for readers without scripts; the script types each story in.
- */
+/** The initial story is present in markup for readers without JavaScript. */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const stories = getStories(locale);
@@ -144,7 +139,6 @@ const ARROWS: [number, number, boolean][] = [
 </script>
 
 <style>
-  /* Wide: the graph across the canvas. */
   .wide {
     position: relative;
     width: 600px;
@@ -166,7 +160,6 @@ const ARROWS: [number, number, boolean][] = [
     right: -8px;
   }
 
-  /* Narrow: a column, top to bottom. */
   .column {
     display: none;
     flex-direction: column;

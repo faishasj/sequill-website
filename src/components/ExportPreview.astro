@@ -4,11 +4,6 @@ import { toLocale, useTranslations } from "../i18n";
 import Message from "./Message.astro";
 import scene from "../assets/watchtower.png";
 
-/**
- * An exported story in a browser window. The window follows the site's
- * colours; the page inside is the Bitquest theme's: a pixel-art picture pinned
- * at the top, a status strip with the title and Restart, and the story below.
- */
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
 
@@ -47,8 +42,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 <script>
   import { clear, fadeReset, hide, parts, show, startScene, type } from "../scripts/scene";
 
-  // The address is typed and the page loads; the reader types a command and
-  // the story answers under it, as in the Bitquest example.
   const root = document.querySelector<HTMLElement>("[data-export-preview]");
   if (root) {
     const part = parts(root);
@@ -130,7 +123,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-size: 12px;
   }
 
-  /* The story page keeps the Bitquest theme's colours in light mode too. */
+  /* The exported story retains Bitquest's colours in either site theme. */
   .page {
     flex: 1;
     min-height: 0;
@@ -179,7 +172,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     text-overflow: ellipsis;
   }
 
-  /* Earlier text scrolls away under the strip, as on the page. */
   .log {
     flex: 1;
     min-height: 0;
@@ -227,7 +219,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     color: #ffffff;
   }
 
-  /* One caret at the prompt, also while the command types. */
+  /* Reuse one caret during and after typing. */
   .prompt [data-part="typed"] :global(.caret) {
     display: none;
   }

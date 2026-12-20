@@ -18,14 +18,13 @@ export function toLocale(value: string | undefined): Locale {
   return value && value in LOCALES ? (value as Locale) : DEFAULT_LOCALE;
 }
 
-/** Fills {name} placeholders in a message. */
 export function format(message: string, values: Record<string, string | number> = {}): string {
   return message.replace(/\{(\w+)\}/g, (match, name: string) =>
     name in values ? String(values[name]) : match,
   );
 }
 
-/** Splits a message into text and placeholder names, for placeholders that hold markup. */
+/** Split text from markup placeholder names for named slots. */
 export function formatParts(message: string): ({ text: string } | { name: string })[] {
   return message
     .split(/(\{\w+\})/)

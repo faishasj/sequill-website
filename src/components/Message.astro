@@ -1,10 +1,7 @@
 ---
 import { formatParts } from "../i18n";
 
-/**
- * Renders a message whose placeholders hold markup: each {name} is filled by
- * the slot of the same name, so translations can move the links around.
- */
+/** Fill `{name}` placeholders from named slots so translations can reorder markup. */
 interface Props {
   text: string;
 }

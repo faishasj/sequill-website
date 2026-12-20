@@ -1,7 +1,4 @@
-/**
- * Serves the built editor and opens it in Chromium with Electron's bridge (`window.menuAPI`)
- * replaced by stand-ins: no files are read or written, and menu items fire through `__menu`.
- */
+/** Serve the renderer with a stubbed Electron bridge; menu commands run through `__menu`. */
 
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -34,7 +31,7 @@ export function serve(dir) {
   );
 }
 
-/** Runs in the page before the editor's bundle: the bridge, answering as a first launch with `userData`. */
+/** Stub a first launch with the supplied user data. */
 function stubBridge(userData) {
   const listeners = {};
   const results = {
@@ -58,7 +55,7 @@ function stubBridge(userData) {
     {
       get: (_, key) => {
         if (key === "openStory") return async () => window.__openStory ?? null;
-        // Keeps what Export story… would write, so a shot can show the exported page.
+        // Capture exports in memory instead of writing files.
         if (key === "exportStory") {
           return async (files, title) => {
             window.__exported = files;
@@ -66,7 +63,7 @@ function stubBridge(userData) {
           };
         }
         if (key in results) return async () => results[key];
-        // Calls Electron sends without waiting: React effects return them, so a Promise would break unmounting.
+        // These IPC calls must remain synchronous: returning a Promise from a React effect breaks cleanup.
         if (/^(set|update)[A-Z]|^autosaveStoryOnClose$/.test(key)) return () => undefined;
         if (/^on[A-Z]/.test(key)) {
           return (callback) => {
@@ -81,7 +78,6 @@ function stubBridge(userData) {
   window.__menu = { fire: (key, ...args) => listeners[key]?.(...args) };
 }
 
-/** Opens `story` (a story file's JSON) as if picked in File › Open, from `/Stories/<name>.sequill`. */
 export async function openStory(page, story, name) {
   await page.evaluate(
     ([storyJson, filePath]) => {
@@ -91,11 +87,10 @@ export async function openStory(page, story, name) {
     [JSON.stringify(story), `/Stories/${name}.sequill`],
   );
   await page.waitForURL(/#\/edit/);
-  // The canvas centres the start node once it has measured it.
+  // Wait for the canvas to measure and centre the start node.
   await page.waitForTimeout(1200);
 }
 
-/** A page on the welcome screen, in `mode` ("light" or "dark"). */
 export async function openEditor(browser, url, mode, viewport) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 2, colorScheme: mode });
   const errors = [];

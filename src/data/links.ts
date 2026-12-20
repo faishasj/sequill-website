@@ -1,7 +1,4 @@
-/**
- * Where the site's links go outside it. Downloads point at the desktop app's
- * releases. Links within the site go through astro:i18n, so they keep the locale.
- */
+/** External URLs; use astro:i18n for internal links to preserve locale. */
 export const LINKS = {
   github: "https://github.com/faishasj/sequill",
   download: "https://github.com/faishasj/sequill/releases",
@@ -11,7 +8,6 @@ export const LINKS = {
   licence: "https://github.com/faishasj/sequill/blob/main/LICENSE",
 };
 
-/** Docs pages the landing page links to, relative to the locale's root. */
 export const DOCS_PAGES = {
   stories: "docs/structure/nodes-and-paths/",
   editor: "docs/start-here/the-editor/",

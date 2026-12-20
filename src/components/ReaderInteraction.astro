@@ -3,14 +3,7 @@ import { toLocale, useTranslations } from "../i18n";
 import Message from "./Message.astro";
 import station from "../assets/signal-station.png";
 
-/**
- * One story, Signal at Dawn, answered three ways in turn: the reader picks a
- * choice, clicks a link in the text, then types a reply that Sequill matches
- * by meaning. The window follows the site's colours: its title strip names
- * the way to respond and its status bar says what the engine is doing. The
- * page inside is the Letterbox theme's. It's a scripted scene: nothing here
- * scores replies.
- */
+/** Scripted demonstration of choice, link and typed replies; no meaning model runs here. */
 const t = useTranslations(toLocale(Astro.currentLocale));
 ---
 
@@ -27,11 +20,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
   <div class="page">
     <img class="scene" src={station.src} width={station.width} height={station.height} alt="" />
 
-    {/*
-      Every step's entries, in the order the page would hold them. Without
-      motion they all show as one transcript, each choice and link picked; the
-      scene shows one step at a time, opening with the reply that led to it.
-    */}
+    {/* Static transcript in story order; animation shows one step at a time. */}
     <div class="output" data-part="output">
       <p data-step="choice">{t("respond.choice.text")}</p>
       <p class="choices" data-step="choice" data-part="choices">
@@ -72,8 +61,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 <script>
   import { clear, fadeReset, hide, parts, show, startScene, type, type Clock } from "../scripts/scene";
 
-  // The reader picks Power the radio, clicks inspect the aerial, then types a
-  // reply, which the engine matches by meaning before the shuttle answers.
   const root = document.querySelector<HTMLElement>("[data-reader-interaction]");
   if (root) {
     const part = parts(root);
@@ -87,14 +74,13 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       part("status").dataset.state = name;
     };
 
-    /** Shows a step's entries, except those that come later in it. */
+    /** Hide entries marked `data-later` until their step advances. */
     const showStep = (step: string) => {
       for (const entry of entries) entry.hidden = entry.dataset.step !== step || "later" in entry.dataset;
       for (const name of STEPS) part(`mode-${name}`).classList.toggle("is-current", name === step);
       setStatus(step === "reply" ? "reply" : "waiting");
     };
 
-    /** Fades the subtitles out and back in on the next step, as a new step replaces the last. */
     const goTo = async (step: string, clock: Clock) => {
       output.classList.add("is-switching");
       await clock.wait(300);
@@ -131,7 +117,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
         await clock.wait(1600);
         await type(part("typed"), clock, 55);
         await clock.wait(450);
-        // The reply replaces the step it answers.
         part("echo-link").hidden = true;
         part("asked").hidden = true;
         part("field").hidden = true;
@@ -199,17 +184,11 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     padding: 2px 6px;
   }
 
-  /* The way the reader is responding, in the app's inverted selection. */
   .modes .is-current {
     background: var(--sq-selection);
     color: var(--sq-on-selection);
   }
 
-  /*
-   * What the engine is doing, as the editor's status bar would say it: a
-   * square light, grey while it waits, amber while it compares the reply's
-   * meaning with the author's phrases, green once one matches.
-   */
   .status {
     height: 28px;
     gap: 8px;
@@ -245,11 +224,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     color: var(--sq-text);
   }
 
-  /*
-   * Letterbox: the picture between black bars, serif subtitles centred over
-   * the lower bar, the reader's reply in grey italics above the story's
-   * answer. The page keeps the theme's colours in light mode too.
-   */
   .page {
     position: relative;
     flex: 1;
@@ -296,7 +270,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     font-style: italic;
   }
 
-  /* Choices sit side by side in italics; the one picked is underlined in gold, as under the pointer. */
   .choices {
     display: flex;
     flex-wrap: wrap;
@@ -328,7 +301,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     text-decoration-thickness: 2px;
   }
 
-  /* The reply field: a centred line under the text, as the theme draws it. */
   .field {
     width: min(420px, 100%);
     min-height: 1.5em;
@@ -348,11 +320,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     background: #f5f2ea;
   }
 
-  /*
-   * Without motion (or before the scene starts), every step shows as one
-   * transcript under the picture, each choice and link already picked, so
-   * the replies that echo them and the reply field are left out.
-   */
+  /* Without animation, show the full transcript and hide duplicate replies and the input. */
   .reader:not([data-animated]) .clicked,
   .reader:not([data-animated]) .field {
     display: none;
@@ -395,7 +363,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     }
   }
 
-  /* The transcript is taller than one step, so the window grows to hold it. */
   :root:not([data-js]) .reader {
     height: auto;
     min-height: 380px;

@@ -2,10 +2,6 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { toLocale, useTranslations } from "../../i18n";
 
-/**
- * Breadcrumbs (Docs / group / page), the page's title and its description as
- * the lead paragraph, as in the Docs mockup.
- */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const { entry, sidebar } = Astro.locals.starlightRoute;

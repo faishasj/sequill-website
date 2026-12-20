@@ -5,11 +5,6 @@ import Wordmark from "../Wordmark.astro";
 import { LINKS } from "../../data/links";
 import { toLocale, useTranslations } from "../../i18n";
 
-/**
- * The docs header: the wordmark with a DOCS tag, the search field, then Home,
- * GitHub and Download. Phones keep the wordmark and search; Starlight's menu
- * button sits beside them.
- */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const home = getRelativeLocaleUrl(locale, "");

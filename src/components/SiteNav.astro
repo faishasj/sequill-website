@@ -4,11 +4,7 @@ import { LINKS } from "../data/links";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import { toLocale, useTranslations } from "../i18n";
 
-/**
- * No bar at first: Docs and GitHub sit in the top-right corner, and the big
- * logo is in the hero. Once that logo scrolls away, a bar fades in with the
- * small mark, Web app and Download. Phones get a menu button instead.
- */
+/** The sticky navigation appears when the hero logo scrolls out of view. */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const home = getRelativeLocaleUrl(locale, "");
