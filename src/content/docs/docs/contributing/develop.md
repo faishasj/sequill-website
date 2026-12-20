@@ -10,8 +10,8 @@ sidebar:
 You need:
 
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org/en/download) 20.12 or later, with the npm that comes with it.
-- A [pixelarticons Pro](https://pixelarticons.com/) licence key. Some of the editor's icons come from the Pro set, which needs the key during installation.
+- [Node.js](https://nodejs.org/en/download) 22.13 or later.
+- [npm](https://docs.npmjs.com/try-the-latest-stable-version-of-npm) 11.9.0.
 
 ## Clone and install
 
@@ -22,21 +22,11 @@ You need:
    cd sequill
    ```
 
-2. Copy `.env.example` to `.env`, then set `PIXELARTICONS_LICENSE_KEY` in `.env` to your key. `.env` is ignored by git, so the key stays on your computer.
-
-   ```sh
-   cp .env.example .env
-   ```
-
-3. Install the dependencies:
+2. Install the dependencies:
 
    ```sh
    npm install
    ```
-
-As its last step, the install unlocks the Pro icons with the key from your shell or, failing that, from `.env`. The icons are installed into `node_modules`, so every reinstall needs the key again. Keep it in `.env`.
-
-Without a key, the install still finishes, with a warning that Pro icons are unavailable. The app won't build until you add the key and run `npm install` again.
 
 ## Run locally
 
@@ -62,7 +52,7 @@ npm run lint
 npm run make
 ```
 
-This packages the app and builds installers for the system you run it on, into `out/make`: a `.zip` on macOS, a `Setup.exe` on Windows, and `.deb` and `.rpm` packages on Linux. `npm run package` creates the packaged app in `out` without building an installer.
+This packages the app and builds installers for the system you run it on, into `out/make`: a `.dmg` and a `.zip` on macOS, a `Setup.exe` on Windows, and `.deb` and `.rpm` packages on Linux. `npm run package` creates the packaged app in `out` without building an installer.
 
 ## Project structure
 
@@ -74,6 +64,7 @@ The app's code is organised under `src/`:
 | `app.tsx`, `renderer.ts` | The editor's entry point. |
 | `features/story-editor/` | The editor itself: canvas, inspector, Explorer, Run tab, Problems, Export and Story settings. |
 | `features/main-menu/`, `features/settings/`, `features/commands/` | The welcome screen, the Settings dialog, and the commands, shortcuts and palette. |
+| `features/about/`, `features/licenses/` | The About dialog and the third-party licences. |
 | `store/` | The app's state, in Zustand slices. Every change to a story goes through an undoable command. |
 | `models/` | Type definitions for nodes, paths, variables, conditions and actions. |
 | `lib/` | The story player, shared by the Run tab and exports: the engine, expressions, the story page and the script API. |
