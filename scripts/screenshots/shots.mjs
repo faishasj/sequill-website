@@ -1,9 +1,7 @@
 /**
- * Every screenshot and clip in the docs, one file per docs section in shots/. A shot sets the editor
- * up through `editor` (see take.mjs) and returns what to keep: a Playwright locator, a clip rectangle,
- * or nothing for the whole window. A clip (`clip` instead of `take`) calls `frame(box, count)` to add
- * frames: it becomes a looping animated WebP at 15 frames a second, shown with <Clip>.
- * Pages show a shot with <Shot id="…" alt="…" />. Keep ids in page order, prefixed by page.
+ * One file per docs section. Shots return a locator, crop rectangle or nothing (whole window). Clips
+ * call `frame(box, count)` at 15 fps. Reference shot/clip IDs with `<Shot>`/`<Clip>`; keep IDs prefixed
+ * by page.
  */
 
 import advanced from "./shots/advanced.mjs";

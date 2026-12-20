@@ -1,8 +1,4 @@
-/*
- * Nodes and paths as the editor's canvas draws them: each node a window
- * with a title strip and its role's tag, its rows, and square ports. Shared
- * by the hero's story graph and the editor preview.
- */
+/* Shared node/window styles for the hero graph and editor preview. */
 .sq-node {
   background: var(--node-bg);
   border: 2px solid var(--node-border);
@@ -83,7 +79,6 @@
   color: var(--sq-text-muted);
 }
 
-/* A smaller node, for the editor preview. */
 .sq-node.small .sq-node-strip {
   height: 22px;
   padding: 0 8px;

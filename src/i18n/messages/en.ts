@@ -1,8 +1,4 @@
-/**
- * Every string on the landing page, in English, the base every other locale
- * falls back to. Placeholders use single braces, {name}; a placeholder that
- * holds markup (a link) is filled by a slot of the same name in <Message>.
- */
+/** Fallback messages use single-brace placeholders; markup placeholders are named Message slots. */
 const en = {
   "site.title": "Sequill",
   "site.description":

@@ -1,14 +1,13 @@
 /**
- * Builds Sequill's editor (the desktop app's renderer) as a plain web page, from a
- * checkout of the app (faishasj/sequill), so a browser can drive it without Electron.
- * Uses the checkout's own webpack setup and dependencies; run `npm install` there first.
+ * Build the desktop renderer for a browser using the app checkout's webpack config and installed
+ * dependencies.
  */
 
 import { existsSync, readdirSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 
-/** Pro icons the build can't find without a licence key draw as this free one instead. */
+/** Fallback for Pro icons missing from an unlicensed checkout. */
 const STAND_IN_ICON = "pixelarticons/react/Square.js";
 
 export async function buildEditor(appDir, outDir) {
@@ -37,7 +36,6 @@ export async function buildEditor(appDir, outDir) {
     devtool: false,
     performance: { hints: false },
     plugins: [
-      // Type checking is the app's job; it only slows this build.
       ...rendererConfig.plugins.filter((p) => p.constructor.name !== "ForkTsCheckerWebpackPlugin"),
       new HtmlWebpackPlugin({ template: join(appDir, "src/index.html") }),
       new webpack.NormalModuleReplacementPlugin(/^pixelarticons\/react\/[\w-]+\.js$/, (resource) => {

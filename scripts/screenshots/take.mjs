@@ -1,13 +1,8 @@
 /**
- * Takes the docs' screenshots from the real editor, in light and dark.
- *
- *   npm run screenshots                 every shot
- *   npm run screenshots -- first-story  shots whose id contains "first-story"
- *
- * Set SEQUILL_EDITOR_BUILD to a folder to build the editor there once and reuse it.
- *
- * Needs a checkout of the app (faishasj/sequill) with its dependencies installed, beside this repo
- * as `sequill` or at SEQUILL_APP. Writes src/assets/docs/shots/<id>-<mode>.png.
+ * Capture docs screenshots and clips in both colour modes.
+ * `npm run screenshots -- first-story` filters by ID; omit the filter for all shots.
+ * Requires the desktop checkout (with dependencies) at ../sequill or SEQUILL_APP.
+ * SEQUILL_EDITOR_BUILD optionally caches the renderer build.
  */
 
 import { existsSync } from "node:fs";
@@ -25,12 +20,10 @@ const root = resolve(import.meta.dirname, "../..");
 const appDir = resolve(process.env.SEQUILL_APP ?? join(root, "../sequill"));
 const outDir = join(root, "src/assets/docs/shots");
 const clipDir = join(root, "src/assets/docs/clips");
-/** Clips play at this many frames a second. */
 const FPS = 15;
 const VIEWPORT = { width: 1440, height: 900 };
 const MODES = ["light", "dark"];
 
-/** The steps shots take, so each one reads as what a person would do. */
 function editorSteps(page) {
   const settle = () => page.waitForTimeout(400);
   return {
@@ -39,7 +32,7 @@ function editorSteps(page) {
       await page.evaluate(() => window.__menu.fire("onNew"));
       await page.getByRole("button", { name: "Create story" }).click();
       await page.waitForURL(/#\/edit/);
-      // The canvas centres the start node once it has measured it.
+      // Wait for the canvas to measure and centre the start node.
       await page.waitForTimeout(1200);
     },
     async open(story, name) {
@@ -73,7 +66,6 @@ function editorSteps(page) {
       await page.mouse.move(0, VIEWPORT.height / 2);
       await settle();
     },
-    /** Drags the edge above the bottom panel so the panel is `height` px tall. */
     async panelHeight(height) {
       const handle = await page.getByLabel("Resize panel").boundingBox();
       const panel = await page.locator('section[aria-label="Panel"]').boundingBox();
@@ -90,9 +82,8 @@ function editorSteps(page) {
       const box = await page.locator(`.react-flow__node[data-id="${nodeId}"] .react-flow__handle[data-handleid="${handleId}"]`).boundingBox();
       return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     },
-    /** Box of the canvas on screen. */
     canvas: () => page.locator(".react-flow").boundingBox(),
-    /** A point on empty canvas, preferring the side `dx` moves away from, so a drag from it pans. */
+    /** Find empty canvas, preferring the side opposite `dx`. */
     emptyPoint: (dx = 0) =>
       page.evaluate((dx) => {
         const box = document.querySelector(".react-flow").getBoundingClientRect();
@@ -103,13 +94,11 @@ function editorSteps(page) {
           for (const x of xs) if (document.elementFromPoint(x, y)?.classList.contains("react-flow__pane")) return { x, y };
         throw new Error("No empty canvas to pan from.");
       }, dx),
-    /** Clicks empty canvas, which clears the selection. */
     async deselect() {
       const point = await this.emptyPoint();
       await page.mouse.click(point.x, point.y);
       await settle();
     },
-    /** Pans the canvas by dragging empty pane. */
     async pan(dx, dy) {
       const from = await this.emptyPoint(dx);
       await page.mouse.move(from.x, from.y);
@@ -118,16 +107,14 @@ function editorSteps(page) {
       await page.mouse.up();
       await settle();
     },
-    /** Box of a node on screen. */
     node: (nodeId) => page.locator(`.react-flow__node[data-id="${nodeId}"]`).boundingBox(),
-    /** Drags from `from` to `to` in `steps` moves, calling `onStep` after each (a clip's frames). */
+    /** Call `onStep` after each move to capture clip frames. */
     async drag(from, to, options = {}) {
       await page.mouse.move(from.x, from.y);
       await page.mouse.down();
       await this.glide(from, to, options);
       await page.mouse.up();
     },
-    /** Moves the mouse from `from` to `to` without pressing, easing in and out. */
     async glide(from, to, { steps = 20, onStep = async () => {} } = {}) {
       for (let i = 1; i <= steps; i += 1) {
         const t = i / steps;
@@ -136,7 +123,7 @@ function editorSteps(page) {
         await onStep();
       }
     },
-    /** Draws a pointer where the mouse is: headless screenshots leave the real one out. */
+    /** Headless screenshots omit the system pointer. */
     async showPointer() {
       await page.evaluate(() => {
         const pointer = document.createElement("div");
@@ -148,9 +135,8 @@ function editorSteps(page) {
       });
     },
     /**
-     * Numbers parts of the window for a shot whose text lists them: each mark puts a numbered badge
-     * inside the first element matching `selector`, at a corner (`tl`, `tr`, `bl`, `br`), the
-     * middle of its left (`l`) or right (`r`) edge, or its centre (`c`).
+     * Numbered badges inside the first matching element: tl/tr/bl/br for corners, l/r for edges, c for
+     * centre.
      */
     async annotate(marks) {
       await page.evaluate((marks) => {
@@ -180,7 +166,7 @@ function editorSteps(page) {
         }
       }, marks);
     },
-    /** The inspector, down to the end of what it shows. */
+    /** Crop the inspector through its last visible content. */
     async inspector() {
       return page.evaluate(() => {
         const aside = document.querySelector("aside[data-inspector]");
@@ -193,7 +179,6 @@ function editorSteps(page) {
         return { x: box.left, y: box.top, width: box.width, height: Math.min(box.height, bottom - box.top + 24) };
       });
     },
-    /** The box around every element matching `selector`, grown by `pad` px. */
     async around(selector, pad) {
       return page.evaluate(
         ([selector, pad]) => {
@@ -210,7 +195,7 @@ function editorSteps(page) {
   };
 }
 
-/** An animated WebP that loops like a GIF, and its last frame as a PNG for readers who prefer reduced motion. */
+/** Save looping WebP and a still PNG for reduced motion. */
 async function saveClip(frames, base) {
   await mkdir(clipDir, { recursive: true });
   await sharp(frames, { join: { animated: true } })
@@ -223,7 +208,6 @@ const filter = process.argv[2];
 const chosen = shots.filter((shot) => !filter || shot.id.includes(filter));
 if (chosen.length === 0) throw new Error(`No shot id contains “${filter}”.`);
 
-// SEQUILL_EDITOR_BUILD keeps the built editor in that folder and reuses it on later runs.
 const keptBuild = process.env.SEQUILL_EDITOR_BUILD;
 const buildDir = keptBuild ? resolve(keptBuild) : await mkdtemp(join(tmpdir(), "sequill-editor-"));
 if (keptBuild && existsSync(join(buildDir, "index.html"))) {

@@ -1,8 +1,4 @@
-/*
- * Site colours, from the app's COLOR_TOKENS (src/color-mode.ts).
- * Dark is the default; light applies when the reader's setting asks for it
- * (see the theme script in layouts/Base.astro). Opaque colours only.
- */
+/* Sync with desktop COLOR_TOKENS. All colours are opaque. */
 :root {
   --sq-canvas: #141414;
   --sq-panel: #1c1c1c;
@@ -19,7 +15,6 @@
   --sq-grid-dot: #2c2c2c;
   --sq-chrome: #181818;
 
-  /* The story graph: canvas nodes and paths, as in the editor. */
   --node-bg: #1c1c1c;
   --node-border: #454545;
   --node-strip: #242424;
@@ -33,10 +28,8 @@
   --edge: #7a7a74;
   --edge-selected: #f5d547;
 
-  /* Previews of the editor and a browser */
   --preview-pane: #141414;
   --preview-pane-header: #1c1c1c;
-  /* The editor's accent, hover and type colours, for the editor preview. */
   --sq-hover: #2a2a2a;
   --sq-accent: #3b5bdb;
   --sq-accent-text: #7c94f2;
@@ -46,7 +39,6 @@
   --sq-green: #5fd068;
   --sq-red: #f0645a;
 
-  /* Buttons */
   --button-primary: #f5d547;
   --button-primary-border: #f5d547;
   --button-on-primary: #141414;

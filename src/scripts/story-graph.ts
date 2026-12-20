@@ -1,12 +1,10 @@
 import { SLOTS, type Slot, type Story } from "../data/story-slots";
 
-/** Each tick types STEP more characters. */
+/** Durations below are in ticks unless suffixed with `_MS`. */
 const TICK_MS = 40;
 const STEP = 2;
-/** Ticks a finished story stays on screen, then ticks it takes to fade out. */
 const HOLD = 250;
 const FADE = 18;
-/** With reduced motion, stories swap whole after this many ticks. */
 const REDUCED_HOLD = 300;
 
 interface SlotView {
@@ -18,7 +16,6 @@ interface SlotView {
 const typeTicks = (story: Story) =>
   Math.ceil(SLOTS.reduce((n, slot) => n + story[slot].length, 0) / STEP);
 
-/** What each slot shows `tick` ticks into `story`. */
 function viewAt(story: Story, tick: number, reduced: boolean): Record<Slot, SlotView> {
   const typed = typeTicks(story);
   const view = {} as Record<Slot, SlotView>;
@@ -41,11 +38,7 @@ function viewAt(story: Story, tick: number, reduced: boolean): Record<Slot, Slot
   return view;
 }
 
-/**
- * Types each of `stories` into the graph's `[data-slot]` elements, holds it, fades
- * it and moves to the next. Pauses while it's off screen and while the tab is
- * hidden.
- */
+/** Rotate and animate graph stories; pause when the graph is offscreen or the tab is hidden. */
 export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   if (stories.length === 0) return;
   const elements = new Map<Slot, HTMLElement[]>();
@@ -56,7 +49,6 @@ export function startStoryGraph(root: HTMLElement, stories: Story[]) {
   const shown = new Map<Slot, string>();
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  // Type the first story in too, unless the reader prefers reduced motion.
   let story = 0;
   let tick = 0;
   let visible = true;

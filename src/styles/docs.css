@@ -1,9 +1,4 @@
-/*
- * Starlight, drawn as the Docs mockup: the app's colours (tokens.css, light or
- * dark by the reader's setting), square corners, IBM Plex Mono for the chrome
- * and headings and Plex Sans for prose. Starlight's own styles sit in cascade
- * layers, so these plain rules win over them.
- */
+/* Starlight uses cascade layers; these unlayered rules override them. */
 @import "./tokens.css";
 
 :root,
@@ -63,11 +58,7 @@
   --sq-icon-file-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4H4v16h2zm10-2H6v2h10zm4 4h-2v14h2zm-2 14H6v2h12zM16 4h2v2h-2zm-4 0h2v6h-2z'/%3E%3Cpath d='M12 8h6v2h-6zm-4 8h8v2H8zm0-4h8v2H8zm0-4h2v2H8z'/%3E%3C/svg%3E");
 }
 
-/*
- * Starlight's icons, repainted as pixel icons: its SVG keeps its place in the layout, its paths
- * hide and the icon shows through a mask. Sizes are 12, 18 or 24px, so each pixel stays whole on a
- * 2x screen.
- */
+/* Replace Starlight SVG paths with pixel-icon masks; sizes must preserve whole pixels at 2x. */
 site-search button[data-open-modal] > svg,
 .sl-menu-button .open-menu,
 .sl-menu-button .close-menu,
@@ -125,14 +116,11 @@ mobile-starlight-toc .caret {
 .sl-markdown-content .sl-anchor-icon > svg {
   --pixel-icon: var(--sq-icon-link);
   --pixel-icon-size: var(--sl-anchor-icon-size);
-  /* On the baseline, like a lowercase letter: the link's pixels end a quarter of the way up the icon. */
   vertical-align: calc(-0.25 * var(--sl-anchor-icon-size));
   transform: none;
 }
 
-/* Icons Starlight draws as masks of its own: the mobile contents' current page, and in search, the
-   field's clear button and each result's page. Where it sets `-webkit-mask`, so do these, or its
-   icon still shows. */
+/* Override Starlight's -webkit-mask as well as mask to replace its icons. */
 mobile-starlight-toc .isMobile a[aria-current="true"]::after {
   width: 18px;
   mask: var(--sq-icon-check) center / 18px no-repeat;
@@ -152,7 +140,6 @@ body {
   background: var(--sq-canvas);
 }
 
-/* Header: the window's chrome, ruled off by a 2px line. */
 header.header {
   border-bottom: 2px solid var(--sq-border);
 }
@@ -197,7 +184,6 @@ site-search dialog {
   background: var(--sq-panel);
 }
 
-/* The search field's own magnifier, Pagefind's, as the same pixel icon. */
 #starlight__search .pagefind-ui__form::before {
   top: 17px;
   width: 18px;
@@ -205,7 +191,6 @@ site-search dialog {
   mask: var(--sq-icon-search) center / contain no-repeat;
 }
 
-/* Sidebar: caps group labels with ▾ / ▸, 28px rows, the current page in the app's selection colour. */
 .sidebar-pane {
   border-inline-end: 0;
   font-family: var(--sq-font-mono);
@@ -215,8 +200,7 @@ site-search dialog {
   padding-top: 28px;
 }
 
-/* Room under the last link. A spacer rather than padding: Safari leaves a scroll box's end
-   padding out of what it scrolls when the content overflows it, as the sidebar's does. */
+/* Safari omits end padding of overflowing scroll boxes; use a spacer. */
 .sidebar-content::after {
   content: "";
   flex-shrink: 0;
@@ -286,7 +270,6 @@ site-search dialog {
   font-weight: 600;
 }
 
-/* The article: Plex Sans prose, mono headings. */
 .sl-markdown-content {
   color: var(--sq-text-body);
   font-size: 16px;
@@ -331,7 +314,6 @@ site-search dialog {
   color: var(--sq-text);
 }
 
-/* Keys, as the app draws them: a 2px box around each. */
 .sl-markdown-content kbd {
   display: inline-block;
   padding: 0 6px;
@@ -348,7 +330,7 @@ site-search dialog {
   border-color: var(--sq-border);
 }
 
-/* Starlight drops the outer cells' side padding, which only suits a table without a header fill. */
+/* Restore outer-cell padding removed by Starlight. */
 .sl-markdown-content :is(th, td):first-child {
   padding-inline-start: 12px;
 }
@@ -367,7 +349,6 @@ site-search dialog {
   border-inline-start: 4px solid var(--sq-border-strong);
 }
 
-/* Code blocks: square, ruled like the app's panels. */
 .expressive-code {
   --ec-brdRad: 0;
   --ec-brdWd: 2px;
@@ -383,7 +364,6 @@ site-search dialog {
   --ec-uiFontFml: var(--sq-font-mono);
 }
 
-/* Asides: a tip is a plain box; a caution is amber with the warning diamond. */
 .starlight-aside {
   padding: 14px 16px;
   border: 2px solid var(--sq-border);
@@ -405,7 +385,6 @@ site-search dialog {
   display: none;
 }
 
-/* A tip reads as one line: a bulb and its title, then the text. */
 .starlight-aside--tip {
   --aside-colour: var(--sq-magenta);
   border-color: var(--aside-colour);
@@ -415,7 +394,7 @@ site-search dialog {
   gap: 4px 10px;
 }
 
-/* Block, not Starlight's flex: a flex title takes its baseline from the bulb, so "Tip" would sit above the text. */
+/* Starlight's flex title uses the icon's baseline; block layout aligns tip text. */
 .starlight-aside--tip .starlight-aside__title {
   display: block;
   margin: 0;
@@ -453,7 +432,7 @@ site-search dialog {
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15 22H9v-4h6v4Zm0-16h2v2h2v6h-2v2H7v-2H5V8h2V6h2V4h6v2ZM3 12H0v-2h3v2Zm21 0h-3v-2h3v2ZM5 6H3V4h2v2Zm16 0h-2V4h2v2ZM3 4H1V2h2v2Zm20 0h-2V2h2v2ZM13 3h-2V0h2v3Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Keys sit inline: Starlight's spacing between neighbouring elements would lift a line that has two. */
+/* Remove Starlight's sibling spacing for inline keycaps. */
 .sl-markdown-content kbd {
   margin: 0 0.15em;
   white-space: nowrap;
@@ -479,7 +458,6 @@ site-search dialog {
   background: #fbeefa;
 }
 
-/* On this page: a 2px rule beside each link, dark beside the current one. */
 starlight-toc h2,
 mobile-starlight-toc summary {
   font-family: var(--sq-font-mono);
@@ -521,7 +499,6 @@ mobile-starlight-toc summary {
   font-weight: 600;
 }
 
-/* No rules between the title and the article, or beside On this page. */
 .content-panel + .content-panel {
   border-top: 0;
 }
@@ -530,7 +507,6 @@ mobile-starlight-toc summary {
   border-inline-start: 0;
 }
 
-/* Phones and tablets: the menu button and the page's contents bar. */
 .sl-menu-button,
 :root[data-theme="light"] .sl-menu-button {
   border: 2px solid var(--sq-border-strong);
@@ -538,7 +514,7 @@ mobile-starlight-toc summary {
   background: var(--sq-panel);
   box-shadow: none;
   color: var(--sq-text);
-  /* The 18px icon is wider than the room inside the border and padding, so centre it on both. */
+  /* Centre the icon where it overflows the padded content box. */
   align-items: center;
   justify-content: center;
 }
@@ -563,19 +539,16 @@ mobile-starlight-toc .dropdown {
   border: 2px solid var(--sq-border-strong);
 }
 
-/* Expressive Code's copy button, square like everything else. */
 .expressive-code .copy button,
 .expressive-code .copy button div {
   border-radius: 0;
 }
 
-/* Its icon, the pixel copy icon at 24px in the 40px button. */
 .expressive-code .copy button::after {
   margin: 0;
   mask: var(--sq-icon-copy) center / 24px no-repeat;
 }
 
-/* A heading's link icon sits a space after it, not against its last letter. */
 .sl-markdown-content .sl-heading-wrapper {
   --sl-anchor-icon-size: 18px;
   --sl-anchor-icon-space: 0;
@@ -589,7 +562,6 @@ mobile-starlight-toc .dropdown {
   margin-inline-start: 0.5em;
 }
 
-/* Docs home: Getting started rows, split by rules. */
 .link-list {
   margin: 1rem 0 0;
   padding: 0;
@@ -631,7 +603,6 @@ mobile-starlight-toc .dropdown {
   line-height: 1.5;
 }
 
-/* Docs home: Explore Sequill cards. */
 .sl-markdown-content .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

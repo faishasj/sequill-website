@@ -12,7 +12,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { DOCS_PAGES } from "../data/links";
 import { toLocale, useTranslations } from "../i18n";
 
-/** The landing page, in the locale of the route that renders it. */
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const docs = (page: keyof typeof DOCS_PAGES) => getRelativeLocaleUrl(locale, DOCS_PAGES[page]);

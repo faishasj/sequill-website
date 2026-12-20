@@ -4,7 +4,6 @@ import starlight from "@astrojs/starlight";
 import { STARLIGHT_LOCALES } from "./src/i18n/config.ts";
 import en from "./src/i18n/messages/en.ts";
 
-/** A sidebar group listing a docs folder's pages, in their `sidebar.order`. */
 const group = (key, directory, collapsed = false) => ({
   label: en[key],
   collapsed,
@@ -16,7 +15,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: "Sequill docs",
-      // Starlight sets up Astro's i18n routing from these, for the landing page too.
+      // Starlight also configures i18n routes for the landing page.
       defaultLocale: "root",
       locales: STARLIGHT_LOCALES,
       logo: {
@@ -38,7 +37,6 @@ export default defineConfig({
         group("docs.group.reference", "reference", true),
         group("docs.group.contributing", "contributing", true),
       ],
-      // The header, page title, footer and right-hand column, drawn as in the Docs mockup.
       components: {
         Header: "./src/components/docs/Header.astro",
         ThemeSelect: "./src/components/docs/ThemeSelect.astro",

@@ -1,6 +1,5 @@
 import { story } from "../story.mjs";
 
-/** Opens the Run tab at `height` px with one side pane showing, `width` px wide. */
 async function runWithPane(editor, pane, height, width) {
   await editor.run();
   await editor.panelHeight(height);
@@ -10,7 +9,6 @@ async function runWithPane(editor, pane, height, width) {
     const handle = await page.getByLabel("Resize side pane").boundingBox();
     const x = handle.x + handle.width / 2;
     const y = handle.y + handle.height / 2;
-    // The pane ends at the window's right edge, so its width is what's right of the handle.
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(1440 - width, y, { steps: 8 });
@@ -20,7 +18,7 @@ async function runWithPane(editor, pane, height, width) {
   await editor.page.waitForTimeout(800);
 }
 
-/** The Run tab's side pane under the tab strip, from its resize handle to the panel's right edge. */
+/** Side-pane crop below the Run tab strip. */
 async function sidePane(editor) {
   const panel = await editor.panel().boundingBox();
   const handle = await editor.page.getByLabel("Resize side pane").boundingBox();
@@ -28,7 +26,6 @@ async function sidePane(editor) {
   return { x, y: handle.y, width: panel.x + panel.width - x, height: panel.y + panel.height - handle.y };
 }
 
-/** Advanced: custom CSS, style hooks, scripts. */
 export default [
   // Advanced › Custom CSS
 
@@ -37,7 +34,6 @@ export default [
     async take(editor) {
       await editor.open(story("custom-css-group-chat"), "The lake");
       await runWithPane(editor, "Style", 600, 520);
-      // Reply as the reader, so the run shows their bubble and the answer after it.
       await editor.page.frameLocator("iframe").getByRole("button", { name: "I'll pick you up" }).click();
       await editor.page.mouse.move(0, 450);
       await editor.page.waitForTimeout(800);
@@ -76,7 +72,7 @@ export default [
       await line.click({ clickCount: 3 });
       await page.getByRole("button", { name: "Tag", exact: true }).click();
       await page.waitForTimeout(500);
-      // Down to the tagged line under the popover, not the empty editor below it.
+      // Crop to the tagged line, excluding the empty editor below.
       const aside = await page.locator("aside[data-inspector]").boundingBox();
       const text = await line.boundingBox();
       const popover = await page.locator(".MuiPopover-paper").boundingBox();
@@ -98,12 +94,11 @@ export default [
     id: "scripts-condition",
     async take(editor) {
       await editor.openExample("bitquest");
-      // The node is off screen at first: fit the graph so it can be clicked.
+      // Fit first; the target node starts off screen.
       await editor.fit();
       await editor.select("786f9003-edfb-4cd8-b023-7d35255a9008");
       await editor.inspectorTab("Content");
       await editor.page.mouse.move(0, 450);
-      // The first conditional: its three branches and their text.
       const box = await editor.page.locator("aside[data-inspector] .sq-conditional").first().boundingBox();
       return { x: box.x - 16, y: box.y - 16, width: box.width + 32, height: box.height + 32 };
     },

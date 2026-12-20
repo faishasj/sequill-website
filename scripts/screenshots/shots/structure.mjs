@@ -1,13 +1,11 @@
 import { story } from "../story.mjs";
 
-/** Types `text` into the Run tab's reply field and sends it. */
 async function reply(editor, text) {
   const field = editor.page.frameLocator('section[aria-label="Panel"] iframe').locator("#text");
   await field.fill(text);
   await field.press("Enter");
 }
 
-/** Drags the edge left of the inspector so the inspector is `width` px wide. */
 async function inspectorWidth(editor, width) {
   const { page } = editor;
   const handle = await page.getByLabel("Resize inspector").boundingBox();
@@ -22,16 +20,14 @@ async function inspectorWidth(editor, width) {
   await page.waitForTimeout(400);
 }
 
-/** The bottom panel, cut to its top `height` px. */
 async function panelTop(editor, height) {
   const box = await editor.panel().boundingBox();
   return { ...box, height: Math.min(box.height, height) };
 }
 
-/** A selector for the canvas nodes with these ids. */
 const nodes = (...ids) => ids.map((id) => `.react-flow__node[data-id="${id}"]`).join(", ");
 
-/** Closes the inspector and pans so the nodes `ids` sit in the middle of the canvas, then returns the box around them. */
+/** Centre the given nodes with the inspector closed; return their padded bounding box. */
 async function centre(editor, ids, pad) {
   await editor.deselect();
   const canvas = await editor.canvas();
@@ -42,7 +38,6 @@ async function centre(editor, ids, pad) {
   return editor.around(nodes(...ids), pad);
 }
 
-/** Structure: nodes and paths, choices and links, forks, portals. */
 export default [
   // Structure › Nodes and paths
   {
@@ -126,7 +121,6 @@ export default [
       const clip = { x: box.x - 48, y: 38, width: 1440 - (box.x - 48), height: box.y + box.height + 80 - 38 };
       const field = page.locator("aside[data-inspector] [contenteditable=true]").first();
       const fieldBox = await field.boundingBox();
-      // The end of the text: click past it on its last line.
       const text = await field.locator("p").first().boundingBox();
       const end = { x: Math.min(fieldBox.x + fieldBox.width - 12, text.x + text.width - 4), y: text.y + text.height - 10 };
       const rest = { x: end.x - 120, y: end.y + 120 };
@@ -209,7 +203,6 @@ export default [
       const visit = await editor.node("visit");
       await page.mouse.dblclick(visit.x + 40, visit.y + 12);
       await page.waitForTimeout(1200);
-      // The portal's nodes, just under the breadcrumb at the top of the canvas, which names the portal.
       await editor.deselect();
       const ids = nodes("anvil", "bought", "left");
       const canvas = await editor.canvas();
@@ -234,8 +227,7 @@ export default [
       const { page } = editor;
       await editor.open(story("portals-move"), "The Ferry");
       await centre(editor, ["start", "anvil", "bought", "gate"], 0);
-      // Select the ticket office's two nodes, then right-click one of them. The rightmost first: selecting
-      // one node opens the inspector over it, and it closes again once two are selected.
+      // Select the rightmost node first; the inspector overlays it until both are selected.
       const anvil = await editor.node("anvil");
       const bought = await editor.node("bought");
       await page.mouse.click(bought.x + 40, bought.y + 12);
@@ -276,7 +268,7 @@ export default [
       await page.mouse.click(press.x, press.y);
       await page.waitForTimeout(500);
       await frame(box, 10);
-      // The new portal is selected and the inspector opens over it: click empty canvas to close it.
+      // Click empty canvas to close the new portal's inspector.
       const start = await editor.node("start");
       const empty = { x: start.x + 60, y: start.y + start.height + 150 };
       await editor.glide(press, empty, { steps: 12, onStep: () => frame(box) });
@@ -290,7 +282,7 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(story("portals"), "The Ferry");
-      // The Explorer opens with each portal expanded. Keep it down to the end of Portals.
+      // Crop the expanded Portals section.
       await page.mouse.move(700, 450);
       await page.waitForTimeout(400);
       const aside = await page.locator('aside[aria-label="Explorer"]').boundingBox();

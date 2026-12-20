@@ -22,7 +22,6 @@ a:hover {
   color: var(--sq-link-hover);
 }
 
-/* The canvas's dot grid. */
 .sq-grid {
   background-color: var(--sq-canvas);
   background-image: radial-gradient(circle, var(--sq-grid-dot) 1px, transparent 1.5px);
@@ -30,7 +29,6 @@ a:hover {
   background-position: 10px 10px;
 }
 
-/* Buttons: a filled primary and an outlined secondary, square as in the app. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -70,7 +68,6 @@ a:hover {
   outline-offset: 2px;
 }
 
-/* Animations in the landing page's pictures (scripts/scene.ts). */
 .caret {
   display: inline-block;
   width: 0.5em;

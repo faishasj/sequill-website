@@ -4,6 +4,5 @@ import { docsSchema, i18nSchema } from "@astrojs/starlight/schema";
 
 export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-  // Starlight's own interface text, where the mockup words it differently (src/content/i18n/<locale>.json).
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 };

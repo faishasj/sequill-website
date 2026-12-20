@@ -42,7 +42,6 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 </section>
 
 <script>
-  // Offer the download for the reader's own system, and the other two after it.
   const OSES = ["macOS", "Windows", "Linux"] as const;
   const nav = navigator as Navigator & { userAgentData?: { platform: string } };
   const platform = nav.userAgentData?.platform || navigator.userAgent;

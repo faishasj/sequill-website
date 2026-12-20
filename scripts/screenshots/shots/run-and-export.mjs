@@ -1,13 +1,12 @@
 import { story } from "../story.mjs";
 
-/** Types `text` into the Run tab's reply field and sends it. */
 async function reply(editor, text) {
   const field = editor.page.frameLocator('section[aria-label="Panel"] iframe').locator("#text");
   await field.fill(text);
   await field.press("Enter");
 }
 
-/** Opens the Export view and keeps it, down to the Export story… button. */
+/** Crop the Export view through its export button. */
 async function exportView(editor) {
   await editor.page.keyboard.press("Meta+E");
   await editor.page.waitForTimeout(500);
@@ -20,7 +19,6 @@ async function exportBox(editor) {
   return { x: aside.x, y: aside.y, width: aside.width, height: button.y + button.height + 20 - aside.y };
 }
 
-/** Run and export: run, problems, export. */
 export default [
   // Run and export › The Run tab
   {
@@ -30,7 +28,7 @@ export default [
       await editor.run();
       await editor.panelHeight(600);
       await editor.toggle("Variables", true);
-      // One choice, then the Auto node's actions, so the variables have changed and the run can step back.
+      // Advance past the Auto node so the run has changed variables and history.
       await editor.page.frameLocator('section[aria-label="Panel"] iframe').getByRole("button", { name: "Pay the fare" }).click();
       await editor.page.waitForTimeout(1500);
       await editor.page.mouse.move(0, 450);
@@ -82,7 +80,7 @@ export default [
       const chrome = dark
         ? { bar: "#2b2b2b", field: "#1c1c1c", text: "#b8b8b2", dot: "#4a4a4a", edge: "#454545" }
         : { bar: "#e8e6e1", field: "#ffffff", text: "#55554f", dot: "#c4c1b9", edge: "#b9b5ab" };
-      // The exported file in a plain browser window, as a reader opens it.
+      // Render the export inside mock browser chrome.
       await page.setContent(`<!doctype html><html><body style="margin:0;background:transparent">
         <div id="window" style="width:1000px;border:1px solid ${chrome.edge};background:${chrome.bar};font:13px system-ui,sans-serif">
           <div style="height:40px;display:flex;align-items:center;gap:8px;padding:0 14px">
@@ -94,7 +92,6 @@ export default [
           <iframe id="story" style="display:block;width:1000px;height:520px;border:0;background:#fff"></iframe>
         </div></body></html>`);
       await page.evaluate((html) => { document.getElementById("story").srcdoc = html; }, html);
-      // Pay the fare, so the page shows the crossing to its end.
       await page.waitForTimeout(1000);
       await page.frameLocator("#story").getByRole("button", { name: "Pay the fare" }).click();
       await page.waitForTimeout(1500);

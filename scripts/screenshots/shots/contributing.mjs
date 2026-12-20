@@ -1,10 +1,4 @@
-/** Contributing: develop, translate. */
-
-/**
- * Reloads the editor in the pseudo-locale. Shots run a production build, where the palette's
- * toggle is hidden, so the bridge answers the launch's language question with the pseudo-locale
- * instead: the editor then switches to it exactly as the toggle does (`setLocale`).
- */
+/** Production builds hide the pseudo-locale toggle; stub the launch locale instead. */
 async function pseudoLocale(page) {
   await page.addInitScript(() => {
     const bridge = window.menuAPI;
