@@ -1,5 +1,5 @@
 /**
- * Shortcuts as the app shows them (sequill-desktop `src/utils/shortcuts.ts`, `formatShortcut`):
+ * Shortcuts as the app shows them (the app's `src/utils/shortcuts.ts`, `formatShortcut`):
  * written `Mod+Shift+P`, shown `⇧⌘P` on macOS (Apple's modifier order) and `Ctrl+Shift+P` elsewhere.
  * A lone modifier (`Mod`, for ⌘-click) shows as its symbol or name. Keep the two in step.
  */

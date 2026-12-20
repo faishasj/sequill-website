@@ -5,11 +5,11 @@ import { story } from "../story.mjs";
 
 /**
  * Gives the stubbed bridge the Small meaning model, so Test reply can score replies. The model
- * comes from the sequill-desktop checkout the shots are taken from.
+ * comes from the app checkout the shots are taken from.
  */
 async function provideMeaningModel(editor) {
-  const desktop = resolve(process.env.SEQUILL_DESKTOP ?? join(import.meta.dirname, "../../../../sequill-desktop"));
-  const base64 = readFileSync(join(desktop, "assets/models/potion-base-8M.bin")).toString("base64");
+  const app = resolve(process.env.SEQUILL_APP ?? join(import.meta.dirname, "../../../../sequill"));
+  const base64 = readFileSync(join(app, "assets/models/potion-base-8M.bin")).toString("base64");
   await editor.page.evaluate((base64) => {
     const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
     const bridge = window.menuAPI;

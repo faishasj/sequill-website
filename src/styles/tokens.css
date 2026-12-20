@@ -1,5 +1,5 @@
 /*
- * Site colours, from sequill-desktop's COLOR_TOKENS (src/color-mode.ts).
+ * Site colours, from the app's COLOR_TOKENS (src/color-mode.ts).
  * Dark is the default; light applies when the reader's setting asks for it
  * (see the theme script in layouts/Base.astro). Opaque colours only.
  */
