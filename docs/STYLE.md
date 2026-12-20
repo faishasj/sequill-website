@@ -201,7 +201,7 @@ A visual should improve comprehension or help the reader perform a task. Prefer 
 
 Screenshot definitions live in `scripts/screenshots/shots/`, story fixtures in `scripts/screenshots/stories/`. Use stable IDs prefixed with the page name, such as `portals-add` or `variables-new`.
 
-Run `npm run screenshots` to generate light and dark assets, or `npm run screenshots -- <id>` to regenerate matching shots. The workflow needs a `sequill-desktop` checkout beside this repository or at `SEQUILL_DESKTOP`, with dependencies installed and `PIXELARTICONS_LICENSE_KEY` configured. `SEQUILL_EDITOR_BUILD` can point to a reusable editor build directory.
+Run `npm run screenshots` to generate light and dark assets, or `npm run screenshots -- <id>` to regenerate matching shots. The workflow needs a `sequill-desktop` checkout beside this repository or at `SEQUILL_DESKTOP`, with its dependencies installed. `SEQUILL_EDITOR_BUILD` can point to a reusable editor build directory.
 
 Use `.mdx` for pages containing `Shot`, `Clip` or `Keys`. Use the correct relative import path for the page location. For a standard section page:
 
