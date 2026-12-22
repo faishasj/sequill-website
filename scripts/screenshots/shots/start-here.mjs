@@ -9,7 +9,6 @@ export default [
       await editor.page.getByLabel("Title").fill("The Door");
       await editor.page.waitForTimeout(800);
       const { x, y, width, height } = await editor.page.getByRole("dialog").boundingBox();
-      // The dialog's height is fractional; rounding out would show the page behind it.
       return { x: Math.ceil(x), y: Math.ceil(y), width: Math.floor(width), height: Math.floor(y + height) - Math.ceil(y) };
     },
   },
