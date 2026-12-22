@@ -63,7 +63,7 @@ The app's code is organised under `src/`:
 | `index.ts`, `preload.ts` | The main process: windows, menus, files and dialogs. The preload script provides the only interface between the main process and the editor. |
 | `app.tsx`, `renderer.ts` | The editor's entry point. |
 | `features/story-editor/` | The editor itself: canvas, inspector, Explorer, Run tab, Problems, Export and Story settings. |
-| `features/main-menu/`, `features/settings/`, `features/commands/` | The welcome screen, the Settings dialog, and the commands, shortcuts and palette. |
+| `features/main-menu/`, `features/new-story/`, `features/settings/`, `features/commands/` | The welcome screen, the New story and Settings dialogs, and the commands, shortcuts and palette. |
 | `features/about/`, `features/licenses/` | The About dialog and the third-party licences. |
 | `store/` | The app's state, in Zustand slices. Every change to a story goes through an undoable command. |
 | `models/` | Type definitions for nodes, paths, variables, conditions and actions. |

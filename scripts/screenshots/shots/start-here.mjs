@@ -6,9 +6,10 @@ export default [
     id: "first-story-theme",
     async take(editor) {
       await editor.page.evaluate(() => window.__menu.fire("onNew"));
-      await editor.page.getByRole("button", { name: "Create story" }).waitFor();
-      await editor.page.waitForTimeout(400);
-      return editor.page.getByRole("dialog");
+      await editor.page.getByLabel("Title").fill("The Door");
+      await editor.page.waitForTimeout(800);
+      const { x, y, width, height } = await editor.page.getByRole("dialog").boundingBox();
+      return { x: Math.ceil(x), y: Math.ceil(y), width: Math.floor(width), height: Math.floor(y + height) - Math.ceil(y) };
     },
   },
   {
