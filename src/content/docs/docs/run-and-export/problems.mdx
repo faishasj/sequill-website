@@ -29,7 +29,7 @@ Click a problem to go to the part of the editor where you fix it:
 
 - A node's problem selects the node on the canvas and opens the inspector at the tab that shows the cause.
 - A portal's problem opens the portal's graph.
-- A variable's problem opens the **Explorer**, where the variables are.
+- A variable's or sound's problem opens the **Explorer**, where they are listed.
 - A **Custom CSS** or **Script** problem opens that pane in the [Run tab](/docs/run-and-export/run/).
 
 The list updates as you edit. Problems you fix disappear from it.
@@ -46,6 +46,7 @@ The list updates as you edit. Problems you fix disappear from it.
 | `No portal entry: the run ends when it enters this portal` | The portal has no node to start from. | Inside the portal, right-click a node and choose **Mark as portal entry**. |
 | `Calls a deleted portal` | A portal placed on the graph whose portal no longer exists. | Delete it, or place a portal that exists. |
 | `Path condition uses a deleted variable` | A condition tests a variable you deleted. | Pick another variable, or delete the condition. |
+| `On enter action uses a deleted sound` | An action plays a sound you deleted. | Pick another sound, or delete the action. |
 
 ### Warnings
 
@@ -56,6 +57,8 @@ The list updates as you edit. Problems you fix disappear from it.
 | `No otherwise path: the run ends when no condition matches` | A fork, Auto node or portal where every path has a condition. If none is met, the story stops. | Add a path with no condition after the others. |
 | `1 path below “always” is never taken` | A path with no condition always matches, so the paths after it never run. | Give it a condition, or drag it to the end of the list in the **Paths** tab. |
 | `{{lantern}} doesn't name a variable: the reader sees it as written` | The text names a variable that doesn't exist, often a typo. | Fix the name, or create the variable. |
-| `Never used` | The variable isn't used in any text, condition or action. | Use it in a condition, action or text, or delete it. |
+| `Never used` | The variable isn't used in any text, condition or action, or no action or script plays the sound. | Use it, or delete it. |
+| `On enter sound may not play: browsers hold sounds until the reader first clicks or types` | The start node plays a sound effect before the browser allows sound. | Move the action to **On exit** or a later node. See [When sound starts](/docs/state/sounds/#when-sound-starts). |
+| `Large file (6.2 MB): slows down saving` | A sound is over 5 MB. | Replace it with a smaller file, such as an MP3. |
 
 Messages about conditions and actions start with where they are: `Path`, `Content`, `On enter` or `On exit`.

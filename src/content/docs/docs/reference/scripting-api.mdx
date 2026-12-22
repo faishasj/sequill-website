@@ -98,6 +98,36 @@ Starts the story over, as the page's **Restart** does: it clears the reader's sa
 
 Throws if it's called inside a function the story calls.
 
+## sequill.play
+
+```js
+sequill.play(name)
+```
+
+Plays the sound called `name` once, as the **Play sound** action does. It doesn't play if the reader hasn't clicked, tapped or pressed a key yet. See [When sound starts](/docs/state/sounds/#when-sound-starts).
+
+Throws if no sound has that name, if the story hasn't started, or if it's called inside a function the story calls.
+
+## sequill.playMusic
+
+```js
+sequill.playMusic(name)
+```
+
+Loops the sound called `name` as the story's music, as the **Play music** action does. If it's already the music, it carries on.
+
+Throws in the same cases as `sequill.play`.
+
+## sequill.stopMusic
+
+```js
+sequill.stopMusic()
+```
+
+Fades the music out.
+
+Throws if it's called inside a function the story calls.
+
 ## sequill.random
 
 ```js

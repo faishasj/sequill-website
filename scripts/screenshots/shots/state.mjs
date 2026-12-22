@@ -22,6 +22,24 @@ const ferryWithCoins = () => {
   return ferry;
 };
 
+const SOUNDS = [
+  { id: "s-waves", name: "waves", file: "waves.mp3", duration: 134, data: `data:audio/mpeg;base64,${"A".repeat(2_860_000)}` },
+  { id: "s-bell", name: "bell", file: "bell.mp3", duration: 3, volume: 60, data: `data:audio/mpeg;base64,${"A".repeat(64_000)}` },
+];
+
+const ferryWithSounds = () => {
+  const ferry = story("conditions-ferry");
+  ferry.sounds = SOUNDS;
+  const crossing = ferry.nodes.find((n) => n.id === "crossing");
+  const [fare] = crossing.data.onEnter;
+  crossing.data.onEnter = [
+    fare,
+    { id: "a-bell", actions: [{ variable: "", action: "PLAY_SOUND", value: "", sound: "s-bell" }] },
+    { id: "a-waves", actions: [{ variable: "", action: "PLAY_MUSIC", value: "", sound: "s-waves" }] },
+  ];
+  return ferry;
+};
+
 async function growVariables(editor, dy) {
   const { page } = editor;
   const handle = await page.getByLabel("Resize variables").boundingBox();
@@ -310,6 +328,31 @@ export default [
       const label = await page.locator("aside[data-inspector] .sq-branch-label").first().boundingBox();
       const y = label.y - 16;
       return { x: inspector.x, y, width: inspector.width, height: popover.y + popover.height + 16 - y };
+    },
+  },
+
+  // State › Sound and music
+  {
+    id: "sounds-explorer",
+    async take(editor) {
+      const { page } = editor;
+      await editor.open(ferryWithSounds(), "The Ferry");
+      await growVariables(editor, 160);
+      await page.getByRole("button", { name: "bell 0:03", exact: true }).click();
+      await page.mouse.move(0, 450);
+      await page.waitForTimeout(400);
+      return page.getByRole("region", { name: "Sounds" });
+    },
+  },
+  {
+    id: "sounds-actions",
+    async take(editor) {
+      await editor.open(ferryWithSounds(), "The Ferry");
+      await editor.select("crossing");
+      await widenInspector(editor, -200);
+      await editor.inspectorTab("Actions");
+      const box = await editor.inspector();
+      return { ...box, height: Math.min(box.height, 446) };
     },
   },
 ];
