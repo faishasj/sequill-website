@@ -1,11 +1,5 @@
 import { story } from "../story.mjs";
 
-/** Shrink the Variables and Sounds panes so the example's nodes and portals all show. */
-async function fitExplorer(editor) {
-  await editor.growPane("sounds", -200);
-  await editor.growPane("variables", -250);
-}
-
 export default [
   // Start here › Your first story
   {
@@ -157,7 +151,7 @@ export default [
     id: "editor-window",
     async take(editor) {
       await editor.openExample("inkwell");
-      await fitExplorer(editor);
+      await editor.growPane("variables", -60);
       await editor.select("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       await editor.run();
       await editor.panelHeight(340);
@@ -182,7 +176,7 @@ export default [
     id: "editor-sidebar",
     async take(editor) {
       await editor.openExample("inkwell");
-      await fitExplorer(editor);
+      await editor.growPane("variables", -60);
       return editor.around('nav[aria-label="Activity"], aside[aria-label="Explorer"]', 0);
     },
   },
