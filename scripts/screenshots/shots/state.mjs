@@ -40,9 +40,9 @@ const ferryWithSounds = () => {
   return ferry;
 };
 
-async function growVariables(editor, dy) {
+async function growPane(editor, name, dy) {
   const { page } = editor;
-  const handle = await page.getByLabel("Resize variables").boundingBox();
+  const handle = await page.getByLabel(`Resize ${name}`).boundingBox();
   const x = handle.x + handle.width / 2;
   const y = handle.y + handle.height / 2;
   await page.mouse.move(x, y);
@@ -53,21 +53,16 @@ async function growVariables(editor, dy) {
   await page.waitForTimeout(400);
 }
 
-/** Variables pane crop through the last row. */
-async function variablesPane(editor) {
-  return editor.page.evaluate(() => {
-    const explorer = document.querySelector('aside[aria-label="Explorer"]');
-    const header = [...explorer.querySelectorAll("*")].find(
-      (el) => el.children.length === 0 && el.textContent.trim().toUpperCase() === "VARIABLES",
-    );
-    const top = header.getBoundingClientRect().top - 8;
-    const box = explorer.getBoundingClientRect();
-    let bottom = top;
-    for (const el of explorer.querySelectorAll("*")) {
+/** Crop an Explorer pane through its last row. */
+async function explorerPane(editor, name) {
+  return editor.page.getByRole("region", { name, exact: true }).evaluate((pane) => {
+    const box = pane.getBoundingClientRect();
+    let bottom = box.top;
+    for (const el of pane.querySelectorAll("*")) {
       const r = el.getBoundingClientRect();
-      if (r.top >= top && r.bottom <= box.bottom && r.height > 0 && r.height < 200) bottom = Math.max(bottom, r.bottom);
+      if (r.bottom <= box.bottom && r.height > 0 && r.height < 200) bottom = Math.max(bottom, r.bottom);
     }
-    return { x: box.left, y: top, width: box.width, height: bottom - top + 8 };
+    return { x: box.left, y: box.top, width: box.width, height: Math.min(bottom + 8, box.bottom) - box.top };
   });
 }
 
@@ -119,7 +114,7 @@ export default [
       await form.getByLabel("Max").fill("10");
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -127,11 +122,11 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithCoins(), "The Ferry");
-      await growVariables(editor, 260);
+      await growPane(editor, "variables", 260);
       await page.getByRole("button", { name: "Expand built-in variables" }).click();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -162,7 +157,7 @@ export default [
       await form.getByLabel("Initial entries").fill("alice: 2; bob: 0");
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -337,11 +332,11 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithSounds(), "The Ferry");
-      await growVariables(editor, 160);
+      await growPane(editor, "sounds", 60);
       await page.getByRole("button", { name: "bell 0:03", exact: true }).click();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return page.getByRole("region", { name: "Sounds" });
+      return explorerPane(editor, "Sounds");
     },
   },
   {
