@@ -52,6 +52,8 @@ Runs `fn` each time `event` happens. Add as many handlers as you like. An error 
 | `tags` | string[] | The node's **Tags**, empty when it has none |
 | `state` | string | `"render"` only. The page's state: `"text"`, `"choice"`, `"auto"`, `"delay"` or `"ended"` |
 
+When a run resumes, as after **Step back** or a page reload, handlers run again but the sounds they play are skipped, and the music carries on as it was.
+
 Throws if `event` isn't `"render"` or `"entry"`, or `fn` isn't a function.
 
 ## sequill.get
