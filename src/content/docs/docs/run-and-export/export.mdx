@@ -23,7 +23,7 @@ After an export, the Export view shows when it happened and where the file is. C
 
 | Format | Creates | Choose it to |
 | --- | --- | --- |
-| **HTML file** | One self-contained page with the story, its theme, fonts, pictures, custom CSS and script | Share a single file |
+| **HTML file** | One self-contained page with the story, its theme, fonts, pictures, sounds, custom CSS and script | Share a single file |
 | **ZIP** | The same story as separate files, listed in the Export view | Edit the [custom CSS](/docs/advanced/custom-css/) or [script](/docs/advanced/scripts/) after exporting |
 
 <Shot id="export-zip" alt="The Format field set to ZIP, listing The Ferry.zip with index.html, css/theme.css, css/style.css and js/index.js." />
@@ -32,6 +32,7 @@ After an export, the Export view shows when it happened and where the file is. C
 - `css/theme.css` is the theme, and `css/style.css` your custom CSS, when the story has some.
 - `js/index.js` plays the story, and `js/script.js` is your script, when the story has one.
 - `js/meaning.js` is the model that matches typed replies by meaning, when a path uses it.
+- `js/sounds.js` holds the story's [sounds](/docs/state/sounds/), when it has some.
 
 Sequill remembers the format for each saved story. Set the default format for new stories with **Export format** under **Settings…** (<Keys k="Mod+," />) › **Defaults**.
 
@@ -45,7 +46,7 @@ See [Natural language input](/docs/state/natural-language-input/) for the model 
 
 ## Export settings
 
-**Contains** shows which settings the export includes: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning. Click a row to change that setting in **Story settings**.
+**Contains** shows which settings the export includes: **Theme**, **Custom CSS**, **Script**, **Typewriter** and **Progress**, plus **Meaning model** when a path matches replies by meaning and **Sounds** when the story has some. Click a row to change that setting in **Story settings**, or the sounds in the **Explorer**.
 
 If the **Problems** tab has errors, a line above the button says how many, as in `2 errors can stop the run.` Choose **Show problems** to see them. You can still export a story with errors, but they may stop readers from getting through it. See [Problems](/docs/run-and-export/problems/).
 
@@ -53,9 +54,10 @@ If the **Problems** tab has errors, a line above the button says how many, as in
 
 An exported story plays in the reader's browser just as it does in the Run tab.
 
-<Shot id="export-page" alt="The Ferry exported as an HTML file and open in a browser window, in the Gloam theme: the ferryman's line and the choice Pay the fare dimmed, the crossing, then The far shore comes out of the fog. and Restart." />
+<Shot id="export-page" alt="The Ferry exported as an HTML file and open in a browser window, in the Gloam theme: the choice Pay the fare and the crossing dimmed, then The far shore comes out of the fog., with Restart at the bottom." />
 - **Progress.** The story saves the reader's place in their browser after every step, unless you turn off **Remember progress**. When readers open it again in the same browser, they continue from where they left off. If you export a new version, a reader's save carries over as long as the node they stopped at still exists; otherwise they start from the beginning.
 - **Restart.** The story's **Restart** button clears the saved place and starts the story over.
+- **Sound.** Music starts at the reader's first click, tap or key press, and the page has a mute button. See [Sound and music](/docs/state/sounds/).
 - **Typewriter.** With **Typewriter** on, new text types out, and a click or key shows it all at once. Set how fast it types with **Speed**. Readers who turn on reduced motion in their system settings see the text at once.
 
 **Remember progress** and **Typewriter** are under **Reader** in **Story settings**.

@@ -22,34 +22,34 @@ const ferryWithCoins = () => {
   return ferry;
 };
 
-async function growVariables(editor, dy) {
-  const { page } = editor;
-  const handle = await page.getByLabel("Resize variables").boundingBox();
-  const x = handle.x + handle.width / 2;
-  const y = handle.y + handle.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - dy, { steps: 8 });
-  await page.mouse.up();
-  await page.mouse.move(0, 450);
-  await page.waitForTimeout(400);
-}
+const SOUNDS = [
+  { id: "s-waves", name: "waves", file: "waves.mp3", duration: 134, data: `data:audio/mpeg;base64,${"A".repeat(2_860_000)}` },
+  { id: "s-bell", name: "bell", file: "bell.mp3", duration: 3, volume: 60, data: `data:audio/mpeg;base64,${"A".repeat(64_000)}` },
+];
 
-/** Variables pane crop through the last row. */
-async function variablesPane(editor) {
-  return editor.page.evaluate(() => {
-    const explorer = document.querySelector('aside[aria-label="Explorer"]');
-    const header = [...explorer.querySelectorAll("*")].find(
-      (el) => el.children.length === 0 && el.textContent.trim().toUpperCase() === "VARIABLES",
-    );
-    const top = header.getBoundingClientRect().top - 8;
-    const box = explorer.getBoundingClientRect();
-    let bottom = top;
-    for (const el of explorer.querySelectorAll("*")) {
+const ferryWithSounds = () => {
+  const ferry = story("conditions-ferry");
+  ferry.sounds = SOUNDS;
+  const crossing = ferry.nodes.find((n) => n.id === "crossing");
+  const [fare] = crossing.data.onEnter;
+  crossing.data.onEnter = [
+    fare,
+    { id: "a-bell", actions: [{ variable: "", action: "PLAY_SOUND", value: "", sound: "s-bell" }] },
+    { id: "a-waves", actions: [{ variable: "", action: "PLAY_MUSIC", value: "", sound: "s-waves" }] },
+  ];
+  return ferry;
+};
+
+/** Crop an Explorer pane through its last row. */
+async function explorerPane(editor, name) {
+  return editor.page.getByRole("region", { name, exact: true }).evaluate((pane) => {
+    const box = pane.getBoundingClientRect();
+    let bottom = box.top;
+    for (const el of pane.querySelectorAll("*")) {
       const r = el.getBoundingClientRect();
-      if (r.top >= top && r.bottom <= box.bottom && r.height > 0 && r.height < 200) bottom = Math.max(bottom, r.bottom);
+      if (r.bottom <= box.bottom && r.height > 0 && r.height < 200) bottom = Math.max(bottom, r.bottom);
     }
-    return { x: box.left, y: top, width: box.width, height: bottom - top + 8 };
+    return { x: box.left, y: box.top, width: box.width, height: Math.min(bottom + 8, box.bottom) - box.top };
   });
 }
 
@@ -101,7 +101,7 @@ export default [
       await form.getByLabel("Max").fill("10");
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -109,11 +109,11 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithCoins(), "The Ferry");
-      await growVariables(editor, 260);
+      await editor.growPane("variables", 260);
       await page.getByRole("button", { name: "Expand built-in variables" }).click();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -144,7 +144,7 @@ export default [
       await form.getByLabel("Initial entries").fill("alice: 2; bob: 0");
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
-      return variablesPane(editor);
+      return explorerPane(editor, "Variables");
     },
   },
   {
@@ -310,6 +310,31 @@ export default [
       const label = await page.locator("aside[data-inspector] .sq-branch-label").first().boundingBox();
       const y = label.y - 16;
       return { x: inspector.x, y, width: inspector.width, height: popover.y + popover.height + 16 - y };
+    },
+  },
+
+  // State › Sound and music
+  {
+    id: "sounds-explorer",
+    async take(editor) {
+      const { page } = editor;
+      await editor.open(ferryWithSounds(), "The Ferry");
+      await editor.growPane("sounds", 60);
+      await page.getByRole("button", { name: "bell 0:03", exact: true }).click();
+      await page.mouse.move(0, 450);
+      await page.waitForTimeout(400);
+      return explorerPane(editor, "Sounds");
+    },
+  },
+  {
+    id: "sounds-actions",
+    async take(editor) {
+      await editor.open(ferryWithSounds(), "The Ferry");
+      await editor.select("crossing");
+      await widenInspector(editor, -200);
+      await editor.inspectorTab("Actions");
+      const box = await editor.inspector();
+      return { ...box, height: Math.min(box.height, 446) };
     },
   },
 ];

@@ -19,7 +19,7 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       </h1>
       <p class="tagline">{t("hero.tagline")}</p>
       <div class="actions">
-        <a class="button primary" href={LINKS.download}>
+        <a class="button primary" href={LINKS.download} data-download>
           <span class="wide-only">
             <Message text={t("hero.download")}><span slot="os" data-os>macOS</span></Message>
           </span>
@@ -29,10 +29,19 @@ const t = useTranslations(toLocale(Astro.currentLocale));
       </div>
       <p class="note">
         <span class="wide-only">
-          <Message text={t("hero.note")}>
-            <a slot="first" href={LINKS.download} data-os-other>Windows</a>
-            <a slot="second" href={LINKS.download} data-os-other>Linux</a>
-          </Message>
+          <span data-note-mac>
+            <Message text={t("hero.noteMac")}>
+              <a slot="intel" href={LINKS.download} data-download-intel>{t("hero.intelMacs")}</a>
+              <a slot="first" href={LINKS.download}>Windows</a>
+              <a slot="second" href={LINKS.download}>Linux</a>
+            </Message>
+          </span>
+          <span data-note hidden>
+            <Message text={t("hero.note")}>
+              <a slot="first" href={LINKS.download} data-os-other>Windows</a>
+              <a slot="second" href={LINKS.download} data-os-other>Linux</a>
+            </Message>
+          </span>
         </span>
         <span class="narrow-only">{t("hero.noteNarrow")}</span>
       </p>
@@ -42,17 +51,36 @@ const t = useTranslations(toLocale(Astro.currentLocale));
 </section>
 
 <script>
-  const OSES = ["macOS", "Windows", "Linux"] as const;
-  const nav = navigator as Navigator & { userAgentData?: { platform: string } };
-  const platform = nav.userAgentData?.platform || navigator.userAgent;
-  const os = /win/i.test(platform)
-    ? "Windows"
-    : /linux|x11/i.test(platform) && !/android/i.test(platform)
-      ? "Linux"
-      : "macOS";
+  import { detectInstaller, detectOs, fetchInstallerUrls, type Os } from "../scripts/downloads";
+
+  const OSES: Os[] = ["macOS", "Windows", "Linux"];
+  const detected = detectOs();
+  const os = detected ?? "macOS";
   const others = OSES.filter((name) => name !== os);
   document.querySelectorAll("[data-os]").forEach((el) => (el.textContent = os));
   document.querySelectorAll("[data-os-other]").forEach((el, i) => (el.textContent = others[i]));
+
+  const showIntelLink = (shown: boolean) => {
+    document.querySelector<HTMLElement>("[data-note-mac]")!.hidden = !shown;
+    document.querySelector<HTMLElement>("[data-note]")!.hidden = shown;
+  };
+
+  const linkInstallers = async (os: Os) => {
+    const installer = await detectInstaller(os);
+    showIntelLink(installer === "macArm");
+    if (!installer) return;
+
+    const urls = await fetchInstallerUrls();
+    const setUrl = (selector: string, url?: string) => {
+      if (url) document.querySelector<HTMLAnchorElement>(selector)!.href = url;
+    };
+    setUrl("[data-download]", urls[installer]);
+    setUrl("[data-download-intel]", urls.macIntel);
+  };
+
+  showIntelLink(detected === "macOS");
+  // The links keep pointing to the releases page if GitHub can't be reached.
+  if (detected) linkInstallers(detected).catch(() => {});
 </script>
 
 <style>

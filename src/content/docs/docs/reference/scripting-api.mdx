@@ -52,6 +52,8 @@ Runs `fn` each time `event` happens. Add as many handlers as you like. An error 
 | `tags` | string[] | The node's **Tags**, empty when it has none |
 | `state` | string | `"render"` only. The page's state: `"text"`, `"choice"`, `"auto"`, `"delay"` or `"ended"` |
 
+When a run resumes, as after **Step back** or a page reload, handlers run again but the sounds they play are skipped, and the music carries on as it was.
+
 Throws if `event` isn't `"render"` or `"entry"`, or `fn` isn't a function.
 
 ## sequill.get
@@ -97,6 +99,47 @@ sequill.restart()
 Starts the story over, as the page's **Restart** does: it clears the reader's saved progress and reloads the page, so the script runs again.
 
 Throws if it's called inside a function the story calls.
+
+## sequill.play
+
+```js
+sequill.play(name)
+```
+
+Plays the sound called `name` once, as the **Play sound** action does. It doesn't play if the reader hasn't clicked, tapped or pressed a key yet. See [When sound starts](/docs/state/sounds/#when-sound-starts).
+
+Throws if no sound has that name, if the story hasn't started, or if it's called inside a function the story calls.
+
+## sequill.playMusic
+
+```js
+sequill.playMusic(name)
+```
+
+Loops the sound called `name` as music, over any other, as the **Play music** action does. If it's already playing as music, it carries on.
+
+Throws in the same cases as `sequill.play`.
+
+## sequill.stopMusic
+
+```js
+sequill.stopMusic(name)
+sequill.stopMusic()
+```
+
+Fades out the music called `name`, or all music without a name.
+
+With a name, throws in the same cases as `sequill.play`. Without one, throws only if it's called inside a function the story calls.
+
+## sequill.setMusicVolume
+
+```js
+sequill.setMusicVolume(name, volume)
+```
+
+Fades the music called `name` to `volume`, a number from 0 to 100, as the **Set volume** action does. It changes nothing if that music isn't playing.
+
+Throws in the same cases as `sequill.play`, or if `volume` isn't a number.
 
 ## sequill.random
 

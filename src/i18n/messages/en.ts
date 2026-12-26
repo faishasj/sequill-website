@@ -29,8 +29,10 @@ const en = {
   "hero.download": "Download for {os}",
   "hero.downloadNarrow": "Get it for desktop",
   "hero.webApp": "Write in your browser",
-  "hero.note": "Free and open source · Also for {first} and {second}",
-  "hero.noteNarrow": "Free and open source · For macOS, Windows and Linux",
+  "hero.note": "Free and open source. Also for {first} and {second}",
+  "hero.noteMac": "Free and open source. Also for {intel}, {first} and {second}",
+  "hero.intelMacs": "Intel Macs",
+  "hero.noteNarrow": "Free and open source. For macOS, Windows and Linux",
 
   "graph.label":
     "A story graph in the Sequill editor, rewriting itself as a short story in one genre after another",

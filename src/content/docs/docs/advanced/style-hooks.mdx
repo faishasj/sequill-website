@@ -96,13 +96,14 @@ Maps, built-in variables, and variables whose names aren't valid in CSS (such as
 
 ## HTML structure
 
-Every theme uses the same page structure:
+Every theme uses the same page structure. `#sound`, the mute button, is there only when the story has [sounds](/docs/state/sounds/):
 
 ```html
 <div id="container">
   <div id="content">
     <div id="title">…</div>
     <div id="blurb">…</div>
+    <button id="sound" aria-pressed="false">…</button>
     <button id="restart">Restart</button>
     <div id="stage">
       <div id="output">…</div>
@@ -132,6 +133,14 @@ Every theme uses the same page structure:
 | `.caret` | Empty span before the next character |
 
 Each choice is a `<button>` in `#buttons`.
+
+### Style the mute button
+
+`#sound` holds an icon drawn in the button's text colour. Its `aria-pressed` attribute is `true` while the story is muted:
+
+```css
+#sound[aria-pressed="true"] { color: crimson; }
+```
 
 ### Style the input prompt
 
