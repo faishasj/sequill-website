@@ -25,12 +25,12 @@ The operators depend on the variable's type:
 
 | Type | Operators |
 | --- | --- |
-| Text | `is`, `is not`, `contains`, `lacks`, `has word`, `lacks word`, `starts with`, `ends with` |
+| Text | `is`, `means`, `is not`, `contains`, `lacks`, `has word`, `lacks word`, `starts with`, `ends with` |
 | Number | `is`, `is not`, `greater than`, `less than`, `at least`, `at most` |
 | Boolean | `is`, `is not` |
 | List | `is`, `is not`, `contains`, `lacks` |
 
-On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed, and the additional operator `means` matches a reply by meaning.
+On a Choice node, a condition on **response** picks one of the node's choices. On a Text node, **response** is what the reader typed, and `means` compares it with a phrase by meaning.
 
 ## Path evaluation
 
@@ -84,12 +84,12 @@ A Number value in a condition or action can be an expression. Use `+`, `-`, `*`,
 
 An action with an expression that can't be calculated, such as one that divides by zero, doesn't change its variable. A condition with such an expression is never met.
 
-## Meaning-based reply matching
+## Meaning-based matching
 
-On a Text node, a path condition on **response** can use `means` instead of `is`. Enter a phrase, such as `take me to the island`. Sequill's built-in natural language processing can also match replies with a similar meaning, such as `row me across to the island`.
+A condition on **response** at a Text node, or on any Text variable, can use `means` instead of `is`. Enter a phrase, such as `take me to the island`. Sequill's built-in natural language processing can also match text with a similar meaning, such as `row me across to the island`.
 
-The closest `means` phrase matches if its score reaches **Min. similarity**. Paths still follow the evaluation order above, and any other conditions must also be met.
+When several paths check the same text, the closest `means` phrase matches if its score reaches **Min. similarity**. Paths still follow the evaluation order above, and any other conditions must also be met.
 
-Use **Test reply** under **Reply matching** to check scores, and choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English replies.
+Use **Test reply** under **Reply matching** to check scores, and choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English text.
 
 See [Natural language input](/docs/state/natural-language-input/) for how to create and test meaning-based paths, set similarity minimums and choose a model.
