@@ -40,19 +40,6 @@ const ferryWithSounds = () => {
   return ferry;
 };
 
-async function growPane(editor, name, dy) {
-  const { page } = editor;
-  const handle = await page.getByLabel(`Resize ${name}`).boundingBox();
-  const x = handle.x + handle.width / 2;
-  const y = handle.y + handle.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x, y - dy, { steps: 8 });
-  await page.mouse.up();
-  await page.mouse.move(0, 450);
-  await page.waitForTimeout(400);
-}
-
 /** Crop an Explorer pane through its last row. */
 async function explorerPane(editor, name) {
   return editor.page.getByRole("region", { name, exact: true }).evaluate((pane) => {
@@ -122,7 +109,7 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithCoins(), "The Ferry");
-      await growPane(editor, "variables", 260);
+      await editor.growPane("variables", 260);
       await page.getByRole("button", { name: "Expand built-in variables" }).click();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
@@ -332,7 +319,7 @@ export default [
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithSounds(), "The Ferry");
-      await growPane(editor, "sounds", 60);
+      await editor.growPane("sounds", 60);
       await page.getByRole("button", { name: "bell 0:03", exact: true }).click();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);

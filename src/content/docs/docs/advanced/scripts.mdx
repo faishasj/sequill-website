@@ -17,13 +17,13 @@ Use a script when the built-in conditions and actions can't express what you nee
 
 **Edit script** in **Story settings**, under **Script**, opens the same pane.
 
-<Shot id="scripts-pane" alt="The Run tab playing Dungeon of DOOM.EXE in the Bitquest theme, with the Script pane beside it. The script defines roll, isWounded and rankHero. On the page, under the title, the script has drawn an HP bar reading 10/10 and two buttons, TAKE SWORD and PROCEED." />
+<Shot id="scripts-pane" alt="The Run tab playing Dungeon of DOOM.EXE in the Bitquest theme, with the Script pane beside it. The script defines roll, isWounded and rankHero. On the page, a picture of the dungeon's entrance sits above the title, and the script has drawn an HP bar reading 10/10 under it." />
 
 The script runs once on the story page, before the story starts. At that point the page's elements, such as `#title` and `#output`, exist, but no node's text is on it yet. Scripts work with the story through the `sequill` object.
 
 When you stop typing for a second, or leave the script editor, the Run tab reloads with the new script and keeps your place in the story. **Restart run** and **Go to node…** run the script again too.
 
-Dungeon of DOOM.EXE, under **Examples** on the welcome screen, shows everything on this page in use. The [Scripting API reference](/docs/reference/scripting-api/) lists every function, event and value in detail.
+Dungeon of DOOM.EXE, under **Examples** on the welcome screen, has a script to read and change. The [Scripting API reference](/docs/reference/scripting-api/) lists every function, event and value in detail.
 
 ## Define custom functions
 
@@ -93,7 +93,7 @@ sequill.on("entry", (element, node) => {
 - `sequill.play(name)` plays a [sound](/docs/state/sounds/) once, `sequill.playMusic(name)` loops one as the music, and `sequill.stopMusic()` stops the music.
 - `sequill.random()` returns a number from 0 up to 1, like `Math.random()`.
 
-Dungeon of DOOM.EXE uses these to draw a health bar (`"render"` and `get`), heal the hero with a potion (`set`) and add buttons that type a command (`reply`).
+Dungeon of DOOM.EXE uses `"render"` and `get` to draw its health bar, and `random` to roll dice.
 
 **Step back** restores the story's variables, but not values the script keeps in its own JavaScript variables.
 
