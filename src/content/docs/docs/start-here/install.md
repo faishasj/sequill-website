@@ -12,7 +12,7 @@ Get the latest version from the [releases page](https://github.com/faishasj/sequ
 | Platform | File |
 | --- | --- |
 | macOS | `Sequill-darwin-….zip` |
-| Windows | `Sequill-… Setup.exe` |
+| Windows | `Sequill-….Setup.exe` |
 | Debian, Ubuntu | `sequill_…_amd64.deb` |
 | Fedora, openSUSE | `sequill-….x86_64.rpm` |
 
@@ -24,7 +24,7 @@ Get the latest version from the [releases page](https://github.com/faishasj/sequ
 
 ## Install on Windows
 
-Run `Sequill-… Setup.exe` to install Sequill. Once it's installed, Sequill opens and appears in the Start menu.
+Run `Sequill-….Setup.exe` to install Sequill. Once it's installed, Sequill opens and appears in the Start menu.
 
 ## Install on Linux
 
