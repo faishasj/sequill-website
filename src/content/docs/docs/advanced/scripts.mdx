@@ -90,7 +90,7 @@ sequill.on("entry", (element, node) => {
 - `sequill.set(name, value)` changes a story [variable](/docs/state/variables/), as an action would. **Min** and **Max** still apply, and a value of the wrong type changes nothing. Built-in variables can't be set.
 - `sequill.reply(text)` replies as the reader: on a Choice node, it picks the choice whose label is `text`.
 - `sequill.restart()` starts the story over, as the page's **Restart** button does.
-- `sequill.play(name)` plays a [sound](/docs/state/sounds/) once, `sequill.playMusic(name)` loops one as the music, and `sequill.stopMusic()` stops the music.
+- `sequill.play(name)` plays a [sound](/docs/state/sounds/) once, `sequill.playMusic(name)` loops one as music, `sequill.setMusicVolume(name, volume)` sets its volume, and `sequill.stopMusic(name)` stops it. `sequill.stopMusic()` stops all music.
 - `sequill.random()` returns a number from 0 up to 1, like `Math.random()`.
 
 Dungeon of DOOM.EXE uses `"render"` and `get` to draw its health bar, and `random` to roll dice.
@@ -99,7 +99,7 @@ Dungeon of DOOM.EXE uses `"render"` and `get` to draw its health bar, and `rando
 
 ## Error handling
 
-- Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply`, `restart`, `play`, `playMusic` and `stopMusic` throw an error inside one: return the value and use `set by function` instead.
+- Functions called by conditions, actions and Number values must return a result without changing the story. `set`, `reply`, `restart`, `play`, `playMusic`, `stopMusic` and `setMusicVolume` throw an error inside one: return the value and use `set by function` instead.
 - If a function is missing, throws an error or returns the wrong type, its action changes nothing and its condition isn't met.
 - In the Run tab, errors are counted on **Script** and listed in the pane under **Errors**, as in `roll(): sides is not defined`. In an export they go to the browser's console.
 - A syntax error stops the script from running, but the story still plays without its functions.

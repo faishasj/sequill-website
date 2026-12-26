@@ -116,19 +116,30 @@ Throws if no sound has that name, if the story hasn't started, or if it's called
 sequill.playMusic(name)
 ```
 
-Loops the sound called `name` as the story's music, as the **Play music** action does. If it's already the music, it carries on.
+Loops the sound called `name` as music, over any other, as the **Play music** action does. If it's already playing as music, it carries on.
 
 Throws in the same cases as `sequill.play`.
 
 ## sequill.stopMusic
 
 ```js
+sequill.stopMusic(name)
 sequill.stopMusic()
 ```
 
-Fades the music out.
+Fades out the music called `name`, or all music without a name.
 
-Throws if it's called inside a function the story calls.
+With a name, throws in the same cases as `sequill.play`. Without one, throws only if it's called inside a function the story calls.
+
+## sequill.setMusicVolume
+
+```js
+sequill.setMusicVolume(name, volume)
+```
+
+Fades the music called `name` to `volume`, a number from 0 to 100, as the **Set volume** action does. It changes nothing if that music isn't playing.
+
+Throws in the same cases as `sequill.play`, or if `volume` isn't a number.
 
 ## sequill.random
 
