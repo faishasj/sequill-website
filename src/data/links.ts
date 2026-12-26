@@ -2,6 +2,7 @@
 export const LINKS = {
   github: "https://github.com/faishasj/sequill",
   download: "https://github.com/faishasj/sequill/releases",
+  latestRelease: "https://api.github.com/repos/faishasj/sequill/releases/latest",
   webApp: "https://write.sequill.app",
   changelog: "https://github.com/faishasj/sequill/releases",
   bug: "https://github.com/faishasj/sequill/issues/new",
