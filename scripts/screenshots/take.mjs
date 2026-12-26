@@ -51,6 +51,18 @@ function editorSteps(page) {
       await page.locator("aside[data-inspector]").getByRole("tab", { name: new RegExp(`^${name}`, "i") }).click();
       await settle();
     },
+    /** Resize the Explorer's "variables" or "sounds" pane by `dy` px; negative shrinks it. */
+    async growPane(name, dy) {
+      const handle = await page.getByLabel(`Resize ${name}`).boundingBox();
+      const x = handle.x + handle.width / 2;
+      const y = handle.y + handle.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y - dy, { steps: 8 });
+      await page.mouse.up();
+      await page.mouse.move(0, 450);
+      await settle();
+    },
     async run() {
       await page.keyboard.press("Meta+R");
       await page.waitForTimeout(800);

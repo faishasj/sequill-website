@@ -12,7 +12,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 Choose **Run** in the title bar, or press <Keys k="Mod+R" />. The bottom panel opens on the **Run** tab and the story plays from its start node. Type replies or pick choices to test your story as a reader would.
 
-<Shot id="run-tab" alt="The Run tab playing The Ferry in the Gloam theme after the choice Pay the fare, with the Variables pane beside it: coins is 1, luck 3 and pack [rope], and the built-in variables are listed underneath." />
+<Shot id="run-tab" alt="The Run tab playing The Ferry in the Gloam theme after the choice Pay the fare, with the Variables pane beside it: coins is 1, luck a random number and pack [rope], and the built-in variables are listed underneath." />
 
 If the panel shows `Mark a node as start to run the story.`, right-click a node on the canvas and choose **Mark as start**. To find what would stop the story before you play into it, check the [Problems](/docs/run-and-export/problems/) tab.
 
@@ -24,6 +24,7 @@ The controls sit at the right of the panel's tab strip:
 
 - **Restart run** starts again from the start node, with every variable back at its initial value. <Keys k="Mod+R" /> does the same, and so does the **Restart** button on the story page.
 - **Step back** returns to the last point where the story waited for a reply. Press it again to go further back.
+- **Mute** silences the story's [sounds](/docs/state/sounds/). It shows only when the story has some.
 - **Go to node…** starts the story at the node you pick and resets every variable to its initial value. Use it to try a scene deep in the story without playing up to it.
 
 ## Monitor variables

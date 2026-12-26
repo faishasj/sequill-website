@@ -151,6 +151,7 @@ export default [
     id: "editor-window",
     async take(editor) {
       await editor.openExample("inkwell");
+      await editor.growPane("variables", -60);
       await editor.select("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       await editor.run();
       await editor.panelHeight(340);
@@ -175,8 +176,8 @@ export default [
     id: "editor-sidebar",
     async take(editor) {
       await editor.openExample("inkwell");
-      const box = await editor.around('nav[aria-label="Activity"], aside[aria-label="Explorer"]', 0);
-      return { ...box, height: Math.min(box.height, 560) };
+      await editor.growPane("variables", -60);
+      return editor.around('nav[aria-label="Activity"], aside[aria-label="Explorer"]', 0);
     },
   },
   {
