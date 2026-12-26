@@ -1,0 +1,80 @@
+---
+title: Sound and music
+description: Add sound files to your story, then use actions to start music, play sound effects and stop the music as the reader moves through it.
+sidebar:
+  order: 6
+draft: true
+---
+
+import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
+
+Music loops until another action stops it, so one action can cover many nodes, and several tracks can play together. Sound effects play once. In _The Ferry_, waves play from the quay to the island, and a bell rings as the ferry leaves.
+
+## Add a sound
+
+1. In the **Explorer**, choose **Add sound…** (**+**) beside **Sounds**.
+2. Pick an MP3, M4A, OGG or WAV file.
+3. Type a name and set the **Volume**. Choose **Play** to listen to it.
+4. Choose **Add**.
+
+<Shot id="sounds-explorer" alt="The Sounds section of the Explorer listing waves, 2:14 long, and bell, whose editor is open with its name, Volume at 60%, a Play button, the file bell.mp3 with its length and size, and Replace…." />
+
+Click a sound to edit it. **Replace…** swaps its file and keeps the actions that play it.
+
+Use MP3 or M4A files where you can. They are much smaller than WAV files, and versions of Safari before 18.4 can't play OGG files.
+
+## Play sounds with actions
+
+1. Select the node and open its **Actions** tab (<Keys k="Alt+A" />).
+2. Choose **+ Action** under **On enter** or **On exit**.
+3. Open the **Variable or sound** menu and pick an action under **Sounds**.
+4. Pick the sound. For **Play music** and **Play sound**, **Add sound…** at the end of the list adds a new one.
+
+<Shot id="sounds-actions" alt="The On enter actions of The Ferry's crossing: coins subtract 2, then Play sound with bell, then Play music with waves." />
+
+| Action | Result |
+| --- | --- |
+| **Play music** | Fades the sound in and loops it, over any other music. If the same music is already playing, it carries on without a break. |
+| **Play sound** | Plays the sound once, over the music and any other sounds. |
+| **Stop music** | Fades out the music you pick, or all of it with **All music**. |
+| **Set volume** | Fades music that is already playing to a volume from 0 to 100. The value can be an [expression](/docs/state/conditions-and-actions/#mathematical-expressions). |
+
+To change from one track to another, stop the first and play the second. Music set to volume 0 keeps playing silently, so you can bring it back without starting it again. Its volume goes back to the one in the **Explorer** once it stops.
+
+On a node with a [delay](/docs/structure/nodes-and-paths/#text-delays), a **Play sound** action under **On enter** plays when the text appears. Music actions take effect as soon as the reader reaches the node.
+
+Choose **+ Condition** on an action to run it only when its conditions are met, as with [variable actions](/docs/state/conditions-and-actions/#variable-actions).
+
+## When sound starts
+
+Most browsers block sound on an exported page until the reader clicks, taps or presses a key.
+
+- Music set before then fades in at the reader's first click, tap or key press.
+- Sound effects set before then don't play. The Problems tab warns about a **Play sound** action under **On enter** on the start node. Move it to the start node's **On exit** or to a later node.
+
+To have music from the first line of your story, make the start node a title page with a choice such as `Begin`. Then add **Play music** under **On enter** on the node it leads to.
+
+The Run tab usually plays sound straight away, because you have already clicked in the editor.
+
+Sound pauses while the page is hidden, such as when the reader switches to another tab.
+
+## Mute button
+
+The page of a story with sounds has a mute button. The browser remembers the reader's choice for that story.
+
+Screen readers call the button `Mute`. To translate it, set **Mute button** under **Story settings › Page text**.
+
+In the Run tab, the mute button in the tab strip mutes every story you test.
+
+## Saved progress
+
+When a story remembers progress, a returning reader hears the music that was playing, from its beginning and at the volume it was set to, after their first click, tap or key press. **Step back** in the Run tab returns to the music that was playing at that point. Neither repeats sound effects.
+
+## File size
+
+Sounds are saved inside the story file and included in its export. Large files slow down saving and make the exported story slower to load, so the Problems tab warns about a sound over 5 MB and about more than 20 MB of sounds in a story. An HTML export embeds the sounds in the page, while a ZIP export puts them in `js/sounds.js`.
+
+## Play sounds from a script
+
+A [script](/docs/advanced/scripts/) can play a sound by its name with `sequill.play` and `sequill.playMusic`, and change music with `sequill.stopMusic` and `sequill.setMusicVolume`. If you rename the sound, update its name in the script. The Problems tab warns when the script names a sound that the story doesn't have. See the [Scripting API reference](/docs/reference/scripting-api/#sequillplay).
