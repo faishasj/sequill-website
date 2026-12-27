@@ -51,7 +51,11 @@ function editorSteps(page) {
       await page.locator("aside[data-inspector]").getByRole("tab", { name: new RegExp(`^${name}`, "i") }).click();
       await settle();
     },
-    /** Resize the Explorer's "variables" or "sounds" pane by `dy` px; negative shrinks it. */
+    async sidebar(view) {
+      await page.locator('nav[aria-label="Activity"]').getByRole("button", { name: view }).click();
+      await settle();
+    },
+    /** Resize the Explorer's "variables" pane or Assets' "sounds" pane by `dy` px; negative shrinks it. */
     async growPane(name, dy) {
       const handle = await page.getByLabel(`Resize ${name}`).boundingBox();
       const x = handle.x + handle.width / 2;
@@ -69,6 +73,12 @@ function editorSteps(page) {
     },
     async fit() {
       await page.keyboard.press("Meta+0");
+      await settle();
+    },
+    async zoom(percent) {
+      await page.getByRole("button", { name: /^Zoom level/ }).click();
+      await page.getByRole("menuitem", { name: `${percent}%`, exact: true }).click();
+      await page.mouse.move(0, VIEWPORT.height / 2);
       await settle();
     },
     async toggle(label, on) {

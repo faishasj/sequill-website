@@ -12,7 +12,7 @@ import Shot from "../../../../components/docs/Shot.astro";
 
 <Shot id="editor-window" alt="The editor with The Last Light open, its areas numbered: 1 the activity bar on the far left, 2 the Explorer beside it, 3 the graph in the middle, 4 the Run tab under it, 5 the inspector on the right, and 6 the status bar along the bottom." />
 
-1. **Activity bar.** Switch between sidebar views: **Explorer**, **Export** and **Story settings**. Click the open view's icon again to close the sidebar.
+1. **Activity bar.** Switch between sidebar views: **Explorer**, **Assets**, **Story settings** and **Export**. Click the open view's icon again to close the sidebar.
 2. **[Sidebar](#sidebar).** Shows the view you picked.
 3. **[Canvas](#canvas).** View and edit your story's graph.
 4. **[Bottom panel](#bottom-panel).** Play your story in the **Run** tab, or check the **Problems** tab.
@@ -23,11 +23,12 @@ Drag the dividers between areas to resize them.
 
 ## Sidebar
 
-<Shot id="editor-sidebar" alt="The activity bar's three icons beside the Explorer, which lists the main graph's nodes, the story's portals and its variables, with an empty Sounds section collapsed at the bottom." />
+<Shot id="editor-sidebar" alt="The activity bar's four icons beside the Explorer, which lists the main graph's nodes, the story's portals and its variables." />
 
-- **Explorer** (<Keys k="Mod+Shift+E" />) lists every node, portal and comment in the story, with its variables and sounds in panes underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
-- **Export** (<Keys k="Mod+E" />) creates a web page from your story.
+- **Explorer** (<Keys k="Mod+Shift+E" />) lists every node, portal and comment in the story, with its variables in a pane underneath. Type in its filter to find a node by its name or opening words, or type a `#tag` to find tagged nodes.
+- **Assets** holds the story's [images](/docs/reference/text-formatting/#images) and [sounds](/docs/state/sounds/).
 - **Story settings** holds the title, theme, custom CSS, reader options, script, and advanced options such as how lists read.
+- **Export** (<Keys k="Mod+E" />) creates a web page from your story.
 
 ## Canvas
 
