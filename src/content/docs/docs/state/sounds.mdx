@@ -15,12 +15,12 @@ Music loops until another action stops it, so one action can cover many nodes, a
 
 1. In the **Assets** view, choose **Add sound…** (**+**) beside **Sounds**.
 2. Pick an MP3, M4A, OGG or WAV file.
-3. Type a name and set the **Volume**. Choose **Play** to listen to it.
+3. Type a name and set the **Volume**, up to 200%. Choose **Play** to listen to it.
 4. Choose **Add**.
 
 <Shot id="sounds-assets" alt="The Sounds section of the Assets view listing waves, 2:14 long, and bell, whose editor is open with its name, Volume at 60%, a Play button, the file bell.mp3 with its length and size, and Replace…." />
 
-Click a sound to edit it. **Replace…** swaps its file and keeps the actions that play it.
+Click a sound to edit it. **Replace…** swaps its file and keeps the actions that play it. A sound that is already loud can distort above 100%.
 
 Use MP3 or M4A files where you can. They are much smaller than WAV files, and versions of Safari before 18.4 can't play OGG files.
 
@@ -35,10 +35,10 @@ Use MP3 or M4A files where you can. They are much smaller than WAV files, and ve
 
 | Action | Result |
 | --- | --- |
-| **Play music** | Fades the sound in and loops it, over any other music. If the same music is already playing, it carries on without a break. |
+| **Play music** | Loops the sound at its set volume, over any other music. If the same music is already playing, it carries on without a break. |
 | **Play sound** | Plays the sound once, over the music and any other sounds. |
 | **Stop music** | Fades out the music you pick, or all of it with **All music**. |
-| **Set volume** | Fades music that is already playing to a volume from 0 to 100. The value can be an [expression](/docs/state/conditions-and-actions/#mathematical-expressions). |
+| **Set volume** | Fades music that is already playing to a volume from 0 to 200. The value can be an [expression](/docs/state/conditions-and-actions/#mathematical-expressions). |
 
 To change from one track to another, stop the first and play the second. Music set to volume 0 keeps playing silently, so you can bring it back without starting it again. Its volume goes back to the one in **Assets** once it stops.
 
@@ -50,7 +50,7 @@ Choose **+ Condition** on an action to run it only when its conditions are met, 
 
 Most browsers block sound on an exported page until the reader clicks, taps or presses a key.
 
-- Music set before then fades in at the reader's first click, tap or key press.
+- Music set before then starts at the reader's first click, tap or key press.
 - Sound effects set before then don't play. The Problems tab warns about a **Play sound** action under **On enter** on the start node. Move it to the start node's **On exit** or to a later node.
 
 To have music from the first line of your story, make the start node a title page with a choice such as `Begin`. Then add **Play music** under **On enter** on the node it leads to.
