@@ -75,6 +75,12 @@ function editorSteps(page) {
       await page.keyboard.press("Meta+0");
       await settle();
     },
+    async zoom(percent) {
+      await page.getByRole("button", { name: /^Zoom level/ }).click();
+      await page.getByRole("menuitem", { name: `${percent}%`, exact: true }).click();
+      await page.mouse.move(0, VIEWPORT.height / 2);
+      await settle();
+    },
     async toggle(label, on) {
       const button = page.getByRole("button", { name: label, exact: true });
       if ((await button.getAttribute("aria-pressed")) !== String(on)) await button.click();

@@ -156,7 +156,7 @@ export default [
       await editor.run();
       await editor.panelHeight(340);
       await editor.fit();
-      // Fit can still overflow at minimum zoom; keep the start in view.
+      await editor.zoom(50);
       const canvas = await editor.canvas();
       const start = await editor.node("86ebb305-e0fe-4bb3-9c67-90ceb44842bb");
       if (start.y < canvas.y + 16) await editor.pan(0, canvas.y + 16 - start.y);
