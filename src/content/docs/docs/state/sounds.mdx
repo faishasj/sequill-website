@@ -1,6 +1,6 @@
 ---
 title: Sound and music
-description: Add sound files to your story, then use actions to start music, play sound effects and stop the music as the reader moves through it.
+description: Add background music, ambient audio and sound effects to your story using actions.
 sidebar:
   order: 6
 ---
@@ -8,70 +8,97 @@ sidebar:
 import Keys from "../../../../components/docs/Keys.astro";
 import Shot from "../../../../components/docs/Shot.astro";
 
-Music loops until another action stops it, so one action can cover many nodes, and several tracks can play together. Sound effects play once. In _The Ferry_, waves play from the quay to the island, and a bell rings as the ferry leaves.
+Music loops until stopped and can continue playing across multiple nodes. Sound effects play once. Multiple music tracks and sound effects can play simultaneously.
 
-## Add a sound
+For example, in _The Ferry_, the sound of waves continues throughout the crossing, while a bell rings as the ferry departs.
 
-1. In the **Assets** view, choose **Add sound…** (**+**) beside **Sounds**.
-2. Pick an MP3, M4A, OGG or WAV file.
-3. Type a name and set the **Volume**, up to 200%. Choose **Play** to listen to it.
-4. Choose **Add**.
+## Adding sounds
+
+1. In the **Assets** view, select **Add sound…** (**+**) next to **Sounds**.
+2. Select an MP3, M4A, OGG or WAV file.
+3. Enter a name and set the **Volume** (up to 200%). Select **Play** to preview the sound.
+4. Select **Add**.
 
 <Shot id="sounds-assets" alt="The Sounds section of the Assets view listing waves, 2:14 long, and bell, whose editor is open with its name, Volume at 60%, a Play button, the file bell.mp3 with its length and size, and Replace…." />
 
-Click a sound to edit it. **Replace…** swaps its file and keeps the actions that play it.
+Select an existing sound to edit its properties. Use **Replace…** to change its audio file without affecting existing actions.
 
-Use MP3 or M4A files where you can. They are much smaller than WAV files, and versions of Safari before 18.4 can't play OGG files.
+MP3 and M4A files are recommended because they are much smaller than WAV files. OGG playback is not supported in Safari versions earlier than 18.4.
 
-## Play sounds with actions
+## Sound actions
 
-1. Select the node and open its **Actions** tab (<Keys k="Alt+A" />).
-2. Choose **+ Action** under **On enter** or **On exit**.
-3. Open the **Variable or sound** menu and pick an action under **Sounds**.
-4. Pick the sound. For **Play music** and **Play sound**, **Add sound…** at the end of the list adds a new one.
+1. Select a node and open its **Actions** tab (<Keys k="Alt+A" />).
+2. Select **+ Action** under **On enter** or **On exit**.
+3. Open the **Variable or sound** menu and select an action from the **Sounds** category.
+4. Select the sound you want to control. You can also import a new sound using **Add sound…** in the **Play music** or **Play sound** action.
 
 <Shot id="sounds-actions" alt="The On enter actions of The Ferry's crossing: coins subtract 2, then Play sound with bell, then Play music with waves." />
 
 | Action | Result |
 | --- | --- |
-| **Play music** | Loops the sound at its set volume, over any other music. If the same music is already playing, it carries on without a break. |
-| **Play sound** | Plays the sound once, over the music and any other sounds. |
-| **Stop music** | Fades out the music you pick, or all of it with **All music**. |
-| **Set volume** | Fades music that is already playing to a volume from 0 to 200. The value can be an [expression](/docs/state/conditions-and-actions/#mathematical-expressions). |
+| **Play music** | Plays a sound on a loop at its configured volume. If the track is already playing, playback continues without restarting. |
+| **Play sound** | Plays a sound once without interrupting other audio. |
+| **Stop music** | Fades out a selected music track, or all currently playing music with **All music**. |
+| **Set volume** | Gradually adjusts the volume of a playing music track (0–200%). Supports [expressions](/docs/state/conditions-and-actions/#mathematical-expressions). |
 
-To change from one track to another, stop the first and play the second. Music set to volume 0 keeps playing silently, so you can bring it back without starting it again. Its volume goes back to the one in **Assets** once it stops.
+To switch between music tracks, stop the current track and play the new one.
 
-On a node with a [delay](/docs/structure/nodes-and-paths/#text-delays), a **Play sound** action under **On enter** plays when the text appears. Music actions take effect as soon as the reader reaches the node.
+A music track set to 0% volume continues playing silently. You can raise its volume again without restarting the track. When stopped, the track's volume resets to the value configured in **Assets**.
 
-Choose **+ Condition** on an action to run it only when its conditions are met, as with [variable actions](/docs/state/conditions-and-actions/#variable-actions).
+On nodes with a [delay](/docs/structure/nodes-and-paths/#text-delays), **Play sound** actions configured under **On enter** run when the passage text appears. Music actions take effect immediately upon entering the node.
 
-## When sound starts
+As with [variable actions](/docs/state/conditions-and-actions/#variable-actions), sound actions can be conditional. Select **+ Condition** to specify when an action should run.
 
-Most browsers block sound on an exported page until the reader clicks, taps or presses a key.
+## Browser playback
 
-- Music set before then starts at the reader's first click, tap or key press.
-- Sound effects set before then don't play. The Problems tab warns about a **Play sound** action under **On enter** on the start node. Move it to the start node's **On exit** or to a later node.
+Most browsers prevent audio from playing on an exported page until the reader first clicks, taps or presses a key.
 
-To have music from the first line of your story, make the start node a title page with a choice such as `Begin`. Then add **Play music** under **On enter** on the node it leads to.
+- Music scheduled before the first interaction starts automatically after that interaction.
+- Sound effects triggered before the first interaction are skipped.
 
-Sound pauses while the page is hidden, such as when the reader switches to another tab.
+The Problems tab warns when a **Play sound** action is configured under **On enter** on the start node. To avoid this, move the action to **On exit** or to a subsequent node.
+
+If you want music to accompany the opening passage, use a title page with a choice such as `Begin`. Add a **Play music** action under **On enter** on the following node.
+
+Audio playback pauses when the page is hidden, such as when the reader switches browser tabs.
 
 ## Mute button
 
-The page of a story with sounds has a mute button. The browser remembers the reader's choice for that story.
+Stories containing audio automatically include a mute button on the exported page. The reader's mute preference is stored in their browser for each story.
 
-Screen readers call the button `Mute`. To translate it, set **Mute button** under **Story settings › Page text**.
+The button's accessible label defaults to `Mute` and can be translated under **Story settings › Page text › Mute button**.
 
-In the Run tab, the mute button in the tab strip mutes every story you test.
+The Run tab has a separate mute control that applies to all stories during playtesting.
 
-## Saved progress
+## Restoring playback
 
-When a story remembers progress, a returning reader hears the music that was playing, from its beginning and at the volume it was set to, after their first click, tap or key press. **Step back** in the Run tab returns to the music that was playing at that point. Neither repeats sound effects.
+When saved progress is restored, any music that was previously playing restarts from the beginning at its last playback volume, after the reader's first interaction.
+
+Using **Step back** in the Run tab also restores the music that was playing at that point in the story.
+
+Sound effects are not replayed in either case.
 
 ## File size
 
-Sounds are saved inside the story file and included in its export. Large files slow down saving and make the exported story slower to load, so the Problems tab warns about a sound over 5 MB and about more than 20 MB of sounds in a story. An HTML export embeds the sounds in the page, while a ZIP export puts them in `js/sounds.js`.
+Audio files are stored within the story file and bundled with exported stories. Large audio files can increase saving and loading times.
 
-## Play sounds from a script
+The Problems tab displays warnings when:
 
-A [script](/docs/advanced/scripts/) can play a sound by its name with `sequill.play` and `sequill.playMusic`, and change music with `sequill.stopMusic` and `sequill.setMusicVolume`. If you rename the sound, update its name in the script. The Problems tab warns when the script names a sound that the story doesn't have. See the [Scripting API reference](/docs/reference/scripting-api/#sequillplay).
+- An individual sound file exceeds 5 MB.
+- The combined size of all sound files exceeds 20 MB.
+
+In HTML exports, audio is embedded directly in the page. In ZIP exports, audio is stored in `js/sounds.js`.
+
+## Controlling sound with scripts
+
+[Scripts](/docs/advanced/scripts/) can control audio using the scripting API:
+
+- `sequill.play(name)` — play a sound effect.
+- `sequill.playMusic(name)` — play looping music.
+- `sequill.stopMusic(name)` — stop a music track.
+- `sequill.stopMusic()` — stop all music.
+- `sequill.setMusicVolume(name, volume)` — adjust music volume.
+
+Sounds are referenced by name. If you rename a sound, update any scripts that reference it. The Problems tab identifies references to sounds that do not exist.
+
+See the [Scripting API reference](/docs/reference/scripting-api/#sequillplay) for more details.
