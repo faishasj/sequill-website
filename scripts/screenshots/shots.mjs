@@ -6,12 +6,13 @@
 
 import advanced from "./shots/advanced.mjs";
 import contributing from "./shots/contributing.mjs";
+import reference from "./shots/reference.mjs";
 import runAndExport from "./shots/run-and-export.mjs";
 import startHere from "./shots/start-here.mjs";
 import state from "./shots/state.mjs";
 import structure from "./shots/structure.mjs";
 
-export const shots = [...startHere, ...structure, ...state, ...runAndExport, ...advanced, ...contributing];
+export const shots = [...startHere, ...structure, ...state, ...runAndExport, ...advanced, ...reference, ...contributing];
 
 const ids = new Set();
 for (const { id } of shots) {

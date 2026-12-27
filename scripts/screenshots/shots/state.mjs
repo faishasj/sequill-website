@@ -40,7 +40,7 @@ const ferryWithSounds = () => {
   return ferry;
 };
 
-/** Crop an Explorer pane through its last row. */
+/** Crop a sidebar pane through its last row. */
 async function explorerPane(editor, name) {
   return editor.page.getByRole("region", { name, exact: true }).evaluate((pane) => {
     const box = pane.getBoundingClientRect();
@@ -315,10 +315,11 @@ export default [
 
   // State › Sound and music
   {
-    id: "sounds-explorer",
+    id: "sounds-assets",
     async take(editor) {
       const { page } = editor;
       await editor.open(ferryWithSounds(), "The Ferry");
+      await editor.sidebar("Assets");
       await editor.growPane("sounds", 60);
       await page.getByRole("button", { name: "bell 0:03", exact: true }).click();
       await page.mouse.move(0, 450);

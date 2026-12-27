@@ -51,7 +51,11 @@ function editorSteps(page) {
       await page.locator("aside[data-inspector]").getByRole("tab", { name: new RegExp(`^${name}`, "i") }).click();
       await settle();
     },
-    /** Resize the Explorer's "variables" or "sounds" pane by `dy` px; negative shrinks it. */
+    async sidebar(view) {
+      await page.locator('nav[aria-label="Activity"]').getByRole("button", { name: view }).click();
+      await settle();
+    },
+    /** Resize the Explorer's "variables" pane or Assets' "sounds" pane by `dy` px; negative shrinks it. */
     async growPane(name, dy) {
       const handle = await page.getByLabel(`Resize ${name}`).boundingBox();
       const x = handle.x + handle.width / 2;

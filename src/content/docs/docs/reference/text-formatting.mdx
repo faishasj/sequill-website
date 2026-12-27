@@ -6,6 +6,7 @@ sidebar:
 ---
 
 import Keys from "../../../../components/docs/Keys.astro";
+import Shot from "../../../../components/docs/Shot.astro";
 
 Write a node's text in its **Content** tab (<Keys k="Alt+C" />). The toolbar above the text holds every option on this page. Formatting carries through to the exported story, and its theme decides how each kind of text looks.
 
@@ -50,7 +51,15 @@ Variable names in braces show as boxes in the editor when they name a variable, 
 
 ## Images
 
-Choose **Image** to insert a picture from a file, or paste or drop one into the text. Sequill accepts JPEG, PNG, GIF, WebP and SVG files, and keeps the picture inside the story file. Where the picture shows on the story page depends on the theme.
+Choose **Image** to insert one of the story's images, or a new one from a file with **Add image…**. You can also paste or drop a file into the text. Sequill accepts JPEG, PNG, GIF, WebP and SVG files. Where the image shows on the story page depends on the theme.
+
+The **Assets** view in the sidebar lists every image in the story. The story file and its export keep each image once, however many nodes use it.
+
+<Shot id="text-formatting-images" alt="The Assets view listing the six images of Dungeon of DOOM.EXE. Goblin is open, with its name, its size of 192 × 96 and 4 kB, Replace… and, under Used in, the one node that shows it." />
+
+Click an image to rename it or see which nodes use it. **Replace…** swaps its file in all of them.
+
+Deleting an image also removes it from the nodes that use it. An image marked **unused** isn't in any node, and exports leave it out.
 
 ## Conditions and tags
 
