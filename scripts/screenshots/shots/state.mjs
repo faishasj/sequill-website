@@ -77,11 +77,11 @@ async function inspectorFrom(editor, title) {
     header.closest("div").setAttribute("data-shot-from", "");
     header.closest("div").scrollIntoView({ block: "start" });
   }, title);
-  await editor.page.waitForTimeout(300);
+  // The scrollbar shows until a moment after scrolling.
+  await editor.page.waitForTimeout(1500);
   const box = await editor.inspector();
   const top = (await editor.page.locator("[data-shot-from]").boundingBox()).y;
-  // Less the scrollbar's gutter on the right.
-  return { ...box, y: top, width: box.width - 10, height: box.y + box.height - top };
+  return { ...box, y: top, height: box.y + box.height - top };
 }
 
 export default [
@@ -250,12 +250,13 @@ export default [
       await editor.select("start");
       await widenInspector(editor, -160);
       await editor.inspectorTab("Paths");
-      await page.locator("#node-test-reply").fill("row me across to the island");
-      await page.locator("#node-test-reply-hint[role=list]").waitFor();
+      await page.getByLabel("Test reply").fill("row me across to the island");
+      const scores = page.locator("aside[data-inspector] [role=list]").filter({ hasText: "%" });
+      await scores.waitFor();
       await page.mouse.move(0, 450);
       await page.waitForTimeout(400);
       const box = await inspectorFrom(editor, "Reply matching");
-      const list = await page.locator("#node-test-reply-hint").boundingBox();
+      const list = await scores.boundingBox();
       return { ...box, height: list.y + list.height + 16 - box.y };
     },
   },
