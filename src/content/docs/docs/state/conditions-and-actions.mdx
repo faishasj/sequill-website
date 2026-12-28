@@ -71,6 +71,21 @@ What you can do depends on the type:
 
 Every type also has `set by function`, which, like the **ƒ Function** row in a condition, runs a function from the story's script. See [Scripts](/docs/advanced/scripts/).
 
+## Copy paths and actions
+
+You can copy paths and actions from one node to another in the same story.
+
+1. In the **Paths** or **Actions** tab, choose the copy button on a card (**Copy path** or **Copy action**). To copy every card in a section, choose **Copy all** in its heading.
+2. Select the other node and open the same tab.
+3. Choose **Paste** in the section's heading. It shows only where the copied paths or actions can go.
+
+You can also copy and paste from the menu when you right-click a card, a section's heading, or a node on the canvas or in the Explorer.
+
+- **Paths** keep their destination, conditions and weight. They can only be pasted onto a node on the same graph as their destination. Paths with conditions go above the node's first path without any, so they aren't skipped.
+- **Actions** copied from **On enter** can be pasted into **On exit**, and the other way round, unless they use **last node** or **next node**.
+
+A condition that picks a choice uses the choice with the same label on the new node. If a Choice node doesn't have that choice, Sequill adds it. On a Text node, the condition uses the link with that label, or else expects the label as a typed reply. Anywhere else, it compares **last response** with the label.
+
 ## Mathematical expressions
 
 A Number value in a condition or action can be an expression. Use `+`, `-`, `*`, `/` and brackets, and put variable names in double braces: `{{coins}} * 2 + 1`. You can also use these functions:
@@ -90,6 +105,6 @@ A condition on **response** at a Text node, or on any Text variable, can use `me
 
 When several paths check the same text, the closest `means` phrase matches if its score reaches **Min. similarity**. Paths still follow the evaluation order above, and any other conditions must also be met.
 
-Use **Test reply** under **Reply matching** to check scores, and choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English text.
+To check scores, use **Test reply** under **Reply matching** for replies, or the field under **Variable matching** for a variable. Choose the **Meaning model** under **Story settings › Replies**. Matching by meaning supports English text.
 
 See [Natural language input](/docs/state/natural-language-input/) for how to create and test meaning-based paths, set similarity minimums and choose a model.

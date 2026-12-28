@@ -29,7 +29,9 @@ The strip above the canvas shows which portal you're editing. Choose **Main grap
 
 Every portal needs one entry node, where the story begins inside it. Right-click a node inside the portal and choose **Mark as portal entry**. Marking another node moves the entry there. Without an entry, the story ends when it enters the portal.
 
-An exit node returns the story to the graph where the portal was placed. Right-click a node and choose **Mark as portal exit**. A portal can have as many exits as it needs. An exit shows its text before the story returns. Like an [end node](/docs/structure/nodes-and-paths/#start-and-end-nodes), it has no outgoing paths. To leave without showing anything, right-click the exit and choose **Remove content**. It's labelled **Exit**.
+An exit node returns the story to the graph where the portal was placed. Right-click a node and choose **Mark as portal exit**. A portal can have as many exits as it needs. An exit shows its text before the story returns. Like an [end node](/docs/structure/nodes-and-paths/#start-and-end-nodes), it has no outgoing paths.
+
+To leave without showing anything, right-click empty canvas inside the portal and choose **Add exit**. The new exit has no text, and is labelled **Exit**. To make an existing exit like this, right-click it and choose **Remove content**.
 
 The **Properties** tab (<Keys k="Alt+E" />) has the same roles as checkboxes: **Portal entry** and **Portal exit**.
 
@@ -63,5 +65,7 @@ The Explorer (<Keys k="Mod+Shift+E" />) lists every portal under **Portals**, ea
 - Point at a portal to rename or delete it, or right-click it for **Rename portal…** and **Delete portal…**.
 - Choose **+** beside **Portals** (**New portal…**) to create a portal and go inside it without placing it.
 - Drag portals to change their order.
+
+You can also rename a portal from a graph it's placed on: select it and change its **Name** in the **Properties** tab. The new name shows everywhere the portal is used.
 
 Deleting a portal also deletes its nodes. Places where it was used stay on the graph, but no longer work.

@@ -110,7 +110,7 @@ Use formatting to convey meaning and support scanning, not decoration.
 | Content                                       | Convention                                                     | Example                                        |
 | --------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
 | UI labels                                     | Bold, including exact punctuation and ellipses                 | **Add portal…**, **Run**                       |
-| Menu routes                                   | Bold labels separated by `›`                                   | **File › Open example…**                       |
+| Menu routes                                   | Bold labels separated by `›`                                   | **File › Open example**                        |
 | Named options and types                       | Bold for a UI label; normal prose for the concept              | Set **Path type** to **Auto**.                 |
 | Built-in variables                            | Bold for the displayed label; inline code for the literal name | **last response**, `response`                  |
 | User-defined identifiers                      | Inline code                                                    | `coins`, `lantern`, `trust.alice`              |
