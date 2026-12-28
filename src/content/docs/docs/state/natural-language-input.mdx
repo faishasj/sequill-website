@@ -53,15 +53,19 @@ Once a Text node has a `means` condition on **response**, the **Reply matching**
 
 Try the first reply in _The Last Light_, under **Examples** on the welcome screen, for an existing story that matches replies by meaning.
 
-### Test variables
+## Test variable matching
 
-When a condition uses `means` on a variable, you can type a value to test beside that variable's name:
+When a condition uses `means` on a Text variable or Text map entry, enter a sample value in the **Test a value** field next to its name.
 
-- **For paths**, in the **Variable matching** section of the Paths tab.
-- **For actions**, on the action's card in the Actions tab.
-- **For conditional text**, under a branch's conditions. The value is compared with the phrases in every branch.
+The field appears in different locations depending on where the condition is defined:
 
-As with replies, each phrase shows its score, and the one that would match is highlighted. Variables always use the story's minimum similarity.
+- **Paths:** under **Variable matching** in the **Paths** tab.
+- **Actions:** on the corresponding action card.
+- **Conditional text:** below the branch's conditions, with scores calculated against phrases for the same variable or map entry across all branches.
+
+Each phrase displays a similarity score. The highest-scoring phrase is highlighted if it meets the story's minimum similarity.
+
+Unlike reader replies, variable matching does not support node-specific similarity thresholds.
 
 ## How text matches
 

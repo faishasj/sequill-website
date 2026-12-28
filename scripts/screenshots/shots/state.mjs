@@ -77,7 +77,7 @@ async function inspectorFrom(editor, title) {
     header.closest("div").setAttribute("data-shot-from", "");
     header.closest("div").scrollIntoView({ block: "start" });
   }, title);
-  // The scrollbar shows until a moment after scrolling.
+  // Wait for the scrollbar to disappear.
   await editor.page.waitForTimeout(1500);
   const box = await editor.inspector();
   const top = (await editor.page.locator("[data-shot-from]").boundingBox()).y;
